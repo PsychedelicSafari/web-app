@@ -10,7 +10,7 @@ data "terraform_remote_state" "shared_vpc" {
   backend = "s3"
 
   config = {
-    bucket = "superconscious-shared-vpc-tf-state"
+    bucket = "aws-shared-config-tf-state-us-east-2"
     key    = "terraform.tfstate"
     region = "us-east-2"
   }
