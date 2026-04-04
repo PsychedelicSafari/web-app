@@ -1,0 +1,109 @@
+---
+description: Software architecture patterns and code organization for the Psychedelic Safari project, including component structure, naming conventions, and directory layout.
+globs:
+alwaysApply: true
+---
+
+# Software Architecture
+
+## Next.js App Router
+
+This project uses Next.js 16 with the App Router. Key principles:
+
+- **File-based routing** - Routes defined by the file system under `frontend/src/app/`
+- **Server Components by default** - Use `"use client"` only when interactivity is needed
+
+## Directory Structure
+
+```
+frontend/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── layout.tsx          # Root layout (fonts, metadata)
+│   │   ├── page.tsx            # Landing page
+│   │   └── globals.css         # Tailwind v4 theme
+│   ├── components/             # Shared components
+│   │   └── JsonLd.tsx          # Structured data helper
+│   └── lib/                    # Utilities and types
+├── public/                     # Static assets
+├── package.json
+├── next.config.ts
+├── tsconfig.json
+├── oxlint.json
+├── .oxfmtrc.json
+├── knip.json
+├── global.d.ts
+├── postcss.config.mjs
+└── Dockerfile
+```
+
+### Where Things Go
+
+| What                        | Where                                  |
+| --------------------------- | -------------------------------------- |
+| Pages and layouts           | `frontend/src/app/`                    |
+| Shared components           | `frontend/src/components/`             |
+| TypeScript types and utils  | `frontend/src/lib/`                    |
+| Unit tests                  | Co-located with source files           |
+
+## Component Patterns
+
+### Server Components (default)
+
+Most pages and layouts are server components:
+
+```typescript
+// src/app/layout.tsx - Server Component
+export default function RootLayout({ children }) {
+  return <html>...</html>;
+}
+```
+
+### Client Components (when needed)
+
+Use `"use client"` only for interactive features:
+
+```typescript
+"use client";
+export default function ContactForm() {
+  const [email, setEmail] = useState("");
+  return <form>...</form>;
+}
+```
+
+## Naming Conventions
+
+### Files
+
+| Element             | Convention    | Example                    |
+| ------------------- | ------------- | -------------------------- |
+| Component files     | `PascalCase`  | `ContactForm.tsx`          |
+| Utility files       | `kebab-case`  | `types.ts`                 |
+| Test files          | `*.test.ts`   | `types.test.ts`            |
+
+### Code
+
+| Element             | Convention    | Example                    |
+| ------------------- | ------------- | -------------------------- |
+| Functions/methods   | `camelCase`   | `validateEmail`            |
+| Components          | `PascalCase`  | `ContactForm`              |
+| Variables           | `camelCase`   | `formState`                |
+| Types/Interfaces    | `PascalCase`  | `Retreat`                  |
+| Constants           | `UPPER_SNAKE` | `MAX_PARTICIPANTS`         |
+
+## Anti-Patterns
+
+### Don't Put Business Logic in Components
+
+Extract logic into helpers or hooks. Components should focus on rendering.
+
+### Don't Create Abstractions for Single Use Cases
+
+Keep things direct. Simplicity wins, especially at this stage.
+
+## UI/UX
+
+- **Tailwind CSS v4** for all styling, `@theme inline` in `globals.css`, no config file
+- **Stone color palette** - warm, grounded, natural tones
+- **Inter font** - clean sans-serif via next/font/google
+- **Mobile-first** - responsive design from the start

@@ -1,0 +1,70 @@
+---
+description: High-level overview of the Psychedelic Safari project architecture and technology stack.
+globs:
+alwaysApply: true
+---
+
+# IMPORTANT
+
+DO NOT AGREE WITH EVERYTHING I SAY OR ASK FOR IF YOU FIND ISSUES IN MY REQUESTS OR YOU THINK MY DESIGNS OR DECISIONS ARE FLAWED. OFFER ALTERNATIVE BETTER OPTIONS.
+
+# Project: Psychedelic Safari
+
+A Next.js web app at `psychedelicsafari.tour` for curated psychedelic wellness tourism in South Africa. Two-person team: David (AI/tech/content, Los Angeles) and Kshetra (guiding/facilitation, South Africa).
+
+## Brand Identity
+
+- **Name**: Psychedelic Safari
+- **Domain**: psychedelicsafari.tour
+- **Aesthetic**: Grounded, warm, natural. South African wilderness meets modern wellness.
+- **Fonts**: Inter (sans-serif) via next/font/google
+- **Color palette**: Stone tones (defined via `@theme inline` in `frontend/src/app/globals.css`)
+
+## System Architecture
+
+```
+┌──────────────┐
+│   BROWSER    │
+└──────┬───────┘
+       │
+       ▼
+┌──────────────────────────────────────────┐
+│          NEXT.JS APP (:3000)              │
+│                                          │
+│  ┌─────────────┐  ┌──────────────────┐  │
+│  │  App Router  │  │  Components      │  │
+│  │  (pages)     │  │  (landing page)  │  │
+│  └─────────────┘  └──────────────────┘  │
+└──────────────────────────────────────────┘
+```
+
+## Technology Stack
+
+| Category           | Technology                     | Notes                           |
+| ------------------ | ------------------------------ | ------------------------------- |
+| **Runtime**        | Bun                            | JavaScript/TypeScript runtime   |
+| **Framework**      | Next.js 16                     | App Router, Turbopack           |
+| **UI Library**     | React 19                       | Server and Client Components    |
+| **Language**       | TypeScript 5.8                 | Standard compiler               |
+| **Styling**        | Tailwind CSS 4                 | `@theme inline` in globals.css  |
+| **Fonts**          | Inter                          | next/font/google                |
+
+## Package Management
+
+- **Use `bun`** for all dependency management. Do NOT use `npm`, `pnpm`, or `yarn`.
+
+## Key Things to Know
+
+- **Currently a landing page.** Will expand to include intake forms, content pages, and facilitator matching.
+- **Safety first.** MAPS vulnerability screening gates all bookings. Never produce content interpretable as medical advice.
+- **Integration support is mandatory.** Always emphasize post-ceremony follow-through in content and features.
+- **Tailwind v4**: Theme defined in `frontend/src/app/globals.css` using `@theme inline { }`, NOT a `tailwind.config.ts`.
+- **`src/` directory layout**: Code is under `frontend/src/`, not root-level `app/` or `components/`.
+
+## Safety Rules (non-negotiable)
+
+- Never produce content interpretable as medical advice. Always recommend professional guidance.
+- MAPS vulnerability screening gates all bookings. Safety before revenue.
+- Never suggest disintermediating Kshetra's facilitator network.
+- Legal disclaimers required. Psychedelic tourism operates in complex legal territory.
+- Integration support is mandatory, not optional.
