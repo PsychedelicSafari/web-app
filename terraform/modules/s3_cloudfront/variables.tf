@@ -15,7 +15,7 @@ variable "price_class" {
 }
 
 variable "allowed_origins" {
-  description = "Allowed origins for CORS on static assets (e.g. [\"https://psychedelicsafari.tour\"])"
+  description = "Allowed origins for CORS on static assets (e.g. [\"https://psychedelicsafari.guide\"])"
   type        = list(string)
 }
 

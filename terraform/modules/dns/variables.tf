@@ -9,6 +9,6 @@ variable "environment" {
 }
 
 variable "domain_name" {
-  description = "Root domain name (e.g. psychedelicsafari.tour)"
+  description = "Root domain name (e.g. psychedelicsafari.guide)"
   type        = string
 }

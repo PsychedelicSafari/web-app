@@ -2,7 +2,7 @@
 
 Curated psychedelic wellness tourism in South Africa. Small-group retreats with professional facilitation, safety screening, and integration support.
 
-Live at: https://psychedelicsafari.tour (point DNS at the ALB after Terraform + ACM validation)
+Live at: https://psychedelicsafari.guide (point DNS at the ALB after Terraform + ACM validation)
 
 ## Repo layout
 
@@ -44,5 +44,5 @@ bun run build
 
 1. Create the Terraform state S3 bucket (see `terraform/main.tf` comments), then `terraform init` / `apply` with `production.tfvars`.
 2. Add GitHub secret **`AWS_ROLE_ARN`** from Terraform output `github_actions_deploy_role_arn`.
-3. Complete ACM DNS validation and point **psychedelicsafari.tour** at the ALB (see Terraform outputs).
+3. Complete ACM DNS validation and point **psychedelicsafari.guide** at the ALB (see Terraform outputs).
 4. Set **`ASSET_PREFIX`** in `.github/workflows/deploy.yml` to the `asset_prefix` output (CloudFront URL), then push or run **Deploy** workflow again so static assets load from the CDN.

@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://psychedelicsafari.tour/sitemap.xml",
+    sitemap: "https://psychedelicsafari.guide/sitemap.xml",
   };
 }

@@ -8,7 +8,7 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const SITE_URL = "https://psychedelicsafari.tour";
+const SITE_URL = "https://psychedelicsafari.guide";
 const SITE_TITLE = "Psychedelic Safari | Curated Wellness Tourism in South Africa";
 const SITE_DESCRIPTION =
   "Curated psychedelic wellness retreats in South Africa. Small-group experiences with professional facilitation, safety screening, and integration support.";

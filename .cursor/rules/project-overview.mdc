@@ -10,12 +10,12 @@ DO NOT AGREE WITH EVERYTHING I SAY OR ASK FOR IF YOU FIND ISSUES IN MY REQUESTS 
 
 # Project: Psychedelic Safari
 
-A Next.js web app at `psychedelicsafari.tour` for curated psychedelic wellness tourism in South Africa. Two-person team: David (AI/tech/content, Los Angeles) and Kshetra (guiding/facilitation, South Africa).
+A Next.js web app at `psychedelicsafari.guide` for curated psychedelic wellness tourism in South Africa. Two-person team: David (AI/tech/content, Los Angeles) and Kshetra (guiding/facilitation, South Africa).
 
 ## Brand Identity
 
 - **Name**: Psychedelic Safari
-- **Domain**: psychedelicsafari.tour
+- **Domain**: psychedelicsafari.guide
 - **Aesthetic**: Grounded, warm, natural. South African wilderness meets modern wellness.
 - **Fonts**: Inter (sans-serif) via next/font/google
 - **Color palette**: Stone tones (defined via `@theme inline` in `frontend/src/app/globals.css`)

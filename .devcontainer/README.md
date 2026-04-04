@@ -1,6 +1,6 @@
 # Psychedelic Safari Dev Container
 
-This directory contains the development container configuration for [psychedelicsafari.tour](https://psychedelicsafari.tour): the Next.js web app for Psychedelic Safari.
+This directory contains the development container configuration for [psychedelicsafari.guide](https://psychedelicsafari.guide): the Next.js web app for Psychedelic Safari.
 
 ## Overview
 

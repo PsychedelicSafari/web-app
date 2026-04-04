@@ -19,11 +19,11 @@ ecs_min_count     = 1
 ecs_max_count     = 4
 
 # Domain / HTTPS (root domain; cert covers *.domain and apex)
-domain_name = "" # e.g. "psychedelicsafari.tour"
+domain_name = "" # e.g. "psychedelicsafari.guide"
 
 # CloudFront
 cloudfront_price_class = "PriceClass_100"
-cdn_allowed_origins    = [] # e.g. ["https://psychedelicsafari.tour"]
+cdn_allowed_origins    = [] # e.g. ["https://psychedelicsafari.guide"]
 
 # GitHub Actions (CI/CD)
 github_repository = "PsychedelicSafari/web-app"

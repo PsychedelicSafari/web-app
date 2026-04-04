@@ -81,7 +81,7 @@ variable "cloudfront_price_class" {
 }
 
 variable "cdn_allowed_origins" {
-  description = "Allowed origins for CORS on CDN static assets (e.g. [\"https://psychedelicsafari.tour\"] or ALB URL placeholder)"
+  description = "Allowed origins for CORS on CDN static assets (e.g. [\"https://psychedelicsafari.guide\"] or ALB URL placeholder)"
   type        = list(string)
   default     = []
 }

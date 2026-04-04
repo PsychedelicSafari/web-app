@@ -1,5 +1,5 @@
 # =============================================================================
-# Production — psychedelicsafari.tour
+# Production — psychedelicsafari.guide
 # =============================================================================
 
 aws_region   = "us-east-2"
@@ -13,9 +13,9 @@ ecs_desired_count = 1
 ecs_min_count     = 1
 ecs_max_count     = 4
 
-domain_name = "psychedelicsafari.tour"
+domain_name = "psychedelicsafari.guide"
 
 cloudfront_price_class = "PriceClass_100"
-cdn_allowed_origins    = ["https://psychedelicsafari.tour"]
+cdn_allowed_origins    = ["https://psychedelicsafari.guide"]
 
 github_repository = "PsychedelicSafari/web-app"
