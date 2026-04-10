@@ -12,7 +12,7 @@ const quotes = [
     label: "Screening",
   },
   {
-    text: "Small groups, clear boundaries, guides who know the terrain. That is the whole idea.",
+    text: "Small groups, clear boundaries, and guides who actually know the terrain. Nothing else to it.",
     label: "On the ground",
   },
 ];
