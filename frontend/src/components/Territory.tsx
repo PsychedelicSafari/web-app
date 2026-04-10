@@ -16,9 +16,8 @@ export function Territory() {
       className="border-b border-[var(--color-ink)] bg-[var(--color-vacation-mint)] px-4 py-16 md:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
-        <p className="font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-cyan)] uppercase">
-          <span className="text-[var(--color-neon-pink)]">◆</span> The land{" "}
-          <span className="text-[var(--color-neon-pink)]">◆</span>
+        <p className="font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-pink)] uppercase">
+          <span aria-hidden>◆</span> The land <span aria-hidden>◆</span>
         </p>
         <h2 className="font-funk mt-4 text-3xl font-extrabold md:text-4xl">The territory</h2>
 
