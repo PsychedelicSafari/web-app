@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 const quotes = [
   {
-    text: "The landscape and preparation helped them feel steadier before and after difficult inner work.",
+    text: "The landscape and preparation helped me feel steadier before and after difficult inner work.",
     label: "Integration-first",
   },
   {
