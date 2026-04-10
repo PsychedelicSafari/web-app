@@ -30,13 +30,34 @@ export function CorporateCta() {
         </div>
 
         <div className="flex flex-col items-center gap-6">
-          <div className="frame-ink shadow-hard-cream w-full max-w-md rotate-1 bg-[#f0ebe3] p-8 text-[var(--color-ink)]">
-            <p className="font-funk text-center text-xl font-bold">Psychedelic Safari</p>
-            <p className="mt-6 text-center font-display text-base leading-relaxed">
-              Small groups. Vetted guides.
-              <br />
-              Every trip built around you.
+          <div className="frame-ink-2 shadow-hard-pink w-full max-w-md rotate-1 bg-[#f0ebe3] px-8 py-10 text-[var(--color-ink)]">
+            {/* Top rule */}
+            <div className="mx-auto mb-6 h-[2px] w-16 bg-[var(--color-neon-pink)]" />
+
+            <p className="font-funk text-center text-3xl font-extrabold uppercase tracking-[0.15em]">
+              Psychedelic
             </p>
+            <p className="font-funk text-center text-3xl font-extrabold uppercase tracking-[0.15em]">
+              Safari
+            </p>
+
+            {/* Divider */}
+            <div className="mx-auto my-4 h-px w-full bg-[var(--color-ink)]/30" />
+
+            <p className="text-center font-display text-xs italic leading-relaxed text-[var(--color-muted)]">
+              Go further. Come back different.
+            </p>
+
+            <div className="mx-auto mt-5 h-px w-full bg-[var(--color-ink)]/30" />
+
+            <div className="mt-5 flex justify-between font-display text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)]">
+              <span>Small groups</span>
+              <span>Vetted guides</span>
+              <span>Built for you</span>
+            </div>
+
+            {/* Bottom rule */}
+            <div className="mx-auto mt-6 h-[2px] w-16 bg-[var(--color-neon-cyan)]" />
           </div>
           <div className="flex flex-wrap justify-center gap-4">
             <a
