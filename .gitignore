@@ -54,3 +54,4 @@ terraform/.terraform/
 *.tfstate.*
 
 terraform/bootstrap/.terraform/
+.playwright-mcp/
