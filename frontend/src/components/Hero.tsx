@@ -63,8 +63,9 @@ export function Hero() {
       <section className="border-b border-[var(--color-ink)] bg-[var(--color-cream)] px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-4xl text-center">
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
-            A small, screened guide network for forest walks, sacred sites, and the conscious
-            festival circuit. Five years on the ground from Newlands Forest across Southern Africa.
+            A screened guide network for forest walks, sacred sites, and the conscious festival
+            circuit. Five years on the ground, zero ceremonies skipped, several egos gently
+            resolved.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs font-bold tracking-[0.1em] text-[var(--color-muted)] uppercase">
             <span className="font-funk">Licensed guide</span>

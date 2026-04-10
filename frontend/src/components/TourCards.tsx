@@ -70,7 +70,7 @@ const tours = [
     id: "full-day",
     label: "Signature experience",
     name: "Full-Day Private Safari",
-    tagline: "Forest, mountain, ceremony space, and coast with integration routing by arrangement.",
+    tagline: "Forest, mountain, ceremony space, and coast. Pack light. You won't need the baggage.",
     duration: "Full day",
     groupSize: "Up to 3",
     price: "R3,000",
@@ -143,6 +143,9 @@ export function TourCards() {
             >
               Book the collection
             </a>
+            <p className="mt-4 text-center font-display text-[10px] text-[var(--color-muted)]">
+              Small groups only. We prefer quality breakthroughs over quantity.
+            </p>
           </div>
 
           {/* Product-style tiles */}

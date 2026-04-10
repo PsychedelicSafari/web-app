@@ -77,6 +77,9 @@ export function Footer() {
               This website does not provide medical advice. Consult a qualified professional before
               any psychedelic experience.
             </p>
+            <p className="mt-4 text-[10px] text-[var(--color-ink)]/40">
+              No egos were harmed in the making of this website. A few were gently dissolved.
+            </p>
           </div>
         </div>
       </div>
