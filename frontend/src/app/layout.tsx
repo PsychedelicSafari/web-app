@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { EB_Garamond, Inter } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
@@ -8,10 +8,15 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  variable: "--font-eb-garamond",
+});
+
 const SITE_URL = "https://psychedelicsafari.guide";
 const SITE_TITLE = "Psychedelic Safari | Curated Wellness Tourism in South Africa";
 const SITE_DESCRIPTION =
-  "Curated psychedelic wellness retreats in South Africa. Small-group experiences with professional facilitation, safety screening, and integration support.";
+  "Cape Town's premier curated guide network for psychedelic wellness, festival adventures, and sacred site exploration. Private tours, forest walks, and ceremony experiences rooted in South African landscape and indigenous knowledge.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,10 +25,14 @@ export const metadata: Metadata = {
   keywords: [
     "psychedelic tourism South Africa",
     "ibogaine retreat South Africa",
-    "psychedelic wellness retreat",
+    "psychedelic wellness retreat Cape Town",
     "integration support psychedelics",
-    "Cape Town retreats",
+    "Cape Town forest tours",
     "guided psychedelic experience",
+    "Africa Burns tours",
+    "Newlands Forest walks",
+    "sacred site tours Cape Town",
+    "plant medicine retreat South Africa",
   ],
   authors: [{ name: "Psychedelic Safari" }],
   creator: "Psychedelic Safari",
@@ -61,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} ${ebGaramond.variable} h-full`}>
       <body className="h-full">
         <JsonLd
           data={{
@@ -70,14 +79,26 @@ export default function RootLayout({
             name: "Psychedelic Safari",
             url: SITE_URL,
             description: SITE_DESCRIPTION,
+            contactPoint: {
+              "@type": "ContactPoint",
+              telephone: "+27-79-523-6855",
+              contactType: "customer service",
+            },
           }}
         />
         <JsonLd
           data={{
             "@context": "https://schema.org",
-            "@type": "WebSite",
+            "@type": "TouristInformationCenter",
             name: "Psychedelic Safari",
             url: SITE_URL,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "10 Orchard Heights",
+              addressLocality: "Newlands",
+              addressRegion: "Western Cape",
+              addressCountry: "ZA",
+            },
             description: SITE_DESCRIPTION,
           }}
         />

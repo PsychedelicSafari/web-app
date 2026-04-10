@@ -1,0 +1,90 @@
+import Image from "next/image";
+
+import { capeImages } from "@/lib/cape-images";
+
+const pillars = [
+  {
+    fig: "Fig. 1",
+    caption: "Afro Temperate forest and ancient trails",
+    label: "Forest walks",
+    headline: "Into the ancient forest",
+    body: "From sea level to the summit of Table Mountain through forest that has held ceremony for thousands of years. Newlands, Skeleton's George, the Contour Path.",
+    tag: "Licensed guide",
+    border: "border-[#2b5d8e]",
+    image: capeImages.alphenTrail,
+    imageAlt: "Forest trail with rocks and trees near Cape Town",
+  },
+  {
+    fig: "Fig. 2",
+    caption: "Sacred space across the network",
+    label: "Sacred sites",
+    headline: "Ceremony and integration",
+    body: "Spaces and facilitators in Cape Town, Johannesburg, and Durban. Circles, sound, cacao, and integration matched to your readiness.",
+    tag: "Facilitator network",
+    border: "border-[#d4a84b]",
+    image: capeImages.norvalFoundation,
+    imageAlt: "Contemporary art museum architecture in Cape Town",
+  },
+  {
+    fig: "Fig. 3",
+    caption: "The conscious festival map",
+    label: "Festival circuit",
+    headline: "The scene we live in",
+    body: "Tankwa Karoo gatherings, forest psy, Cape Town workshop season. Itineraries around what you want to attend.",
+    tag: "Event partners",
+    border: "border-[#4a9b8e]",
+    image: capeImages.market,
+    imageAlt: "Colourful crafts and market goods, Cape Town",
+  },
+];
+
+export function ExperiencePillars() {
+  return (
+    <section className="border-b border-[var(--color-ink)] bg-[var(--color-cream)] px-4 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-center font-display text-[0.65rem] font-semibold tracking-[0.35em] text-[var(--color-teal-frame)] uppercase">
+          Editorial
+        </p>
+        <h2 className="font-display mt-4 text-center text-3xl md:text-4xl">The experience</h2>
+
+        <div className="mt-14 space-y-16 md:space-y-24">
+          {pillars.map((p, index) => (
+            <div key={p.label} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+              <div
+                className={`frame-ink relative aspect-[4/3] overflow-hidden bg-[var(--color-vacation-mint)] ${p.border} border-2 ${index % 2 === 1 ? "lg:order-2" : ""}`}
+              >
+                <Image
+                  src={p.image}
+                  alt={p.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 to-transparent"
+                  aria-hidden="true"
+                />
+                <p className="absolute bottom-4 left-4 z-10 font-display text-xs font-semibold tracking-[0.2em] text-[var(--color-ink)] uppercase drop-shadow-sm">
+                  {p.fig}
+                </p>
+              </div>
+              <div className={index % 2 === 1 ? "lg:order-1" : ""}>
+                <p className="font-display text-sm italic text-[var(--color-muted)]">{p.caption}</p>
+                <p className="mt-6 text-[0.65rem] font-semibold tracking-[0.25em] text-[var(--color-teal-frame)] uppercase">
+                  {p.label}
+                </p>
+                <h3 className="font-display mt-2 text-2xl md:text-3xl">{p.headline}</h3>
+                <p className="mt-5 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
+                  {p.body}
+                </p>
+                <span className="frame-ink mt-8 inline-block bg-[var(--color-mustard)]/40 px-3 py-1.5 font-display text-[0.65rem] font-semibold tracking-[0.15em] uppercase">
+                  {p.tag}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
