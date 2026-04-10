@@ -40,12 +40,8 @@ export function Hero() {
         {/* Thin accent bar — bottom only, subtle */}
         <div className="bar-rainbow absolute right-0 bottom-0 left-0 h-[3px]" aria-hidden="true" />
 
-        {/* Soft white wash behind CTA for legibility */}
-        <div
-          className="absolute inset-0 z-[5] bg-gradient-to-b from-transparent via-white/40 to-transparent"
-          style={{ top: "25%", bottom: "10%" }}
-          aria-hidden="true"
-        />
+        {/* White wash over entire hero for text legibility */}
+        <div className="absolute inset-0 z-[9] bg-white/30" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto flex min-h-[min(72vh,720px)] max-w-5xl flex-col items-center justify-center px-5 pb-20 pt-12 text-center md:px-8">
           <p className="font-funk text-sm font-bold tracking-[0.28em] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:text-lg md:tracking-[0.32em] lg:text-xl">
