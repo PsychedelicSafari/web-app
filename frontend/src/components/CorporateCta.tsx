@@ -1,5 +1,5 @@
 const perks = [
-  "Everyone is screened before we connect them with a facilitator.",
+  "We get to know you before we connect you with a facilitator.",
   "Integration support is built into every trip, not bolted on after.",
   "You work directly with the guides. We make the intro, then step back.",
   "We'll walk you through the legal landscape, plain English, no jargon.",
