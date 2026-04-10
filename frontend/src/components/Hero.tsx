@@ -42,7 +42,7 @@ export function Hero() {
 
         {/* Soft white radial glow behind CTA for legibility */}
         <div
-          className="absolute inset-0 z-[5] bg-[radial-gradient(ellipse_60%_50%_at_50%_55%,rgba(255,255,255,0.25)_0%,transparent_70%)]"
+          className="absolute inset-0 z-[5] bg-[radial-gradient(ellipse_60%_50%_at_50%_55%,rgba(255,255,255,0.375)_0%,transparent_70%)]"
           aria-hidden="true"
         />
 
