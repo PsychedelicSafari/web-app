@@ -30,34 +30,37 @@ export function CorporateCta() {
         </div>
 
         <div className="flex flex-col items-center gap-6">
-          <div className="frame-ink-2 shadow-hard-pink w-full max-w-md rotate-1 bg-[#f0ebe3] px-8 py-10 text-[var(--color-ink)]">
-            {/* Top rule */}
-            <div className="mx-auto mb-6 h-[2px] w-16 bg-[var(--color-neon-pink)]" />
-
-            <p className="font-funk text-center text-3xl font-extrabold uppercase tracking-[0.15em]">
+          <div className="frame-ink-2 shadow-hard-pink w-full max-w-md rotate-1 bg-[#f0ebe3] px-10 py-12 text-[var(--color-ink)]">
+            {/* Name - big and bold, top center */}
+            <p className="font-funk text-center text-3xl font-extrabold uppercase tracking-wide md:text-4xl">
               Psychedelic
-            </p>
-            <p className="font-funk text-center text-3xl font-extrabold uppercase tracking-[0.15em]">
+              <br />
               Safari
             </p>
 
-            {/* Divider */}
-            <div className="mx-auto my-4 h-px w-full bg-[var(--color-ink)]/30" />
-
-            <p className="text-center font-display text-xs italic leading-relaxed text-[var(--color-muted)]">
+            {/* Subtitle */}
+            <p className="mt-2 text-center font-display text-sm uppercase tracking-[0.25em] text-[var(--color-muted)]">
               Go further. Come back different.
             </p>
 
-            <div className="mx-auto mt-5 h-px w-full bg-[var(--color-ink)]/30" />
+            {/* Spacer */}
+            <div className="mt-10" />
 
-            <div className="mt-5 flex justify-between font-display text-[10px] uppercase tracking-[0.2em] text-[var(--color-muted)]">
-              <span>Small groups</span>
-              <span>Vetted guides</span>
-              <span>Built for you</span>
+            {/* Two columns at the bottom, like Frank Shor's card */}
+            <div className="flex items-end justify-between">
+              <div className="font-display text-xs leading-relaxed">
+                <p className="font-semibold">Curated tours</p>
+                <p>Screening-first</p>
+                <p>Integration support</p>
+                <p>Vetted facilitators</p>
+              </div>
+              <div className="text-right font-display text-xs leading-relaxed">
+                <p className="font-semibold">Newlands Forest</p>
+                <p>Cape Town</p>
+                <p>South Africa</p>
+                <p className="text-[var(--color-neon-pink)]">psychedelicsafari.guide</p>
+              </div>
             </div>
-
-            {/* Bottom rule */}
-            <div className="mx-auto mt-6 h-[2px] w-16 bg-[var(--color-neon-cyan)]" />
           </div>
           <div className="flex flex-wrap justify-center gap-4">
             <a
