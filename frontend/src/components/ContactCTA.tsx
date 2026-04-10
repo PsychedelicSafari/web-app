@@ -39,7 +39,7 @@ export function ContactCTA() {
           </p>
           <h2 className="font-funk mt-4 text-3xl font-extrabold md:text-5xl">Ready when you are</h2>
           <p className="mx-auto mt-6 max-w-lg text-sm text-[var(--color-muted)]">
-            WhatsApp is fastest. We usually reply within 24 hours, often sooner.
+            WhatsApp is fastest. We reply within 24 hours, often sooner. Your ego has been notified.
           </p>
         </div>
 
@@ -143,7 +143,7 @@ export function ContactCTA() {
                     rows={4}
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="Dates, group size, what you are drawn to"
+                    placeholder="Dates, group size, what you're drawn to"
                     className="frame-ink w-full resize-none bg-[var(--color-cream)] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--color-teal-frame)]"
                   />
                 </div>

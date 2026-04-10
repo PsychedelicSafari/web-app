@@ -69,7 +69,7 @@ export function TestimonialQuotes() {
               ))}
             </div>
             <p className="text-xs text-[var(--color-muted)]">
-              Not paid endorsements. Principles we work by.
+              Not paid endorsements. We take the work seriously. Ourselves, not so much.
             </p>
           </div>
         </div>

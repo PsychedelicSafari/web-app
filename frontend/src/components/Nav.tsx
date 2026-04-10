@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const sectionLinks = [
   { label: "Tours", href: "#tours" },
@@ -12,6 +12,21 @@ const enquireLink = { label: "Enquire", href: "#contact" } as const;
 
 export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showLogo, setShowLogo] = useState(false);
+  const ticking = useRef(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (ticking.current) return;
+      ticking.current = true;
+      requestAnimationFrame(() => {
+        setShowLogo(window.scrollY > window.innerHeight * 0.6);
+        ticking.current = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -24,7 +39,7 @@ export function Nav() {
 
   return (
     <nav
-      className="border-b border-[var(--color-ink)] bg-gradient-to-b from-[var(--color-cream)] to-[var(--color-vacation-mint)]"
+      className="sticky top-0 z-50 border-b border-[var(--color-ink)] bg-gradient-to-b from-[var(--color-cream)] to-[var(--color-vacation-mint)]"
       aria-label="Primary"
     >
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 md:justify-center md:px-8">
@@ -41,7 +56,9 @@ export function Nav() {
 
         <a
           href="#"
-          className="font-funk absolute left-1/2 z-10 -translate-x-1/2 text-center text-lg font-extrabold leading-tight tracking-tight text-[var(--color-ink)] md:static md:translate-x-0 md:text-2xl"
+          className={`font-funk absolute left-1/2 z-10 -translate-x-1/2 text-center text-lg font-extrabold leading-tight tracking-tight text-[var(--color-ink)] transition-opacity duration-300 md:static md:translate-x-0 md:text-2xl ${
+            showLogo ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
         >
           Psychedelic Safari
         </a>
