@@ -1,7 +1,7 @@
 const perks = [
   "Screening before any facilitated experience we help arrange",
   "Integration support in every itinerary conversation",
-  "You stay with vetted facilitators. No disintermediation.",
+  "You work directly with vetted facilitators. We connect, we don't replace.",
   "Plain-language legal context for South Africa and your home country",
 ];
 
@@ -32,9 +32,10 @@ export function CorporateCta() {
         <div className="flex flex-col items-center gap-6">
           <div className="frame-ink shadow-hard-cream w-full max-w-md rotate-1 bg-[#f0ebe3] p-8 text-[var(--color-ink)]">
             <p className="font-funk text-center text-xl font-bold">Psychedelic Safari</p>
-            <p className="mt-6 text-center font-display text-sm italic">Your name here</p>
-            <p className="mt-2 text-center font-display text-xs text-[var(--color-muted)]">
-              Chief Integration Liaison, Newlands Desk
+            <p className="mt-6 text-center font-display text-base leading-relaxed">
+              Small groups. Vetted guides.
+              <br />
+              Every trip built around you.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-4">
