@@ -16,10 +16,11 @@ export function Territory() {
       className="border-b border-[var(--color-ink)] bg-[var(--color-vacation-mint)] px-4 py-16 md:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
-        <p className="text-[0.65rem] font-semibold tracking-[0.35em] text-[var(--color-ink-soft)] uppercase">
-          The land
+        <p className="font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-cyan)] uppercase">
+          <span className="text-[var(--color-neon-pink)]">◆</span> The land{" "}
+          <span className="text-[var(--color-neon-pink)]">◆</span>
         </p>
-        <h2 className="font-display mt-4 text-3xl md:text-4xl">The territory</h2>
+        <h2 className="font-funk mt-4 text-3xl font-extrabold md:text-4xl">The territory</h2>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:items-start">
           <div className="space-y-6">
@@ -40,8 +41,8 @@ export function Territory() {
                 Cape Town: relationships across Johannesburg, Durban, and the wider Cape.
               </p>
             </div>
-            <div className="frame-ink bg-[var(--color-cream)] p-6">
-              <p className="text-[0.65rem] font-semibold tracking-[0.2em] text-[var(--color-teal-frame)] uppercase">
+            <div className="frame-ink-2 shadow-neon-cyan bg-[var(--color-cream)] p-6">
+              <p className="font-funk text-[0.65rem] font-bold tracking-[0.2em] text-[var(--color-neon-cyan)] uppercase">
                 Base camp
               </p>
               <p className="font-display mt-2 text-lg">Panorama Guest House</p>

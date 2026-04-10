@@ -29,6 +29,8 @@ const exclusives = [
   },
 ];
 
+const cardShadows = ["shadow-hard-pink", "shadow-hard-cyan", "shadow-hard-sunset"] as const;
+
 const tours = [
   {
     id: "forest-walk",
@@ -97,15 +99,19 @@ export function TourCards() {
       className="relative border-b border-[var(--color-ink)] bg-[var(--color-vacation-mint)] px-4 py-16 md:px-8 md:py-24"
     >
       <div className="grain pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+      <div
+        className="pattern-triangles pointer-events-none absolute inset-0 opacity-30"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           {/* vacation.inc “2025 Exclusives” index panel */}
           <div className="frame-ink shadow-hard flex flex-col bg-[var(--color-cream)]/90 p-6 backdrop-blur-sm lg:col-span-5">
-            <p className="font-display text-2xl font-semibold italic leading-tight md:text-3xl">
-              Psychedelic Safari®
+            <p className="font-funk text-2xl font-extrabold leading-tight md:text-3xl">
+              Psychedelic Safari
             </p>
-            <p className="font-display mt-2 text-lg italic text-[var(--color-ink-soft)]">
+            <p className="font-funk mt-2 text-lg font-semibold text-[var(--color-neon-pink)]">
               2026 Exclusives
             </p>
             <table className="mt-8 w-full border-collapse font-display text-sm">
@@ -141,10 +147,10 @@ export function TourCards() {
 
           {/* Product-style tiles */}
           <div className="flex flex-col gap-8 lg:col-span-7">
-            {tours.map((tour) => (
+            {tours.map((tour, i) => (
               <article
                 key={tour.id}
-                className="frame-ink shadow-hard flex flex-col overflow-hidden bg-[var(--color-cream)] sm:flex-row"
+                className={`frame-ink-2 flex flex-col overflow-hidden bg-[var(--color-cream)] sm:flex-row ${cardShadows[i % cardShadows.length]}`}
               >
                 <div
                   className={`relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:min-h-[220px] sm:w-[42%] ${tour.grad}`}

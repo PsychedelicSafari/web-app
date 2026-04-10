@@ -33,10 +33,11 @@ export function ContactCTA() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center md:mb-16">
-          <p className="font-display text-[0.65rem] font-semibold tracking-[0.35em] text-[var(--color-teal-frame)] uppercase">
-            Get in touch
+          <p className="font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-pink)] uppercase">
+            <span className="text-[var(--color-neon-cyan)]">◆</span> Get in touch{" "}
+            <span className="text-[var(--color-neon-cyan)]">◆</span>
           </p>
-          <h2 className="font-display mt-4 text-3xl md:text-5xl">Ready when you are</h2>
+          <h2 className="font-funk mt-4 text-3xl font-extrabold md:text-5xl">Ready when you are</h2>
           <p className="mx-auto mt-6 max-w-lg text-sm text-[var(--color-muted)]">
             WhatsApp is fastest. We usually reply within 24 hours, often sooner.
           </p>

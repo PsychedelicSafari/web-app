@@ -1,12 +1,12 @@
 const line =
-  "WELCOME TO PSYCHEDELIC SAFARI® · SCREENING-FIRST CURATED TOURS · NEWLANDS FOREST BASE CAMP · CAPE TOWN · ";
+  "PSYCHEDELIC SAFARI \u2022 CAPE TOWN \u2022 SCREENING-FIRST \u2022 CURATED TOURS \u2022 NEWLANDS FOREST BASE CAMP \u2022 ";
 
 export function AnnouncementTicker() {
   const text = `${line}${line}`;
   return (
-    <div className="bg-[var(--color-mustard)] py-2 text-[var(--color-ink)]">
-      <div className="overflow-hidden border-b border-[var(--color-ink)]">
-        <div className="ticker-track font-display text-[0.65rem] font-semibold tracking-[0.12em] md:text-xs">
+    <div className="bg-[var(--color-neon-pink)] py-1.5">
+      <div className="overflow-hidden">
+        <div className="ticker-track text-[0.6rem] font-bold tracking-[0.22em] text-white md:text-[0.65rem]">
           <span className="whitespace-nowrap px-4">{text}</span>
           <span className="whitespace-nowrap px-4" aria-hidden="true">
             {text}

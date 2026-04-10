@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Inter } from "next/font/google";
+import { EB_Garamond, Inter, Syne } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
@@ -13,6 +13,12 @@ const ebGaramond = EB_Garamond({
   variable: "--font-eb-garamond",
 });
 
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 const SITE_URL = "https://psychedelicsafari.guide";
 const SITE_TITLE = "Psychedelic Safari | Curated Wellness Tourism in South Africa";
 const SITE_DESCRIPTION =
@@ -24,12 +30,12 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     "psychedelic tourism South Africa",
-    "ibogaine retreat South Africa",
+    "plant medicine retreat South Africa",
     "psychedelic wellness retreat Cape Town",
     "integration support psychedelics",
     "Cape Town forest tours",
     "guided psychedelic experience",
-    "Africa Burns tours",
+    "conscious festival tours South Africa",
     "Newlands Forest walks",
     "sacred site tours Cape Town",
     "plant medicine retreat South Africa",
@@ -70,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ebGaramond.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} h-full`}>
       <body className="h-full">
         <JsonLd
           data={{

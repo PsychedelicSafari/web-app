@@ -10,9 +10,9 @@ export function CorporateCta() {
     <section className="border-b border-[var(--color-ink)] bg-[var(--color-navy-deep)] px-4 py-16 text-[var(--color-cream)] md:px-8 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div>
-          <h2 className="font-display text-3xl leading-tight md:text-4xl">
-            Show the world you mean{" "}
-            <em className="not-italic underline decoration-[var(--color-mustard)]">business</em>.
+          <h2 className="font-funk text-3xl font-extrabold leading-tight md:text-4xl">
+            Show us you take this work{" "}
+            <em className="not-italic text-[var(--color-neon-cyan)]">seriously</em>.
           </h2>
           <p className="mt-6 font-display text-lg text-[var(--color-cream)]/90">
             Claim your place in a screened, integration-first network.
@@ -31,7 +31,7 @@ export function CorporateCta() {
 
         <div className="flex flex-col items-center gap-6">
           <div className="frame-ink shadow-hard-cream w-full max-w-md rotate-1 bg-[#f0ebe3] p-8 text-[var(--color-ink)]">
-            <p className="font-display text-center text-xl font-semibold">Psychedelic Safari®</p>
+            <p className="font-funk text-center text-xl font-bold">Psychedelic Safari</p>
             <p className="mt-6 text-center font-display text-sm italic">Your name here</p>
             <p className="mt-2 text-center font-display text-xs text-[var(--color-muted)]">
               Chief Integration Liaison, Newlands Desk

@@ -4,15 +4,15 @@ import { capeImages } from "@/lib/cape-images";
 
 const events = [
   {
-    id: "africa-burns",
-    name: "Africa Burns",
+    id: "tankwa",
+    name: "Tankwa Karoo Gathering",
     dates: "Late April – Early May 2026",
     location: "Tankwa Karoo, Northern Cape",
     type: "Transformational gathering",
     relevance: 5,
     description:
-      "South Africa's answer to Burning Man — radical self-expression in the Karoo. We help with itinerary, camps, and adjacent experiences.",
-    note: "Cannot be promoted directly by name. Talk to us.",
+      "Radical self-expression in the Karoo desert. We help with itinerary planning, camp logistics, and adjacent experiences. Ask us for details.",
+    note: "Invitation-only. We can connect you.",
     href: null,
     grad: "from-[#ff2d78]/80 to-[#4a0a28]",
     image: capeImages.waterfrontDusk,
@@ -68,7 +68,7 @@ const events = [
     type: "Ceremony retreat",
     relevance: 5,
     description:
-      "Small-group psilocybin retreat with facilitation and overnight stay. We can help you prepare and integrate.",
+      "Small-group plant medicine retreat with facilitation and overnight stay. We can help you prepare and integrate.",
     href: "https://solocommunity.online/listing/small-group-overnight-retreat-soma-hero-journey-psilocybin-mushrooms-5-gr/",
     grad: "from-[#2a1a4a] to-[#0a0a14]",
     image: capeImages.beachCove,
@@ -113,10 +113,11 @@ export function EventCards() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-14 text-center md:mb-20">
-          <p className="text-[0.65rem] font-semibold tracking-[0.35em] text-[var(--color-teal-frame)] uppercase">
-            The circuit
+          <p className="font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-pink)] uppercase">
+            <span className="text-[var(--color-neon-cyan)]">◆</span> The circuit{" "}
+            <span className="text-[var(--color-neon-cyan)]">◆</span>
           </p>
-          <h2 className="font-display mt-4 text-3xl tracking-tight md:text-4xl">
+          <h2 className="font-funk mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">
             Events on the circuit
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[var(--color-muted)]">

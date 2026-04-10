@@ -42,10 +42,13 @@ export function ExperiencePillars() {
   return (
     <section className="border-b border-[var(--color-ink)] bg-[var(--color-cream)] px-4 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="text-center font-display text-[0.65rem] font-semibold tracking-[0.35em] text-[var(--color-teal-frame)] uppercase">
-          Editorial
+        <p className="text-center font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-pink)] uppercase">
+          <span className="text-[var(--color-neon-cyan)]">◆</span> The work{" "}
+          <span className="text-[var(--color-neon-cyan)]">◆</span>
         </p>
-        <h2 className="font-display mt-4 text-center text-3xl md:text-4xl">The experience</h2>
+        <h2 className="font-funk mt-4 text-center text-3xl font-extrabold md:text-4xl">
+          The experience
+        </h2>
 
         <div className="mt-14 space-y-16 md:space-y-24">
           {pillars.map((p, index) => (
@@ -70,10 +73,10 @@ export function ExperiencePillars() {
               </div>
               <div className={index % 2 === 1 ? "lg:order-1" : ""}>
                 <p className="font-display text-sm italic text-[var(--color-muted)]">{p.caption}</p>
-                <p className="mt-6 text-[0.65rem] font-semibold tracking-[0.25em] text-[var(--color-teal-frame)] uppercase">
+                <p className="mt-6 font-funk text-[0.65rem] font-bold tracking-[0.25em] text-[var(--color-neon-pink)] uppercase">
                   {p.label}
                 </p>
-                <h3 className="font-display mt-2 text-2xl md:text-3xl">{p.headline}</h3>
+                <h3 className="font-funk mt-2 text-2xl font-bold md:text-3xl">{p.headline}</h3>
                 <p className="mt-5 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
                   {p.body}
                 </p>

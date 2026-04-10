@@ -25,7 +25,7 @@ export function TestimonialQuotes() {
     <section className="border-b border-[var(--color-ink)] bg-[var(--color-cream-warm)] px-4 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-5xl">
         <div className="frame-ink border-2 border-[var(--color-teal-frame)] bg-[var(--color-cream)] p-6 md:p-10">
-          <p className="border-b border-[var(--color-teal-frame)] bg-[var(--color-teal-frame)]/15 py-3 text-center font-display text-[0.7rem] font-semibold tracking-[0.2em] text-[var(--color-ink)] uppercase">
+          <p className="border-b border-[var(--color-neon-pink)] bg-[var(--color-neon-pink)]/10 py-3 text-center font-funk text-[0.7rem] font-bold tracking-[0.2em] text-[var(--color-ink)] uppercase">
             Words of wisdom from grounded travellers
           </p>
           <blockquote className="font-display mt-10 text-[clamp(1.25rem,3.5vw,2rem)] font-medium leading-snug text-[var(--color-ink)]">
