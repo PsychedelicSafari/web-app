@@ -38,7 +38,7 @@ export function CorporateCta() {
 
             {/* Subtitle */}
             <p className="mt-1 text-center font-display text-xs uppercase tracking-[0.25em] text-[var(--color-muted)]">
-              Here the map ends, the journey begins.
+              Where the map ends.
             </p>
 
             {/* Spacer */}
