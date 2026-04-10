@@ -40,9 +40,10 @@ export function Hero() {
         {/* Thin accent bar — bottom only, subtle */}
         <div className="bar-rainbow absolute right-0 bottom-0 left-0 h-[3px]" aria-hidden="true" />
 
-        {/* Soft white radial glow behind CTA for legibility */}
+        {/* Soft white wash behind CTA for legibility */}
         <div
-          className="absolute inset-0 z-[5] bg-[radial-gradient(ellipse_60%_50%_at_50%_55%,rgba(255,255,255,0.375)_0%,transparent_70%)]"
+          className="absolute inset-0 z-[5] bg-gradient-to-b from-transparent via-white/40 to-transparent"
+          style={{ top: "25%", bottom: "10%" }}
           aria-hidden="true"
         />
 
