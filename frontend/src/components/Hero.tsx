@@ -17,6 +17,11 @@ export function Hero() {
         <div className="absolute inset-0">
           <HeroCapeImage />
         </div>
+        {/* Slight white wash for readability over busy pool / sky */}
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/12 to-white/28"
+          aria-hidden="true"
+        />
         {/* Sunset overlay — the Miami Vice color grade */}
         <div
           className="absolute inset-0 bg-gradient-to-b from-[#2a0f3f]/60 via-[#c23b78]/40 to-[#ff7a2a]/35 mix-blend-overlay"
@@ -36,17 +41,15 @@ export function Hero() {
         <div className="bar-rainbow absolute right-0 bottom-0 left-0 h-[3px]" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto flex min-h-[min(72vh,720px)] max-w-5xl flex-col items-center justify-center px-5 pb-20 pt-12 text-center md:px-8">
-          <p className="font-funk text-xs font-bold tracking-[0.3em] uppercase md:text-sm">
+          <p className="font-funk text-sm font-bold tracking-[0.28em] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:text-lg md:tracking-[0.32em] lg:text-xl">
             <span className="text-glow-cyan">Cape Town</span>
-            <span className="mx-2 text-white/40">·</span>
+            <span className="mx-2 text-white/50">·</span>
             <span className="text-glow-pink">South Africa</span>
           </p>
-          <h1 className="font-funk mt-8 text-[clamp(2rem,6vw,4rem)] font-extrabold leading-[1.05] tracking-tight">
-            <span className="text-chrome">Psychedelic Safari</span>
+          <h1 className="font-funk mt-8 text-[clamp(2rem,6vw,4rem)] font-extrabold leading-[1.02] tracking-tight drop-shadow-[0_3px_20px_rgba(0,0,0,0.7)]">
+            <span className="text-chrome block">Psychedelic</span>
+            <span className="text-chrome block">Safari</span>
           </h1>
-          <p className="text-glow-cyan mt-5 max-w-lg font-display text-lg italic md:text-xl">
-            &ldquo;Curated wellness tourism in the wild edge of Southern Africa&rdquo;
-          </p>
           <a
             href="#tours"
             className="frame-ink-2 shadow-hard-pink mt-10 inline-flex rounded-full bg-[var(--color-mustard)] px-10 py-3.5 font-funk text-xs font-bold tracking-[0.18em] text-[var(--color-ink)] uppercase hover:-translate-y-0.5"

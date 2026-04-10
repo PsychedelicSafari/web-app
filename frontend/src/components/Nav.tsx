@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-const links = [
+const sectionLinks = [
   { label: "Tours", href: "#tours" },
   { label: "Events", href: "#events" },
   { label: "Territory", href: "#territory" },
-  { label: "Contact", href: "#contact" },
 ];
+
+const enquireLink = { label: "Enquire", href: "#contact" } as const;
 
 export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -26,41 +27,38 @@ export function Nav() {
       className="border-b border-[var(--color-ink)] bg-gradient-to-b from-[var(--color-cream)] to-[var(--color-vacation-mint)]"
       aria-label="Primary"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-4 md:px-8">
-        <div className="justify-self-start">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 md:justify-center md:px-8">
+        <div className="z-10 shrink-0 md:hidden">
           <button
             type="button"
-            className="font-funk text-sm font-bold tracking-wide text-[var(--color-ink)] md:hidden"
+            className="font-funk text-sm font-bold tracking-wide text-[var(--color-ink)]"
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
           >
             Menu +
           </button>
-          <span className="font-funk hidden text-sm font-bold tracking-wide text-[var(--color-ink)] md:inline">
-            Menu +
-          </span>
         </div>
 
         <a
           href="#"
-          className="font-funk justify-self-center text-center text-lg font-extrabold leading-tight tracking-tight text-[var(--color-ink)] md:text-2xl"
+          className="font-funk absolute left-1/2 z-10 -translate-x-1/2 text-center text-lg font-extrabold leading-tight tracking-tight text-[var(--color-ink)] md:static md:translate-x-0 md:text-2xl"
         >
           Psychedelic Safari
         </a>
 
-        <div className="flex items-center justify-end gap-4 font-funk text-sm font-semibold text-[var(--color-ink)]">
+        <div className="z-10 flex shrink-0 items-center justify-end gap-4 font-funk text-sm font-semibold text-[var(--color-ink)] md:hidden">
           <a
-            href="#contact"
+            href={enquireLink.href}
             className="text-[var(--color-neon-pink)] hover:text-[var(--color-neon-pink-deep)]"
           >
-            Enquire
+            {enquireLink.label}
           </a>
         </div>
       </div>
 
       {menuOpen && (
         <div className="frame-ink-2 mx-4 mb-4 bg-[var(--color-cream)] p-4 md:hidden">
-          {links.map((link) => (
+          {sectionLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -75,7 +73,7 @@ export function Nav() {
 
       <div className="hidden border-t border-[var(--color-ink)]/15 md:block">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-10 gap-y-1 px-8 py-2 font-funk text-[0.7rem] font-bold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-          {links.map((link) => (
+          {sectionLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -84,6 +82,12 @@ export function Nav() {
               {link.label}
             </a>
           ))}
+          <a
+            href={enquireLink.href}
+            className="text-[var(--color-neon-pink)] transition-colors hover:text-[var(--color-neon-pink-deep)]"
+          >
+            {enquireLink.label}
+          </a>
         </div>
       </div>
     </nav>

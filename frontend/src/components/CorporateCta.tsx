@@ -1,8 +1,8 @@
 const perks = [
-  "Screening before any facilitated experience we help arrange",
-  "Integration support in every itinerary conversation",
-  "You stay with vetted facilitators. No disintermediation.",
-  "Plain-language legal context for South Africa and your home country",
+  "We get to know you before we connect you with a facilitator.",
+  "Integration support is built into every trip, not bolted on after.",
+  "You work directly with the guides. We make the intro, then step back.",
+  "We'll walk you through the legal landscape, plain English, no jargon.",
 ];
 
 export function CorporateCta() {
@@ -30,19 +30,42 @@ export function CorporateCta() {
         </div>
 
         <div className="flex flex-col items-center gap-6">
-          <div className="frame-ink shadow-hard-cream w-full max-w-md rotate-1 bg-[#f0ebe3] p-8 text-[var(--color-ink)]">
-            <p className="font-funk text-center text-xl font-bold">Psychedelic Safari</p>
-            <p className="mt-6 text-center font-display text-sm italic">Your name here</p>
-            <p className="mt-2 text-center font-display text-xs text-[var(--color-muted)]">
-              Chief Integration Liaison, Newlands Desk
+          <div className="frame-ink-2 shadow-hard-pink w-full max-w-lg rotate-1 bg-[#f0ebe3] px-10 py-8 text-[var(--color-ink)]">
+            {/* Name - bold, top center */}
+            <p className="font-funk text-center text-xl font-extrabold uppercase tracking-wide md:text-2xl">
+              Psychedelic Safari
             </p>
+
+            {/* Subtitle */}
+            <p className="mt-1 text-center font-display text-xs uppercase tracking-[0.25em] text-[var(--color-muted)]">
+              Where the map ends, the journey begins.
+            </p>
+
+            {/* Spacer */}
+            <div className="mt-12" />
+
+            {/* Two columns at the bottom, like Frank Shor's card */}
+            <div className="flex items-end justify-between">
+              <div className="font-display text-xs leading-relaxed">
+                <p className="font-semibold">Curated tours</p>
+                <p>Screening-first</p>
+                <p>Integration support</p>
+                <p>Vetted facilitators</p>
+              </div>
+              <div className="text-right font-display text-xs leading-relaxed">
+                <p className="font-semibold">Newlands Forest</p>
+                <p>Cape Town</p>
+                <p>South Africa</p>
+                <p className="text-[var(--color-neon-pink)]">psychedelicsafari.guide</p>
+              </div>
+            </div>
           </div>
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="#territory"
               className="frame-ink rounded-full bg-[var(--color-pool-blue)] px-8 py-3 font-display text-sm font-semibold tracking-wide text-white"
             >
-              Read the territory
+              Map the territory
             </a>
             <a
               href="#contact"
