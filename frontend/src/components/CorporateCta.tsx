@@ -30,36 +30,43 @@ export function CorporateCta() {
         </div>
 
         <div className="flex flex-col items-center gap-6">
-          <div className="frame-ink-2 shadow-hard-pink w-full max-w-lg rotate-1 bg-[#f0ebe3] px-10 py-8 text-[var(--color-ink)]">
-            {/* Name - bold, top center */}
-            <p className="font-funk text-center text-xl font-extrabold uppercase tracking-wide md:text-2xl">
-              Psychedelic Safari
+          {/* Coupon — vacation.inc clipper style */}
+          <div className="w-full max-w-lg rotate-1">
+            {/* Scissors + title */}
+            <p className="mb-2 text-center font-display text-sm tracking-wide text-[var(--color-cream)]/60">
+              The Safari Clipper ✂
             </p>
 
-            {/* Subtitle */}
-            <p className="mt-1 text-center font-display text-xs uppercase tracking-[0.25em] text-[var(--color-muted)]">
-              Where the map ends, the journey begins.
-            </p>
+            {/* Coupon card — dashed border like a cut-out */}
+            <div className="border-2 border-dashed border-[var(--color-cream)]/40 bg-[#f0ebe3] p-6 text-[var(--color-ink)] md:p-8">
+              {/* Barcode-style number */}
+              <p className="text-right font-mono text-[10px] tracking-widest text-[var(--color-muted)]">
+                No. 000001
+              </p>
 
-            {/* Spacer */}
-            <div className="mt-12" />
+              {/* Main offer */}
+              <div className="mt-2 text-center">
+                <p className="font-funk text-4xl font-extrabold leading-none md:text-5xl">
+                  30% OFF
+                </p>
+                <p className="font-funk mt-1 text-sm font-bold uppercase tracking-[0.2em] text-[var(--color-neon-pink)]">
+                  Changing your mind
+                </p>
+              </div>
 
-            {/* Two columns at the bottom, like Frank Shor's card */}
-            <div className="flex items-end justify-between">
-              <div className="font-display text-xs leading-relaxed">
-                <p className="font-semibold">Curated tours</p>
-                <p>Screening-first</p>
-                <p>Integration support</p>
-                <p>Vetted facilitators</p>
-              </div>
-              <div className="text-right font-display text-xs leading-relaxed">
-                <p className="font-semibold">Newlands Forest</p>
-                <p>Cape Town</p>
-                <p>South Africa</p>
-                <p className="text-[var(--color-neon-pink)]">psychedelicsafari.guide</p>
-              </div>
+              {/* Divider */}
+              <div className="mx-auto my-5 h-px w-full bg-[var(--color-ink)]/15" />
+
+              {/* Fine print — the joke */}
+              <p className="text-center font-display text-[11px] leading-relaxed text-[var(--color-muted)]">
+                Valid for one (1) perspective shift per person. Redeemable at any Psychedelic Safari
+                experience in the Western Cape. Side effects may include unsolicited gratitude,
+                prolonged eye contact with sunsets, and an inability to take yourself too seriously.
+                Not valid with ego. See facilitator for details. psychedelicsafari.guide
+              </p>
             </div>
           </div>
+
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="#territory"
