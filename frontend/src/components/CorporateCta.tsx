@@ -65,7 +65,7 @@ export function CorporateCta() {
               href="#territory"
               className="frame-ink rounded-full bg-[var(--color-pool-blue)] px-8 py-3 font-display text-sm font-semibold tracking-wide text-white"
             >
-              Read the territory
+              Map the territory
             </a>
             <a
               href="#contact"
