@@ -30,21 +30,19 @@ export function CorporateCta() {
         </div>
 
         <div className="flex flex-col items-center gap-6">
-          <div className="frame-ink-2 shadow-hard-pink w-full max-w-md rotate-1 bg-[#f0ebe3] px-10 py-12 text-[var(--color-ink)]">
-            {/* Name - big and bold, top center */}
-            <p className="font-funk text-center text-3xl font-extrabold uppercase tracking-wide md:text-4xl">
-              Psychedelic
-              <br />
-              Safari
+          <div className="frame-ink-2 shadow-hard-pink w-full max-w-lg rotate-1 bg-[#f0ebe3] px-10 py-8 text-[var(--color-ink)]">
+            {/* Name - bold, top center */}
+            <p className="font-funk text-center text-xl font-extrabold uppercase tracking-wide md:text-2xl">
+              Psychedelic Safari
             </p>
 
             {/* Subtitle */}
-            <p className="mt-2 text-center font-display text-sm uppercase tracking-[0.25em] text-[var(--color-muted)]">
+            <p className="mt-1 text-center font-display text-xs uppercase tracking-[0.25em] text-[var(--color-muted)]">
               Go further. Come back different.
             </p>
 
             {/* Spacer */}
-            <div className="mt-10" />
+            <div className="mt-12" />
 
             {/* Two columns at the bottom, like Frank Shor's card */}
             <div className="flex items-end justify-between">
