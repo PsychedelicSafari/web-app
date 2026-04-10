@@ -1,8 +1,8 @@
 const perks = [
-  "Screening before any facilitated experience we help arrange",
-  "Integration support in every itinerary conversation",
-  "You work directly with vetted facilitators. We connect, we don't replace.",
-  "Plain-language legal context for South Africa and your home country",
+  "Everyone is screened before we connect them with a facilitator.",
+  "Integration support is built into every trip, not bolted on after.",
+  "You work directly with the guides. We make the intro, then step back.",
+  "We'll walk you through the legal landscape, plain English, no jargon.",
 ];
 
 export function CorporateCta() {
