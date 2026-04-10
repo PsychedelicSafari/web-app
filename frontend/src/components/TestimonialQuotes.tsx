@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const quotes = [
   {
@@ -19,7 +19,18 @@ const quotes = [
 
 export function TestimonialQuotes() {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
   const q = quotes[i]!;
+
+  const advance = useCallback(() => {
+    setI((prev) => (prev + 1) % quotes.length);
+  }, []);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(advance, 5000);
+    return () => clearInterval(timer);
+  }, [paused, advance]);
 
   return (
     <section className="border-b border-[var(--color-ink)] bg-[var(--color-cream-warm)] px-4 py-16 md:px-8 md:py-24">
@@ -48,7 +59,10 @@ export function TestimonialQuotes() {
                       ? "border-[var(--color-ink)] font-semibold"
                       : "border-transparent text-[var(--color-muted)]"
                   }`}
-                  onClick={() => setI(n)}
+                  onClick={() => {
+                    setI(n);
+                    setPaused(true);
+                  }}
                 >
                   {n + 1}
                 </button>
