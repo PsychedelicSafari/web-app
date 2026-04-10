@@ -40,16 +40,13 @@ export function Hero() {
         {/* Thin accent bar — bottom only, subtle */}
         <div className="bar-rainbow absolute right-0 bottom-0 left-0 h-[3px]" aria-hidden="true" />
 
-        {/* White wash over entire hero for text legibility */}
-        <div className="absolute inset-0 z-[9] bg-white/30" aria-hidden="true" />
-
         <div className="relative z-10 mx-auto flex min-h-[min(72vh,720px)] max-w-5xl flex-col items-center justify-center px-5 pb-20 pt-12 text-center md:px-8">
-          <p className="font-funk text-sm font-bold tracking-[0.28em] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] md:text-lg md:tracking-[0.32em] lg:text-xl">
+          <p className="font-funk text-sm font-bold tracking-[0.28em] uppercase [text-shadow:0_2px_8px_rgba(0,0,0,0.9),0_0_30px_rgba(0,0,0,0.5)] md:text-lg md:tracking-[0.32em] lg:text-xl">
             <span className="text-glow-cyan">Cape Town</span>
             <span className="mx-2 text-white/50">·</span>
             <span className="text-glow-pink">South Africa</span>
           </p>
-          <h1 className="font-funk mt-8 text-[clamp(2rem,6vw,4rem)] font-extrabold leading-[1.02] tracking-tight drop-shadow-[0_3px_20px_rgba(0,0,0,0.7)]">
+          <h1 className="font-funk mt-8 text-[clamp(2rem,6vw,4rem)] font-extrabold leading-[1.02] tracking-tight [text-shadow:0_3px_15px_rgba(0,0,0,0.9),0_0_40px_rgba(0,0,0,0.6)]">
             <span className="text-chrome block">Psychedelic</span>
             <span className="text-chrome block">Safari</span>
           </h1>
