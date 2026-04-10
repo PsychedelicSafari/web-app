@@ -42,6 +42,19 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Psychedelic Safari" }],
   creator: "Psychedelic Safari",
+  icons: {
+    icon: [
+      { url: `${process.env.ASSET_PREFIX || ""}/favicon.ico`, sizes: "any" },
+      { url: `${process.env.ASSET_PREFIX || ""}/icon.png`, type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      {
+        url: `${process.env.ASSET_PREFIX || ""}/apple-icon.png`,
+        type: "image/png",
+        sizes: "180x180",
+      },
+    ],
+  },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
