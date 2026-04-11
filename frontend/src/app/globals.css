@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme inline {
   /* vacation.inc–adjacent: mint, cream, mustard, ink (see https://www.vacation.inc/) */
