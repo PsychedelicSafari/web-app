@@ -26,7 +26,10 @@ const SITE_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Psychedelic Safari",
+  },
   description: SITE_DESCRIPTION,
   keywords: [
     "psychedelic tourism South Africa",
