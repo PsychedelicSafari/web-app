@@ -1,3 +1,63 @@
-# This is NOT the Next.js you know
+# Psychedelic Safari: Agent Instructions
 
-This version has breaking changes - APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+Canonical agent guide for `projects/psychedelic-safari/app/` (this repo). Readers: Claude Code, Cursor, Codex CLI, Gemini CLI, and any agent tool that supports `AGENTS.md`.
+
+`CLAUDE.md` and `GEMINI.md` in this directory are symlinks to this file (single source of truth). Symlinks stay inside the app repo so cloners get them.
+
+## Parent context (optional)
+
+Part of the three-tier cowork monorepo (parent → `cowork-psychedelic-safari` → this app). If you have the full monorepo, the enclosing cowork project's `CLAUDE.md` adds brand voice, research pointers, and tool routing. **This file is self-sufficient if you cloned just the app repo.**
+
+## Stack
+
+- Next.js (frontend)
+- Terraform
+
+## Build / Dev / Test
+
+### Frontend (frontend/)
+
+```bash
+npm run dev                # next dev
+npm run build              # next build
+npm run start              # next start
+npm run lint               # oxlint -c oxlint.json --tsconfig tsconfig.json
+npm run lint:fix           # oxlint -c oxlint.json --tsconfig tsconfig.json --fix
+npm run format             # oxfmt --config ./.oxfmtrc.json --ignore-path ../.gitignor...
+npm run format:fix         # oxfmt --config ./.oxfmtrc.json --ignore-path ../.gitignor...
+npm run knip               # knip
+npm run knip:fix           # knip --fix
+npm run typecheck          # tsgo --noEmit
+npm run test               # bun test
+npm run test:e2e           # playwright test
+```
+
+## Directory Conventions
+
+- `frontend/` (Next.js / Remix frontend)
+- `terraform/` (infra as code; deployed via GitHub Actions, never `apply` locally)
+
+## Style Rules (universal)
+
+- **Never use em dashes (—) or en dashes (–)** as punctuation. Use commas, parentheses, periods, or colons.
+- Sound personal yet professional. Avoid AI-phrases: "delve into", "it's worth noting", "in conclusion", "certainly", "absolutely".
+- Pre-push checks: run `format:fix`, `lint:fix`, `knip`, `typecheck` (see package.json scripts or Makefile). Fail fast locally, not in CI.
+- Git workflow: pull main → feature branch → stage only relevant files → push PR. Never force-push to main. Never apply terraform locally; GitHub Actions handles it.
+
+## For Cursor users
+
+Rule files at `.cursor/rules/` (Cursor auto-loads these based on their frontmatter globs):
+
+- `.cursor/rules/example-api-integration.md`
+- `.cursor/rules/example-sentry-error.md`
+- `.cursor/rules/example-ui-feature.md`
+- `.cursor/rules/outcomes.mdc`
+- `.cursor/rules/project-overview.mdc`
+- `.cursor/rules/software-architecture.mdc`
+- `.cursor/rules/software-development-lifecycle.mdc`
+
+Cursor also has `.cursor/agents/`, `.cursor/skills/`, and `.cursor/mcp.json` for tool-specific agent / MCP configs. Claude Code, Codex, and Gemini ignore those directories; they read only this file.
+
+## App invariants
+
+_Fill in with one-liners a new engineer would be surprised by; e.g., "all routes are statically generated", "provider data is not fetched at request time", "SEO meta lives in X not Y"._
