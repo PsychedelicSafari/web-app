@@ -55,6 +55,7 @@ Rule files at `.cursor/rules/` (Cursor auto-loads these based on their frontmatt
 - `.cursor/rules/project-overview.mdc`
 - `.cursor/rules/software-architecture.mdc`
 - `.cursor/rules/software-development-lifecycle.mdc`
+- `.cursor/rules/plan-review-ingest.mdc`
 
 Cursor also has `.cursor/agents/`, `.cursor/skills/`, and `.cursor/mcp.json` for tool-specific agent / MCP configs. Claude Code, Codex, and Gemini ignore those directories; they read only this file.
 
