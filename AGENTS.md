@@ -35,14 +35,17 @@ npm run test:e2e           # playwright test
 ## Directory Conventions
 
 - `frontend/` (Next.js / Remix frontend)
-- `terraform/` (infra as code; deployed via GitHub Actions, never `apply` locally)
+
+## Deployment
+
+Vercel project `web-app` ([dashboard](https://vercel.com/david-foxpowells-projects/web-app)). Push to `main` triggers a production deploy; PRs get preview URLs. No GitHub Actions deploy step. DNS managed in [`psychadelics-ai/aws-shared-config:dns.tf`](https://github.com/psychadelics-ai/aws-shared-config/blob/main/dns.tf).
 
 ## Style Rules (universal)
 
 - **Never use em dashes (—) or en dashes (–)** as punctuation. Use commas, parentheses, periods, or colons.
 - Sound personal yet professional. Avoid AI-phrases: "delve into", "it's worth noting", "in conclusion", "certainly", "absolutely".
 - Pre-push checks: run `format:fix`, `lint:fix`, `knip`, `typecheck` (see package.json scripts or Makefile). Fail fast locally, not in CI.
-- Git workflow: pull main → feature branch → stage only relevant files → push PR. Never force-push to main. Never apply terraform locally; GitHub Actions handles it.
+- Git workflow: pull main → feature branch → stage only relevant files → push PR. Never force-push to main.
 
 ## For Cursor users
 
