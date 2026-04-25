@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { EB_Garamond, Inter, Syne } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
@@ -47,16 +49,10 @@ export const metadata: Metadata = {
   creator: "Psychedelic Safari",
   icons: {
     icon: [
-      { url: `${process.env.ASSET_PREFIX || ""}/favicon.ico`, sizes: "any" },
-      { url: `${process.env.ASSET_PREFIX || ""}/icon.png`, type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
     ],
-    apple: [
-      {
-        url: `${process.env.ASSET_PREFIX || ""}/apple-icon.png`,
-        type: "image/png",
-        sizes: "180x180",
-      },
-    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {
     title: SITE_TITLE,
@@ -134,6 +130,8 @@ export default function RootLayout({
           }}
         />
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
