@@ -44,4 +44,8 @@ jobs:
 
       - name: Build Next.js app
         working-directory: frontend
+        env:
+          NEXT_PUBLIC_SANITY_PROJECT_ID: x4bx5xmh
+          NEXT_PUBLIC_SANITY_DATASET: production
+          NEXT_PUBLIC_SANITY_API_VERSION: "2024-01-01"
         run: bun run build
