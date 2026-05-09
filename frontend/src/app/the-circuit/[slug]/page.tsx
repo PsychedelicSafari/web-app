@@ -177,26 +177,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
       <main className="min-h-screen bg-[var(--color-cream)] text-[var(--color-ink)]">
         <JsonLd data={jsonLd} />
 
-        {/* Hero banner */}
-        <div className="relative h-64 w-full overflow-hidden md:h-80">
-          {hasImage ? (
-            <Image
-              src={imageSrc!}
-              alt={imageAlt}
-              fill
-              className="object-cover"
-              priority
-              sizes="100vw"
-            />
-          ) : null}
-          <div
-            className={`absolute inset-0 bg-gradient-to-br ${gradient} ${hasImage ? "opacity-60 mix-blend-multiply" : "opacity-95"}`}
-            aria-hidden="true"
-          />
-          <div className="memphis-dots pointer-events-none absolute inset-0 opacity-25 mix-blend-overlay" />
-        </div>
-
-        <div className="mx-auto max-w-3xl px-5 py-12 md:px-8 md:py-16">
+        <div className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
           {/* Breadcrumb */}
           <nav className="mb-8 flex items-center gap-2 text-xs text-[var(--color-muted)]">
             <Link href="/" className="hover:text-[var(--color-ink)]">
@@ -222,6 +203,27 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
               {dates} · {location}
             </p>
           </header>
+
+          {/* Featured image — framed, contained, matching field notes style */}
+          {hasImage && (
+            <figure className="mb-10">
+              <div className="frame-ink relative aspect-[16/10] overflow-hidden">
+                <Image
+                  src={imageSrc!}
+                  alt={imageAlt}
+                  fill
+                  className="object-cover"
+                  priority
+                  sizes="(max-width: 768px) 100vw, 768px"
+                />
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-30 mix-blend-multiply`}
+                  aria-hidden="true"
+                />
+                <div className="memphis-dots pointer-events-none absolute inset-0 opacity-15 mix-blend-overlay" />
+              </div>
+            </figure>
+          )}
 
           {/* Description */}
           <p className="text-base leading-relaxed text-[var(--color-ink)]/80">{description}</p>
