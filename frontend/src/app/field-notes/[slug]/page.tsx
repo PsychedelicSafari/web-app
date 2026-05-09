@@ -41,7 +41,13 @@ export async function generateMetadata({
 
   if (!note) return { title: "Not Found" };
 
-  const seo = sanityNote?.seo ?? (note as { seo?: { title?: string; description?: string; keywords?: string[]; ogImage?: string } }).seo;
+  const seo =
+    sanityNote?.seo ??
+    (
+      note as {
+        seo?: { title?: string; description?: string; keywords?: string[]; ogImage?: string };
+      }
+    ).seo;
 
   return {
     title: `${seo?.title ?? note.title} | Psychedelic Safari`,
@@ -53,17 +59,27 @@ export async function generateMetadata({
       images: seo?.ogImage ? [seo.ogImage] : undefined,
       type: "article",
       publishedTime: sanityNote?.publishedAt ?? (note as { publishedAt?: string }).publishedAt,
-      authors: [sanityNote?.author?.name ?? (note as { author?: { name?: string } }).author?.name ?? "Psychedelic Safari"],
+      authors: [
+        sanityNote?.author?.name ??
+          (note as { author?: { name?: string } }).author?.name ??
+          "Psychedelic Safari",
+      ],
     },
-    twitter: { card: "summary_large_image", title: seo?.title ?? note.title, description: seo?.description ?? "" },
+    twitter: {
+      card: "summary_large_image",
+      title: seo?.title ?? note.title,
+      description: seo?.description ?? "",
+    },
     alternates: { canonical: `/field-notes/${slug}` },
   };
 }
 
 function formatDate(dateStr: string): string {
-  return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric" }).format(
-    new Date(dateStr),
-  );
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date(dateStr));
 }
 
 export default async function FieldNotePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -85,11 +101,15 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
 
   const hasSanityFeaturedImg = isSanity && sanityNote?.featuredImage?.image?.asset;
   const featuredImgSrc = hasSanityFeaturedImg
-    ? urlFor(sanityNote!.featuredImage!.image as SanityImageSource).width(1200).url()
+    ? urlFor(sanityNote!.featuredImage!.image as SanityImageSource)
+        .width(1200)
+        .url()
     : localNote?.featuredImage?.url;
   const featuredImgAlt =
     (isSanity ? sanityNote?.featuredImage?.alt : localNote?.featuredImage?.alt) ?? title;
-  const featuredImgCaption = isSanity ? sanityNote?.featuredImage?.caption : localNote?.featuredImage?.caption;
+  const featuredImgCaption = isSanity
+    ? sanityNote?.featuredImage?.caption
+    : localNote?.featuredImage?.caption;
 
   const allLocalNotes = getAllFieldNotes();
   const related = allLocalNotes
@@ -102,7 +122,11 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
     headline: title,
     datePublished: publishedAt,
     author: { "@type": "Organization", name: authorName },
-    publisher: { "@type": "Organization", name: "Psychedelic Safari", url: "https://psychedelicsafari.guide" },
+    publisher: {
+      "@type": "Organization",
+      name: "Psychedelic Safari",
+      url: "https://psychedelicsafari.guide",
+    },
   };
 
   return (
@@ -113,9 +137,13 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
 
         <article className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
           <nav className="mb-8 flex items-center gap-2 text-xs text-[var(--color-muted)]">
-            <Link href="/" className="hover:text-[var(--color-ink)]">Home</Link>
+            <Link href="/" className="hover:text-[var(--color-ink)]">
+              Home
+            </Link>
             <span>/</span>
-            <Link href="/field-notes" className="hover:text-[var(--color-ink)]">Field Notes</Link>
+            <Link href="/field-notes" className="hover:text-[var(--color-ink)]">
+              Field Notes
+            </Link>
             <span>/</span>
             <span className="text-[var(--color-neon-pink)]">{category}</span>
           </nav>

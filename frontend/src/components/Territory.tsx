@@ -56,7 +56,9 @@ export function Territory({ data }: { data?: TerritoryData | null }) {
   const stats = data?.stats?.length ? data.stats : DEFAULT_STATS;
 
   const imgSrc = data?.mainImage?.asset
-    ? urlFor(data.mainImage as SanityImageSource).width(1200).url()
+    ? urlFor(data.mainImage as SanityImageSource)
+        .width(1200)
+        .url()
     : capeImages.lionsHead;
   const imgAlt = data?.mainImageAlt ?? "Lions Head and Signal Hill above Cape Town at sunset";
 

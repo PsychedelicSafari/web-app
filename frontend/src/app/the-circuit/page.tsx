@@ -73,7 +73,9 @@ function sanityToSiteEvent(s: SanityCircuitEvent): SiteEvent {
     relevance: (s.relevance ?? 3) as 1 | 2 | 3 | 4 | 5,
     category: (s.category ?? "festivals") as SiteEvent["category"],
     image: s.image?.asset
-      ? urlFor(s.image as SanityImageSource).width(800).url()
+      ? urlFor(s.image as SanityImageSource)
+          .width(800)
+          .url()
       : "",
     imageAlt: s.imageAlt ?? s.name,
     gradient: s.gradient ?? "from-[var(--color-neon-pink)]/80 to-[var(--color-ink)]",

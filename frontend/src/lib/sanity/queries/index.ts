@@ -1,4 +1,4 @@
-import { groq } from 'next-sanity';
+import { groq } from "next-sanity";
 
 export const announcementTickerQuery = groq`*[_type == "announcementTicker" && _id == "announcementTicker-singleton"][0] {
   text

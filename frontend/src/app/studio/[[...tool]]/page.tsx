@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-import nextDynamic from 'next/dynamic';
-import config from '../../../../sanity.config';
+import nextDynamic from "next/dynamic";
+import config from "../../../../sanity.config";
 
-const NextStudio = nextDynamic(() => import('next-sanity/studio').then((mod) => mod.NextStudio), {
+const NextStudio = nextDynamic(() => import("next-sanity/studio").then((mod) => mod.NextStudio), {
   ssr: false,
 });
 

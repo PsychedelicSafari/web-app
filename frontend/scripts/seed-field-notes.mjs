@@ -61,7 +61,12 @@ function inlineToSpans(nodes) {
       } else if (node.type === "emphasis") {
         walk(node.children, [...activeMarks, "em"]);
       } else if (node.type === "inlineCode") {
-        spans.push({ _type: "span", _key: key(), text: node.value, marks: [...activeMarks, "code"] });
+        spans.push({
+          _type: "span",
+          _key: key(),
+          text: node.value,
+          marks: [...activeMarks, "code"],
+        });
       } else if (node.type === "link") {
         const markKey = key();
         markDefs.push({ _type: "link", _key: markKey, href: node.url });
@@ -155,7 +160,7 @@ function nodeToBlocks(node) {
   } else if (node.type === "table") {
     // Render tables as a plain text block with the content
     const rows = node.children.map((row) =>
-      row.children.map((cell) => plainText(cell.children)).join(" | ")
+      row.children.map((cell) => plainText(cell.children)).join(" | "),
     );
     blocks.push({
       _type: "block",
@@ -245,19 +250,19 @@ async function main() {
   await seedFieldNote(
     join(notesDir, "sacred-sites-table-mountain.json"),
     "/images/cape/lions-head.png",
-    "Sacred sites hero"
+    "Sacred sites hero",
   );
 
   await seedFieldNote(
     join(notesDir, "spiritfest-cederberg-healing.json"),
     "/images/cape/coastal-cliffs.png",
-    "Spiritfest hero"
+    "Spiritfest hero",
   );
 
   await seedFieldNote(
     join(notesDir, "what-integration-actually-looks-like.json"),
     "/images/cape/alphen-trail.png",
-    "Integration hero"
+    "Integration hero",
   );
 
   console.log("\n✅ Field notes seeded.\n");

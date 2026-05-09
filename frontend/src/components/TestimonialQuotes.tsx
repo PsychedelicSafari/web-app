@@ -39,7 +39,8 @@ export function TestimonialQuotes({ sectionData, quotes: sanityQuotes }: Testimo
 
   const headerText = sectionData?.headerText ?? "Words of wisdom from grounded travellers";
   const footerNote =
-    sectionData?.footerNote ?? "Not paid endorsements. We take the work seriously. Ourselves, not so much.";
+    sectionData?.footerNote ??
+    "Not paid endorsements. We take the work seriously. Ourselves, not so much.";
 
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);

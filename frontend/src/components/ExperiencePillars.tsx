@@ -58,7 +58,11 @@ const DEFAULT_PILLARS: Required<Pillar>[] = [
   },
 ];
 
-const DEFAULT_LOCAL_IMAGES = [capeImages.alphenTrail, capeImages.norvalFoundation, capeImages.market];
+const DEFAULT_LOCAL_IMAGES = [
+  capeImages.alphenTrail,
+  capeImages.norvalFoundation,
+  capeImages.market,
+];
 const BORDER_COLORS = ["border-[#2b5d8e]", "border-[#d4a84b]", "border-[#4a9b8e]"];
 
 export function ExperiencePillars({ data }: { data?: ExperiencePillarsData | null }) {
@@ -80,13 +84,18 @@ export function ExperiencePillars({ data }: { data?: ExperiencePillarsData | nul
         <div className="mt-14 space-y-16 md:space-y-24">
           {pillars.map((p, index) => {
             const imgSrc = p.image?.asset
-              ? urlFor(p.image as SanityImageSource).width(800).url()
-              : DEFAULT_LOCAL_IMAGES[index] ?? capeImages.alphenTrail;
+              ? urlFor(p.image as SanityImageSource)
+                  .width(800)
+                  .url()
+              : (DEFAULT_LOCAL_IMAGES[index] ?? capeImages.alphenTrail);
             const imgAlt = p.imageAlt ?? DEFAULT_PILLARS[index]?.imageAlt ?? "";
             const border = BORDER_COLORS[index % BORDER_COLORS.length];
 
             return (
-              <div key={p.label ?? index} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+              <div
+                key={p.label ?? index}
+                className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
+              >
                 <div
                   className={`frame-ink relative aspect-[4/3] overflow-hidden bg-[var(--color-vacation-mint)] ${border} border-2 ${index % 2 === 1 ? "lg:order-2" : ""}`}
                 >
@@ -106,7 +115,9 @@ export function ExperiencePillars({ data }: { data?: ExperiencePillarsData | nul
                   </p>
                 </div>
                 <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                  <p className="font-display text-sm italic text-[var(--color-muted)]">{p.caption}</p>
+                  <p className="font-display text-sm italic text-[var(--color-muted)]">
+                    {p.caption}
+                  </p>
                   <p className="mt-6 font-funk text-[0.65rem] font-bold tracking-[0.25em] text-[var(--color-neon-pink)] uppercase">
                     {p.label}
                   </p>

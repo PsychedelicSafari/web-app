@@ -107,10 +107,34 @@ async function main() {
     ctaLabel: "Book the collection",
     ctaHref: "#contact",
     indexRows: [
-      { _key: "a", id: "a", name: "Kirstenbosch Wild Side", meta: "Half day · from R300 / hr", href: "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2" },
-      { _key: "b", id: "b", name: "Half-Day Peninsula Safari", meta: "Private · from R2,000 / group", href: "https://wa.me/27795236855?text=Half-Day%20Peninsula%20Safari" },
-      { _key: "c", id: "c", name: "Full-Day Private Safari", meta: "Private · from R3,000 / group", href: "https://wa.me/27795236855?text=Full-Day%20Private%20Safari" },
-      { _key: "d", id: "d", name: "Custom festival itinerary", meta: "By arrangement", href: "#contact" },
+      {
+        _key: "a",
+        id: "a",
+        name: "Kirstenbosch Wild Side",
+        meta: "Half day · from R300 / hr",
+        href: "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
+      },
+      {
+        _key: "b",
+        id: "b",
+        name: "Half-Day Peninsula Safari",
+        meta: "Private · from R2,000 / group",
+        href: "https://wa.me/27795236855?text=Half-Day%20Peninsula%20Safari",
+      },
+      {
+        _key: "c",
+        id: "c",
+        name: "Full-Day Private Safari",
+        meta: "Private · from R3,000 / group",
+        href: "https://wa.me/27795236855?text=Full-Day%20Private%20Safari",
+      },
+      {
+        _key: "d",
+        id: "d",
+        name: "Custom festival itinerary",
+        meta: "By arrangement",
+        href: "#contact",
+      },
     ],
   });
 
@@ -131,7 +155,8 @@ async function main() {
       price: "R300",
       priceUnit: "per hour",
       ctaLabel: "Book on Viator",
-      ctaHref: "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
+      ctaHref:
+        "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
       ctaExternal: true,
       image: alphenImg,
       imageAlt: "Forest trail and boulders near Cape Town",
@@ -148,7 +173,8 @@ async function main() {
       price: "R2,000",
       priceUnit: "per group",
       ctaLabel: "WhatsApp",
-      ctaHref: "https://wa.me/27795236855?text=Hi%2C+I%27m+interested+in+the+Half-Day+Peninsula+Safari",
+      ctaHref:
+        "https://wa.me/27795236855?text=Hi%2C+I%27m+interested+in+the+Half-Day+Peninsula+Safari",
       ctaExternal: true,
       image: cliffsImg,
       imageAlt: "Coastal cliffs and bay view, Cape Peninsula",
@@ -159,13 +185,15 @@ async function main() {
       _type: "tourCard",
       label: "Signature experience",
       name: "Full-Day Private Safari",
-      tagline: "Forest, mountain, ceremony space, and coast. Pack light. You won't need the baggage.",
+      tagline:
+        "Forest, mountain, ceremony space, and coast. Pack light. You won't need the baggage.",
       duration: "Full day",
       groupSize: "Up to 3",
       price: "R3,000",
       priceUnit: "per group",
       ctaLabel: "WhatsApp",
-      ctaHref: "https://wa.me/27795236855?text=Hi%2C+I%27m+interested+in+the+Full-Day+Private+Safari",
+      ctaHref:
+        "https://wa.me/27795236855?text=Hi%2C+I%27m+interested+in+the+Full-Day+Private+Safari",
       ctaExternal: true,
       image: houtBayImg,
       imageAlt: "Harbour and mountains at Hout Bay, Cape Town",
@@ -292,7 +320,8 @@ async function main() {
     _id: "corporateCtaSection-singleton",
     _type: "corporateCtaSection",
     headline: "Show us you take this work seriously.",
-    subheading: "Somewhere between a travel agency and a consciousness upgrade. We find that funny too.",
+    subheading:
+      "Somewhere between a travel agency and a consciousness upgrade. We find that funny too.",
     perks: [
       "We get to know you before we connect you with a facilitator.",
       "Integration support is built into every trip, not bolted on after.",
@@ -368,7 +397,8 @@ async function main() {
       dateEnd: "2026-05-03",
       location: "Tankwa Karoo (200km north of Cape Town)",
       region: "Northern Cape",
-      description: "Radical self-expression in the Karoo desert. We help with itinerary planning, camp logistics, and adjacent experiences. Ask us for details.",
+      description:
+        "Radical self-expression in the Karoo desert. We help with itinerary planning, camp logistics, and adjacent experiences. Ask us for details.",
       website: "https://afrikaburn.org",
       note: "Invitation-only. We can connect you.",
       relevance: 5,
@@ -389,7 +419,8 @@ async function main() {
       dateEnd: "2026-11-22",
       location: "Cederkloof, Cederberg mountains",
       region: "Western Cape",
-      description: "Four days of yoga, sound healing, plant medicine ceremony, and community. One of the better-run festivals in the region. We help with the adjacent nature programme.",
+      description:
+        "Four days of yoga, sound healing, plant medicine ceremony, and community. One of the better-run festivals in the region. We help with the adjacent nature programme.",
       website: "https://spiritfestafrica.com",
       relevance: 4,
       category: "festivals",
@@ -408,7 +439,8 @@ async function main() {
       dateStart: "2026-01-01",
       location: "Rotating venues, Cape Town",
       region: "Western Cape",
-      description: "Community cacao ceremony held monthly on the full moon. Integration-focused. We attend and can introduce you to the facilitators and wider conscious community.",
+      description:
+        "Community cacao ceremony held monthly on the full moon. Integration-focused. We attend and can introduce you to the facilitators and wider conscious community.",
       relevance: 3,
       category: "local-rituals",
       image: boKaapImg,
@@ -426,7 +458,8 @@ async function main() {
       dateStart: "2026-03-01",
       location: "Private forest venues, Western Cape",
       region: "Western Cape",
-      description: "Small-scale, curated psychedelic music events in forest settings. Harm reduction on-site. We can point you toward trusted events and help with travel arrangements.",
+      description:
+        "Small-scale, curated psychedelic music events in forest settings. Harm reduction on-site. We can point you toward trusted events and help with travel arrangements.",
       relevance: 3,
       category: "festivals",
       image: woodstockImg,
@@ -444,7 +477,8 @@ async function main() {
       dateStart: "2026-01-01",
       location: "Table Mountain National Park",
       region: "Western Cape",
-      description: "Guided walks to First Nations sacred sites across the Table Mountain range. Offered year-round in small groups. This is the core of what we do.",
+      description:
+        "Guided walks to First Nations sacred sites across the Table Mountain range. Offered year-round in small groups. This is the core of what we do.",
       relevance: 5,
       category: "sacred-sites",
       image: harborImg,
@@ -462,7 +496,8 @@ async function main() {
       dateStart: "2026-08-01",
       location: "Cape Town",
       region: "Western Cape",
-      description: "Workshops, ceremony, and performance exploring sacred sexuality and embodiment. We can connect you with the organisers and arrange travel around it.",
+      description:
+        "Workshops, ceremony, and performance exploring sacred sexuality and embodiment. We can connect you with the organisers and arrange travel around it.",
       relevance: 3,
       category: "retreats",
       image: townshipImg,

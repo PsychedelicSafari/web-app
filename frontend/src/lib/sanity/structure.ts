@@ -1,150 +1,150 @@
-import type { StructureResolver } from 'sanity/structure';
+import type { StructureResolver } from "sanity/structure";
 
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('Content')
+    .title("Content")
     .items([
       S.listItem()
-        .title('Sitewide')
+        .title("Sitewide")
         .child(
           S.list()
-            .title('Sitewide')
+            .title("Sitewide")
             .items([
               S.listItem()
-                .title('Announcement Ticker')
+                .title("Announcement Ticker")
                 .child(
                   S.document()
-                    .title('Announcement Ticker')
-                    .schemaType('announcementTicker')
-                    .documentId('announcementTicker-singleton'),
+                    .title("Announcement Ticker")
+                    .schemaType("announcementTicker")
+                    .documentId("announcementTicker-singleton"),
                 ),
             ]),
         ),
 
       S.listItem()
-        .title('Home Page')
+        .title("Home Page")
         .child(
           S.list()
-            .title('Home Page')
+            .title("Home Page")
             .items([
               S.listItem()
-                .title('1. Hero')
+                .title("1. Hero")
                 .child(
                   S.document()
-                    .title('Hero')
-                    .schemaType('heroSection')
-                    .documentId('heroSection-singleton'),
+                    .title("Hero")
+                    .schemaType("heroSection")
+                    .documentId("heroSection-singleton"),
                 ),
               S.listItem()
-                .title('2. Tours')
+                .title("2. Tours")
                 .child(
                   S.list()
-                    .title('Tours')
+                    .title("Tours")
                     .items([
                       S.listItem()
-                        .title('Index Panel')
+                        .title("Index Panel")
                         .child(
                           S.document()
-                            .title('Tour Index Panel')
-                            .schemaType('tourIndex')
-                            .documentId('tourIndex-singleton'),
+                            .title("Tour Index Panel")
+                            .schemaType("tourIndex")
+                            .documentId("tourIndex-singleton"),
                         ),
                       S.listItem()
-                        .title('Tour Cards')
-                        .child(S.documentTypeList('tourCard').title('Tour Cards')),
+                        .title("Tour Cards")
+                        .child(S.documentTypeList("tourCard").title("Tour Cards")),
                     ]),
                 ),
               S.listItem()
-                .title('3. Experience Pillars')
+                .title("3. Experience Pillars")
                 .child(
                   S.document()
-                    .title('Experience Pillars')
-                    .schemaType('experiencePillarsSection')
-                    .documentId('experiencePillarsSection-singleton'),
+                    .title("Experience Pillars")
+                    .schemaType("experiencePillarsSection")
+                    .documentId("experiencePillarsSection-singleton"),
                 ),
               S.listItem()
-                .title('4. Territory')
+                .title("4. Territory")
                 .child(
                   S.document()
-                    .title('Territory')
-                    .schemaType('territorySection')
-                    .documentId('territorySection-singleton'),
+                    .title("Territory")
+                    .schemaType("territorySection")
+                    .documentId("territorySection-singleton"),
                 ),
               S.listItem()
-                .title('5. Testimonials')
+                .title("5. Testimonials")
                 .child(
                   S.list()
-                    .title('Testimonials')
+                    .title("Testimonials")
                     .items([
                       S.listItem()
-                        .title('Section Header')
+                        .title("Section Header")
                         .child(
                           S.document()
-                            .title('Testimonials Section Header')
-                            .schemaType('testimonialSection')
-                            .documentId('testimonialSection-singleton'),
+                            .title("Testimonials Section Header")
+                            .schemaType("testimonialSection")
+                            .documentId("testimonialSection-singleton"),
                         ),
                       S.listItem()
-                        .title('Testimonial Quotes')
-                        .child(S.documentTypeList('testimonial').title('Testimonial Quotes')),
+                        .title("Testimonial Quotes")
+                        .child(S.documentTypeList("testimonial").title("Testimonial Quotes")),
                     ]),
                 ),
               S.listItem()
-                .title('6. Corporate CTA')
+                .title("6. Corporate CTA")
                 .child(
                   S.document()
-                    .title('Corporate CTA')
-                    .schemaType('corporateCtaSection')
-                    .documentId('corporateCtaSection-singleton'),
+                    .title("Corporate CTA")
+                    .schemaType("corporateCtaSection")
+                    .documentId("corporateCtaSection-singleton"),
                 ),
               S.listItem()
-                .title('7. Contact')
+                .title("7. Contact")
                 .child(
                   S.document()
-                    .title('Contact Section')
-                    .schemaType('contactSection')
-                    .documentId('contactSection-singleton'),
+                    .title("Contact Section")
+                    .schemaType("contactSection")
+                    .documentId("contactSection-singleton"),
                 ),
             ]),
         ),
 
       S.listItem()
-        .title('The Circuit')
+        .title("The Circuit")
         .child(
           S.list()
-            .title('The Circuit')
+            .title("The Circuit")
             .items([
               S.listItem()
-                .title('Page Header')
+                .title("Page Header")
                 .child(
                   S.document()
-                    .title('Circuit Page Header')
-                    .schemaType('circuitPage')
-                    .documentId('circuitPage-singleton'),
+                    .title("Circuit Page Header")
+                    .schemaType("circuitPage")
+                    .documentId("circuitPage-singleton"),
                 ),
               S.listItem()
-                .title('Events')
-                .child(S.documentTypeList('circuitEvent').title('Events')),
+                .title("Events")
+                .child(S.documentTypeList("circuitEvent").title("Events")),
             ]),
         ),
 
       S.listItem()
-        .title('Field Notes')
+        .title("Field Notes")
         .child(
           S.list()
-            .title('Field Notes')
+            .title("Field Notes")
             .items([
               S.listItem()
-                .title('Page Header')
+                .title("Page Header")
                 .child(
                   S.document()
-                    .title('Field Notes Page Header')
-                    .schemaType('fieldNotesPage')
-                    .documentId('fieldNotesPage-singleton'),
+                    .title("Field Notes Page Header")
+                    .schemaType("fieldNotesPage")
+                    .documentId("fieldNotesPage-singleton"),
                 ),
               S.listItem()
-                .title('Articles')
-                .child(S.documentTypeList('fieldNote').title('Articles')),
+                .title("Articles")
+                .child(S.documentTypeList("fieldNote").title("Articles")),
             ]),
         ),
     ]);

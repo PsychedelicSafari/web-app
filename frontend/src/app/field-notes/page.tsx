@@ -68,7 +68,11 @@ function sanityToFieldNote(s: {
   tags?: string[] | null;
   readingTime?: number | null;
   author?: { name?: string | null; role?: string | null } | null;
-  featuredImage?: { image?: { asset?: unknown } | null; alt?: string | null; caption?: string | null } | null;
+  featuredImage?: {
+    image?: { asset?: unknown } | null;
+    alt?: string | null;
+    caption?: string | null;
+  } | null;
   seoDescription?: string | null;
 }): FieldNote {
   return {
@@ -82,10 +86,17 @@ function sanityToFieldNote(s: {
     category: s.category ?? "",
     tags: s.tags ?? [],
     readingTime: s.readingTime ?? 5,
-    author: { name: s.author?.name ?? "Psychedelic Safari", role: s.author?.role ?? "Field Research" },
+    author: {
+      name: s.author?.name ?? "Psychedelic Safari",
+      role: s.author?.role ?? "Field Research",
+    },
     content: "",
     featuredImage: s.featuredImage?.image?.asset
-      ? { url: "", alt: s.featuredImage.alt ?? undefined, caption: s.featuredImage.caption ?? undefined }
+      ? {
+          url: "",
+          alt: s.featuredImage.alt ?? undefined,
+          caption: s.featuredImage.caption ?? undefined,
+        }
       : undefined,
     seo: { title: s.title, description: s.seoDescription ?? "", keywords: s.tags ?? [] },
   };

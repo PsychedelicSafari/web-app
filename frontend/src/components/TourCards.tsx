@@ -45,9 +45,24 @@ interface TourCardsProps {
 }
 
 const DEFAULT_INDEX_ROWS: IndexRow[] = [
-  { id: "a", name: "Kirstenbosch Wild Side", meta: "Half day · from R300 / hr", href: "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2" },
-  { id: "b", name: "Half-Day Peninsula Safari", meta: "Private · from R2,000 / group", href: "https://wa.me/27795236855?text=Half-Day%20Peninsula%20Safari" },
-  { id: "c", name: "Full-Day Private Safari", meta: "Private · from R3,000 / group", href: "https://wa.me/27795236855?text=Full-Day%20Private%20Safari" },
+  {
+    id: "a",
+    name: "Kirstenbosch Wild Side",
+    meta: "Half day · from R300 / hr",
+    href: "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
+  },
+  {
+    id: "b",
+    name: "Half-Day Peninsula Safari",
+    meta: "Private · from R2,000 / group",
+    href: "https://wa.me/27795236855?text=Half-Day%20Peninsula%20Safari",
+  },
+  {
+    id: "c",
+    name: "Full-Day Private Safari",
+    meta: "Private · from R3,000 / group",
+    href: "https://wa.me/27795236855?text=Full-Day%20Private%20Safari",
+  },
   { id: "d", name: "Custom festival itinerary", meta: "By arrangement", href: "#contact" },
 ];
 
@@ -62,7 +77,8 @@ const DEFAULT_CARDS = [
     price: "R300",
     priceUnit: "per hour",
     ctaLabel: "Book on Viator",
-    ctaHref: "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
+    ctaHref:
+      "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
     ctaExternal: true,
     image: null,
     imageAlt: "Forest trail and boulders near Cape Town",
@@ -79,7 +95,8 @@ const DEFAULT_CARDS = [
     price: "R2,000",
     priceUnit: "per group",
     ctaLabel: "WhatsApp",
-    ctaHref: "https://wa.me/27795236855?text=Hi%2C+I%27m+interested+in+the+Half-Day+Peninsula+Safari",
+    ctaHref:
+      "https://wa.me/27795236855?text=Hi%2C+I%27m+interested+in+the+Half-Day+Peninsula+Safari",
     ctaExternal: true,
     image: null,
     imageAlt: "Coastal cliffs and bay view, Cape Peninsula",
@@ -106,7 +123,11 @@ const DEFAULT_CARDS = [
 ];
 
 const CARD_SHADOWS = ["shadow-hard-pink", "shadow-hard-cyan", "shadow-hard-sunset"] as const;
-const GRADS = ["from-[#6a9e8e] to-[#3d6b5c]", "from-[#c97a8f] to-[#7a3d4f]", "from-[#d4a84b] to-[#8a6a2a]"];
+const GRADS = [
+  "from-[#6a9e8e] to-[#3d6b5c]",
+  "from-[#c97a8f] to-[#7a3d4f]",
+  "from-[#d4a84b] to-[#8a6a2a]",
+];
 const _LOCAL_IMAGES = [capeImages.alphenTrail, capeImages.coastalCliffs, capeImages.houtBay];
 
 function WhatsAppIcon() {
@@ -119,7 +140,8 @@ function WhatsAppIcon() {
 
 export function TourCards({ indexData, cards }: TourCardsProps) {
   const yearLabel = indexData?.yearLabel ?? "2026 Exclusives";
-  const footerNote = indexData?.footerNote ?? "Small groups only. We prefer quality breakthroughs over quantity.";
+  const footerNote =
+    indexData?.footerNote ?? "Small groups only. We prefer quality breakthroughs over quantity.";
   const ctaLabel = indexData?.ctaLabel ?? "Book the collection";
   const ctaHref = indexData?.ctaHref ?? "#contact";
   const indexRows = indexData?.indexRows?.length ? indexData.indexRows : DEFAULT_INDEX_ROWS;
@@ -131,7 +153,10 @@ export function TourCards({ indexData, cards }: TourCardsProps) {
       className="relative border-b border-[var(--color-ink)] bg-[var(--color-vacation-mint)] px-4 py-16 md:px-8 md:py-24"
     >
       <div className="grain pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-      <div className="pattern-triangles pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+      <div
+        className="pattern-triangles pointer-events-none absolute inset-0 opacity-30"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
@@ -145,7 +170,10 @@ export function TourCards({ indexData, cards }: TourCardsProps) {
             <table className="mt-8 w-full border-collapse font-display text-sm">
               <tbody>
                 {indexRows.map((row) => (
-                  <tr key={row.id} className="border-t border-[var(--color-ink)]/15 first:border-t-0">
+                  <tr
+                    key={row.id}
+                    className="border-t border-[var(--color-ink)]/15 first:border-t-0"
+                  >
                     <td className="w-10 py-3 align-top font-semibold">
                       {(row.id ?? "").toUpperCase()}.
                     </td>
@@ -179,7 +207,9 @@ export function TourCards({ indexData, cards }: TourCardsProps) {
             {tours.map((tour, i) => {
               const sanityImg = (tour as TourCard).image;
               const imgSrc = sanityImg?.asset
-                ? urlFor(sanityImg as SanityImageSource).width(600).url()
+                ? urlFor(sanityImg as SanityImageSource)
+                    .width(600)
+                    .url()
                 : (DEFAULT_CARDS[i]?.localImage ?? capeImages.alphenTrail);
               const grad = GRADS[i % GRADS.length];
               const isWhatsApp = (tour.ctaLabel ?? "").toLowerCase().includes("whatsapp");
@@ -189,7 +219,9 @@ export function TourCards({ indexData, cards }: TourCardsProps) {
                   key={tour._id}
                   className={`frame-ink-2 flex flex-col overflow-hidden bg-[var(--color-cream)] sm:flex-row ${CARD_SHADOWS[i % CARD_SHADOWS.length]}`}
                 >
-                  <div className={`relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:min-h-[220px] sm:w-[42%] ${grad}`}>
+                  <div
+                    className={`relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:min-h-[220px] sm:w-[42%] ${grad}`}
+                  >
                     <Image
                       src={imgSrc}
                       alt={tour.imageAlt ?? ""}

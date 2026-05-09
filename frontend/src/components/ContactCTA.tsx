@@ -28,15 +28,19 @@ interface ContactData {
 export function ContactCTA({ data }: { data?: ContactData | null }) {
   const eyebrow = data?.eyebrow ?? "Get in touch";
   const heading = data?.heading ?? "Ready when you are";
-  const body = data?.body ?? "WhatsApp is fastest. We reply within 24 hours, often sooner. Your ego has been notified.";
+  const body =
+    data?.body ??
+    "WhatsApp is fastest. We reply within 24 hours, often sooner. Your ego has been notified.";
   const waNumber = data?.whatsappNumber ?? "27795236855";
-  const waMessage = data?.whatsappMessage ?? "Hi%2C+I%27d+like+to+book+a+Psychedelic+Safari+experience";
+  const waMessage =
+    data?.whatsappMessage ?? "Hi%2C+I%27d+like+to+book+a+Psychedelic+Safari+experience";
   const baseCampLabel = data?.baseCampLabel ?? "Base camp";
   const baseCampName = data?.baseCampName ?? "Panorama Guest House and Forest Sanctuary";
   const baseCampAddress = data?.baseCampAddress ?? "10 Orchard Heights, Newlands, Cape Town";
   const responseTimeText = data?.responseTimeText ?? "Within 24 hours · WhatsApp preferred";
   const newsletterHeading = data?.newsletterHeading ?? "Trip notes in your inbox";
-  const newsletterBody = data?.newsletterBody ?? 'Mention "updates" in your enquiry. No automated newsletter yet.';
+  const newsletterBody =
+    data?.newsletterBody ?? 'Mention "updates" in your enquiry. No automated newsletter yet.';
   const legalDisclaimer =
     data?.legalDisclaimer ??
     "This website does not provide medical advice. Psychedelic experiences carry real risks. Always consult a qualified healthcare professional. Screening is mandatory for facilitated experiences we help arrange.";
@@ -51,7 +55,9 @@ export function ContactCTA({ data }: { data?: ContactData | null }) {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const subject = encodeURIComponent(`Psychedelic Safari enquiry from ${form.name}`);
-    const emailBody = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+    const emailBody = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`,
+    );
     window.location.href = `mailto:dfp@psychedelicsafari.guide?subject=${subject}&body=${emailBody}`;
     setSent(true);
   }

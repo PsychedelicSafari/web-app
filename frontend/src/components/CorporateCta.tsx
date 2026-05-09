@@ -22,7 +22,8 @@ const DEFAULT_PERKS = [
 export function CorporateCta({ data }: { data?: CorporateCtaData | null }) {
   const headline = data?.headline ?? "Show us you take this work seriously.";
   const subheading =
-    data?.subheading ?? "Somewhere between a travel agency and a consciousness upgrade. We find that funny too.";
+    data?.subheading ??
+    "Somewhere between a travel agency and a consciousness upgrade. We find that funny too.";
   const perks = data?.perks?.length ? data.perks : DEFAULT_PERKS;
   const couponTitle = data?.couponTitle ?? "The Safari Clipper";
   const couponDiscount = data?.couponDiscount ?? "30% OFF";
@@ -47,7 +48,9 @@ export function CorporateCta({ data }: { data?: CorporateCtaData | null }) {
           <ul className="mt-8 space-y-3 font-display text-sm leading-relaxed text-[var(--color-cream)]/85">
             {perks.map((item) => (
               <li key={item} className="flex gap-3">
-                <span className="text-[var(--color-mustard)]" aria-hidden="true">•</span>
+                <span className="text-[var(--color-mustard)]" aria-hidden="true">
+                  •
+                </span>
                 {item}
               </li>
             ))}
@@ -103,13 +106,15 @@ export function CorporateCta({ data }: { data?: CorporateCtaData | null }) {
                   psychedelicsafari.guide
                 </p>
                 <div className="flex items-end gap-px" aria-hidden="true">
-                  {[3, 5, 2, 4, 6, 2, 5, 3, 4, 2, 6, 3, 5, 4, 2, 3, 5, 6, 2, 4, 3, 5].map((h, idx) => (
-                    <div
-                      key={idx}
-                      className="bg-[var(--color-ink)]/50"
-                      style={{ width: "1px", height: `${h * 2 + 4}px` }}
-                    />
-                  ))}
+                  {[3, 5, 2, 4, 6, 2, 5, 3, 4, 2, 6, 3, 5, 4, 2, 3, 5, 6, 2, 4, 3, 5].map(
+                    (h, idx) => (
+                      <div
+                        key={idx}
+                        className="bg-[var(--color-ink)]/50"
+                        style={{ width: "1px", height: `${h * 2 + 4}px` }}
+                      />
+                    ),
+                  )}
                   <span className="ml-1 font-mono text-[7px] text-[var(--color-ink)]/35">
                     0 27795 23685 5
                   </span>

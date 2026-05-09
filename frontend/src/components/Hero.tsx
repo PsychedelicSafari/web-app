@@ -51,14 +51,17 @@ export function Hero({ data }: { data?: HeroData | null }) {
   const secondaryLabel = data?.subHeroSecondaryLabel ?? "See the circuit";
   const secondaryHref = data?.subHeroSecondaryHref ?? "#events";
 
-  const gridImages =
-    data?.subHeroImages?.length
-      ? data.subHeroImages.map((img, i) => ({
-          src: img.image?.asset ? urlFor(img.image as SanityImageSource).width(560).url() : DEFAULT_GRID_IMAGES[i]?.src ?? "",
-          alt: img.alt ?? DEFAULT_GRID_IMAGES[i]?.alt ?? "",
-          sanity: !!img.image?.asset,
-        }))
-      : DEFAULT_GRID_IMAGES.map((img) => ({ ...img, sanity: false }));
+  const gridImages = data?.subHeroImages?.length
+    ? data.subHeroImages.map((img, i) => ({
+        src: img.image?.asset
+          ? urlFor(img.image as SanityImageSource)
+              .width(560)
+              .url()
+          : (DEFAULT_GRID_IMAGES[i]?.src ?? ""),
+        alt: img.alt ?? DEFAULT_GRID_IMAGES[i]?.alt ?? "",
+        sanity: !!img.image?.asset,
+      }))
+    : DEFAULT_GRID_IMAGES.map((img) => ({ ...img, sanity: false }));
 
   const hasSanityHero = !!data?.heroImage?.asset;
 
@@ -72,7 +75,9 @@ export function Hero({ data }: { data?: HeroData | null }) {
         <div className="absolute inset-0">
           {hasSanityHero ? (
             <Image
-              src={urlFor(data!.heroImage as SanityImageSource).width(1600).url()}
+              src={urlFor(data!.heroImage as SanityImageSource)
+                .width(1600)
+                .url()}
               alt="Psychedelic Safari — Cape Town"
               fill
               className="object-cover"
@@ -126,12 +131,18 @@ export function Hero({ data }: { data?: HeroData | null }) {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs font-bold tracking-[0.1em] text-[var(--color-muted)] uppercase">
             {chips.map((chip, i) => (
               <>
-                <span key={chip} className="font-funk">{chip}</span>
+                <span key={chip} className="font-funk">
+                  {chip}
+                </span>
                 {i < chips.length - 1 && (
                   <span
                     key={`sep-${i}`}
                     aria-hidden="true"
-                    className={i % 2 === 0 ? "text-[var(--color-neon-pink)]" : "text-[var(--color-neon-cyan)]"}
+                    className={
+                      i % 2 === 0
+                        ? "text-[var(--color-neon-pink)]"
+                        : "text-[var(--color-neon-cyan)]"
+                    }
                   >
                     ◆
                   </span>
