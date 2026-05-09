@@ -116,7 +116,7 @@ export const circuitPageQuery = groq`*[_type == "circuitPage" && _id == "circuit
   ctaBlockHref
 }`;
 
-export const circuitEventsQuery = groq`*[_type == "circuitEvent"] | order(dateStart asc) {
+export const circuitEventBySlugQuery = groq`*[_type == "circuitEvent" && slug.current == $slug][0] {
   _id,
   name,
   "slug": slug.current,
@@ -134,6 +134,31 @@ export const circuitEventsQuery = groq`*[_type == "circuitEvent"] | order(dateSt
   image,
   imageAlt,
   gradient
+}`;
+
+export const circuitEventSlugsQuery = groq`*[_type == "circuitEvent"] {
+  "slug": slug.current
+}`;
+
+export const circuitEventsQuery = groq`*[_type == "circuitEvent"] | order(coalesce(order, 9999) asc, dateStart asc) {
+  _id,
+  name,
+  "slug": slug.current,
+  type,
+  dates,
+  dateStart,
+  dateEnd,
+  location,
+  region,
+  description,
+  website,
+  note,
+  relevance,
+  category,
+  image,
+  imageAlt,
+  gradient,
+  order
 }`;
 
 export const fieldNotesPageQuery = groq`*[_type == "fieldNotesPage" && _id == "fieldNotesPage-singleton"][0] {
