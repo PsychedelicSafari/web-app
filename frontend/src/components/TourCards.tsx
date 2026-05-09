@@ -1,8 +1,50 @@
 import Image from "next/image";
 
 import { capeImages } from "@/lib/cape-images";
+import { urlFor } from "@/lib/sanity/image";
+import type { SanityImageSource } from "@sanity/image-url";
 
-const exclusives = [
+interface SanityImage {
+  asset?: SanityImageSource;
+}
+
+interface IndexRow {
+  id?: string | null;
+  name?: string | null;
+  meta?: string | null;
+  href?: string | null;
+}
+
+interface TourIndexData {
+  yearLabel?: string | null;
+  footerNote?: string | null;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
+  indexRows?: IndexRow[] | null;
+}
+
+interface TourCard {
+  _id: string;
+  label?: string | null;
+  name?: string | null;
+  tagline?: string | null;
+  duration?: string | null;
+  groupSize?: string | null;
+  price?: string | null;
+  priceUnit?: string | null;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
+  ctaExternal?: boolean | null;
+  image?: SanityImage | null;
+  imageAlt?: string | null;
+}
+
+interface TourCardsProps {
+  indexData?: TourIndexData | null;
+  cards?: TourCard[] | null;
+}
+
+const DEFAULT_INDEX_ROWS: IndexRow[] = [
   {
     id: "a",
     name: "Kirstenbosch Wild Side",
@@ -21,19 +63,12 @@ const exclusives = [
     meta: "Private · from R3,000 / group",
     href: "https://wa.me/27795236855?text=Full-Day%20Private%20Safari",
   },
-  {
-    id: "d",
-    name: "Custom festival itinerary",
-    meta: "By arrangement",
-    href: "#contact",
-  },
+  { id: "d", name: "Custom festival itinerary", meta: "By arrangement", href: "#contact" },
 ];
 
-const cardShadows = ["shadow-hard-pink", "shadow-hard-cyan", "shadow-hard-sunset"] as const;
-
-const tours = [
+const DEFAULT_CARDS = [
   {
-    id: "forest-walk",
+    _id: "forest-walk",
     label: "Signature tour",
     name: "Kirstenbosch Wild Side",
     tagline: "Wild edges of Kirstenbosch: indigenous forest and Afro Temperate biodiversity.",
@@ -41,16 +76,17 @@ const tours = [
     groupSize: "Up to 6",
     price: "R300",
     priceUnit: "per hour",
-    cta: "Book on Viator",
+    ctaLabel: "Book on Viator",
     ctaHref:
       "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
     ctaExternal: true,
-    grad: "from-[#6a9e8e] to-[#3d6b5c]",
-    image: capeImages.alphenTrail,
+    image: null,
     imageAlt: "Forest trail and boulders near Cape Town",
+    localImage: capeImages.alphenTrail,
+    grad: "from-[#6a9e8e] to-[#3d6b5c]",
   },
   {
-    id: "half-day",
+    _id: "half-day",
     label: "Most popular",
     name: "Half-Day Peninsula Safari",
     tagline: "Sacred sites, mountain paths, and coastline in one focused half day.",
@@ -58,16 +94,17 @@ const tours = [
     groupSize: "Up to 3",
     price: "R2,000",
     priceUnit: "per group",
-    cta: "WhatsApp",
+    ctaLabel: "WhatsApp",
     ctaHref:
       "https://wa.me/27795236855?text=Hi%2C+I%27m+interested+in+the+Half-Day+Peninsula+Safari",
     ctaExternal: true,
-    grad: "from-[#c97a8f] to-[#7a3d4f]",
-    image: capeImages.coastalCliffs,
+    image: null,
     imageAlt: "Coastal cliffs and bay view, Cape Peninsula",
+    localImage: capeImages.coastalCliffs,
+    grad: "from-[#c97a8f] to-[#7a3d4f]",
   },
   {
-    id: "full-day",
+    _id: "full-day",
     label: "Signature experience",
     name: "Full-Day Private Safari",
     tagline: "Forest, mountain, ceremony space, and coast. Pack light. You won't need the baggage.",
@@ -75,14 +112,23 @@ const tours = [
     groupSize: "Up to 3",
     price: "R3,000",
     priceUnit: "per group",
-    cta: "WhatsApp",
+    ctaLabel: "WhatsApp",
     ctaHref: "https://wa.me/27795236855?text=Hi%2C+I%27m+interested+in+the+Full-Day+Private+Safari",
     ctaExternal: true,
-    grad: "from-[#d4a84b] to-[#8a6a2a]",
-    image: capeImages.houtBay,
+    image: null,
     imageAlt: "Harbour and mountains at Hout Bay, Cape Town",
+    localImage: capeImages.houtBay,
+    grad: "from-[#d4a84b] to-[#8a6a2a]",
   },
 ];
+
+const CARD_SHADOWS = ["shadow-hard-pink", "shadow-hard-cyan", "shadow-hard-sunset"] as const;
+const GRADS = [
+  "from-[#6a9e8e] to-[#3d6b5c]",
+  "from-[#c97a8f] to-[#7a3d4f]",
+  "from-[#d4a84b] to-[#8a6a2a]",
+];
+const _LOCAL_IMAGES = [capeImages.alphenTrail, capeImages.coastalCliffs, capeImages.houtBay];
 
 function WhatsAppIcon() {
   return (
@@ -92,7 +138,15 @@ function WhatsAppIcon() {
   );
 }
 
-export function TourCards() {
+export function TourCards({ indexData, cards }: TourCardsProps) {
+  const yearLabel = indexData?.yearLabel ?? "2026 Exclusives";
+  const footerNote =
+    indexData?.footerNote ?? "Small groups only. We prefer quality breakthroughs over quantity.";
+  const ctaLabel = indexData?.ctaLabel ?? "Book the collection";
+  const ctaHref = indexData?.ctaHref ?? "#contact";
+  const indexRows = indexData?.indexRows?.length ? indexData.indexRows : DEFAULT_INDEX_ROWS;
+  const tours = cards?.length ? cards : DEFAULT_CARDS;
+
   return (
     <section
       id="tours"
@@ -106,25 +160,26 @@ export function TourCards() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* vacation.inc “2025 Exclusives” index panel */}
           <div className="frame-ink shadow-hard flex flex-col bg-[var(--color-cream)]/90 p-6 backdrop-blur-sm lg:col-span-5">
             <p className="font-funk text-2xl font-extrabold leading-tight md:text-3xl">
               Psychedelic Safari
             </p>
             <p className="font-funk mt-2 text-lg font-semibold text-[var(--color-neon-pink)]">
-              2026 Exclusives
+              {yearLabel}
             </p>
             <table className="mt-8 w-full border-collapse font-display text-sm">
               <tbody>
-                {exclusives.map((row) => (
+                {indexRows.map((row) => (
                   <tr
                     key={row.id}
                     className="border-t border-[var(--color-ink)]/15 first:border-t-0"
                   >
-                    <td className="w-10 py-3 align-top font-semibold">{row.id.toUpperCase()}.</td>
+                    <td className="w-10 py-3 align-top font-semibold">
+                      {(row.id ?? "").toUpperCase()}.
+                    </td>
                     <td className="py-3">
                       <a
-                        href={row.href}
+                        href={row.href ?? "#"}
                         className="font-semibold text-[var(--color-ink)] underline-offset-2 hover:underline"
                       >
                         {row.name}
@@ -138,69 +193,79 @@ export function TourCards() {
               </tbody>
             </table>
             <a
-              href="#contact"
+              href={ctaHref}
               className="frame-ink shadow-hard-mustard mt-8 inline-flex w-full items-center justify-center rounded-full bg-[var(--color-mustard)] py-3.5 text-center font-display text-xs font-semibold tracking-[0.15em] text-[var(--color-ink)] uppercase"
             >
-              Book the collection
+              {ctaLabel}
             </a>
             <p className="mt-4 text-center font-display text-[10px] text-[var(--color-muted)]">
-              Small groups only. We prefer quality breakthroughs over quantity.
+              {footerNote}
             </p>
           </div>
 
-          {/* Product-style tiles */}
           <div className="flex flex-col gap-8 lg:col-span-7">
-            {tours.map((tour, i) => (
-              <article
-                key={tour.id}
-                className={`frame-ink-2 flex flex-col overflow-hidden bg-[var(--color-cream)] sm:flex-row ${cardShadows[i % cardShadows.length]}`}
-              >
-                <div
-                  className={`relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:min-h-[220px] sm:w-[42%] ${tour.grad}`}
+            {tours.map((tour, i) => {
+              const sanityImg = (tour as TourCard).image;
+              const imgSrc = sanityImg?.asset
+                ? urlFor(sanityImg as SanityImageSource)
+                    .width(600)
+                    .url()
+                : (DEFAULT_CARDS[i]?.localImage ?? capeImages.alphenTrail);
+              const grad = GRADS[i % GRADS.length];
+              const isWhatsApp = (tour.ctaLabel ?? "").toLowerCase().includes("whatsapp");
+
+              return (
+                <article
+                  key={tour._id}
+                  className={`frame-ink-2 flex flex-col overflow-hidden bg-[var(--color-cream)] sm:flex-row ${CARD_SHADOWS[i % CARD_SHADOWS.length]}`}
                 >
-                  <Image
-                    src={tour.image}
-                    alt={tour.imageAlt}
-                    fill
-                    className="object-cover mix-blend-normal"
-                    sizes="(max-width: 640px) 100vw, 40vw"
-                  />
                   <div
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.2),transparent_55%)]"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <p className="text-[0.65rem] font-semibold tracking-[0.25em] text-[var(--color-muted)] uppercase">
-                    {tour.label}
-                  </p>
-                  <h3 className="font-display mt-2 text-2xl">{tour.name}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
-                    {tour.tagline}
-                  </p>
-                  <p className="mt-4 text-xs text-[var(--color-muted)]">
-                    {tour.duration} · {tour.groupSize}
-                  </p>
-                  <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-[var(--color-ink)]/10 pt-6">
-                    <p className="font-display text-3xl">
-                      {tour.price}{" "}
-                      <span className="text-sm font-sans font-normal text-[var(--color-muted)]">
-                        {tour.priceUnit}
-                      </span>
-                    </p>
-                    <a
-                      href={tour.ctaHref}
-                      target={tour.ctaExternal ? "_blank" : undefined}
-                      rel={tour.ctaExternal ? "noopener noreferrer" : undefined}
-                      className="frame-ink inline-flex items-center gap-2 rounded-full bg-[var(--color-mustard)] px-6 py-2.5 text-sm font-semibold text-[var(--color-ink)]"
-                    >
-                      {tour.cta === "WhatsApp" && <WhatsAppIcon />}
-                      {tour.cta}
-                    </a>
+                    className={`relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:min-h-[220px] sm:w-[42%] ${grad}`}
+                  >
+                    <Image
+                      src={imgSrc}
+                      alt={tour.imageAlt ?? ""}
+                      fill
+                      className="object-cover mix-blend-normal"
+                      sizes="(max-width: 640px) 100vw, 40vw"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.2),transparent_55%)]"
+                      aria-hidden="true"
+                    />
                   </div>
-                </div>
-              </article>
-            ))}
+                  <div className="flex flex-1 flex-col p-6 md:p-8">
+                    <p className="text-[0.65rem] font-semibold tracking-[0.25em] text-[var(--color-muted)] uppercase">
+                      {tour.label}
+                    </p>
+                    <h3 className="font-display mt-2 text-2xl">{tour.name}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
+                      {tour.tagline}
+                    </p>
+                    <p className="mt-4 text-xs text-[var(--color-muted)]">
+                      {tour.duration} · {tour.groupSize}
+                    </p>
+                    <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-[var(--color-ink)]/10 pt-6">
+                      <p className="font-display text-3xl">
+                        {tour.price}{" "}
+                        <span className="text-sm font-sans font-normal text-[var(--color-muted)]">
+                          {tour.priceUnit}
+                        </span>
+                      </p>
+                      <a
+                        href={tour.ctaHref ?? "#"}
+                        target={tour.ctaExternal ? "_blank" : undefined}
+                        rel={tour.ctaExternal ? "noopener noreferrer" : undefined}
+                        className="frame-ink inline-flex items-center gap-2 rounded-full bg-[var(--color-mustard)] px-6 py-2.5 text-sm font-semibold text-[var(--color-ink)]"
+                      >
+                        {isWhatsApp && <WhatsAppIcon />}
+                        {tour.ctaLabel}
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

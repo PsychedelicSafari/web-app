@@ -6,12 +6,27 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { FieldNoteMarkdown } from "@/components/field-notes/FieldNoteMarkdown";
+import { FieldNotePortableText } from "@/components/field-notes/FieldNotePortableText";
 import { FieldNoteCard } from "@/components/field-notes/FieldNoteCard";
 import { getAllFieldNotes, getFieldNoteBySlug } from "@/lib/field-notes";
 import { JsonLd } from "@/components/JsonLd";
+import { client } from "@/lib/sanity/client";
+import { fieldNoteBySlugQuery, fieldNoteSlugsQuery } from "@/lib/sanity/queries";
+import { urlFor } from "@/lib/sanity/image";
+import type { SanityImageSource } from "@sanity/image-url";
+import type { TypedObject } from "@portabletext/types";
 
 export async function generateStaticParams() {
-  return getAllFieldNotes().map((note) => ({ slug: note.slug }));
+  const [sanitySlugs, localNotes] = await Promise.all([
+    client.fetch(fieldNoteSlugsQuery).catch(() => []),
+    Promise.resolve(getAllFieldNotes()),
+  ]);
+
+  const slugSet = new Set<string>();
+  (sanitySlugs as { slug: string }[]).forEach((s) => slugSet.add(s.slug));
+  localNotes.forEach((n: { slug: string }) => slugSet.add(n.slug));
+
+  return Array.from(slugSet).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -20,32 +35,42 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const note = getFieldNoteBySlug(slug);
 
-  if (!note) {
-    return { title: "Not Found" };
-  }
+  const sanityNote = await client.fetch(fieldNoteBySlugQuery, { slug }).catch(() => null);
+  const note = sanityNote ?? getFieldNoteBySlug(slug);
+
+  if (!note) return { title: "Not Found" };
+
+  const seo =
+    sanityNote?.seo ??
+    (
+      note as {
+        seo?: { title?: string; description?: string; keywords?: string[]; ogImage?: string };
+      }
+    ).seo;
 
   return {
-    title: `${note.seo.title} | Psychedelic Safari`,
-    description: note.seo.description,
-    keywords: note.seo.keywords,
+    title: `${seo?.title ?? note.title} | Psychedelic Safari`,
+    description: seo?.description ?? "",
+    keywords: seo?.keywords,
     openGraph: {
-      title: note.seo.title,
-      description: note.seo.description,
-      images: note.seo.ogImage ? [note.seo.ogImage] : undefined,
+      title: seo?.title ?? note.title,
+      description: seo?.description ?? "",
+      images: seo?.ogImage ? [seo.ogImage] : undefined,
       type: "article",
-      publishedTime: note.publishedAt,
-      authors: [note.author.name],
+      publishedTime: sanityNote?.publishedAt ?? (note as { publishedAt?: string }).publishedAt,
+      authors: [
+        sanityNote?.author?.name ??
+          (note as { author?: { name?: string } }).author?.name ??
+          "Psychedelic Safari",
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: note.seo.title,
-      description: note.seo.description,
+      title: seo?.title ?? note.title,
+      description: seo?.description ?? "",
     },
-    alternates: {
-      canonical: `/field-notes/${note.slug}`,
-    },
+    alternates: { canonical: `/field-notes/${slug}` },
   };
 }
 
@@ -59,29 +84,44 @@ function formatDate(dateStr: string): string {
 
 export default async function FieldNotePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const note = getFieldNoteBySlug(slug);
 
-  if (!note) {
-    notFound();
-  }
+  const sanityNote = await client.fetch(fieldNoteBySlugQuery, { slug }).catch(() => null);
+  const localNote = getFieldNoteBySlug(slug);
 
-  const allNotes = getAllFieldNotes();
-  const related = allNotes
-    .filter((n) => n.id !== note.id && n.category === note.category)
+  if (!sanityNote && !localNote) notFound();
+
+  const isSanity = !!sanityNote;
+  const title = sanityNote?.title ?? localNote?.title ?? "";
+  const subtitle = sanityNote?.subtitle ?? localNote?.subtitle;
+  const publishedAt = sanityNote?.publishedAt ?? localNote?.publishedAt ?? "";
+  const readingTime = sanityNote?.readingTime ?? localNote?.readingTime ?? 5;
+  const authorName = sanityNote?.author?.name ?? localNote?.author?.name ?? "Psychedelic Safari";
+  const authorRole = sanityNote?.author?.role ?? localNote?.author?.role ?? "Field Research";
+  const category = sanityNote?.category ?? localNote?.category ?? "";
+
+  const hasSanityFeaturedImg = isSanity && sanityNote?.featuredImage?.image?.asset;
+  const featuredImgSrc = hasSanityFeaturedImg
+    ? urlFor(sanityNote!.featuredImage!.image as SanityImageSource)
+        .width(1200)
+        .url()
+    : localNote?.featuredImage?.url;
+  const featuredImgAlt =
+    (isSanity ? sanityNote?.featuredImage?.alt : localNote?.featuredImage?.alt) ?? title;
+  const featuredImgCaption = isSanity
+    ? sanityNote?.featuredImage?.caption
+    : localNote?.featuredImage?.caption;
+
+  const allLocalNotes = getAllFieldNotes();
+  const related = allLocalNotes
+    .filter((n) => n.slug !== slug && n.category === category)
     .slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: note.title,
-    description: note.seo.description,
-    image: note.featuredImage?.url || note.seo.ogImage,
-    datePublished: note.publishedAt,
-    dateModified: note.updatedAt,
-    author: {
-      "@type": "Organization",
-      name: note.author.name,
-    },
+    headline: title,
+    datePublished: publishedAt,
+    author: { "@type": "Organization", name: authorName },
     publisher: {
       "@type": "Organization",
       name: "Psychedelic Safari",
@@ -93,15 +133,9 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
     <>
       <Nav />
       <main className="min-h-screen bg-[var(--color-cream)] text-[var(--color-ink)]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={jsonLd} />
 
         <article className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
-          {/* Breadcrumbs */}
           <nav className="mb-8 flex items-center gap-2 text-xs text-[var(--color-muted)]">
             <Link href="/" className="hover:text-[var(--color-ink)]">
               Home
@@ -111,38 +145,34 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
               Field Notes
             </Link>
             <span>/</span>
-            <span className="text-[var(--color-neon-pink)]">{note.category}</span>
+            <span className="text-[var(--color-neon-pink)]">{category}</span>
           </nav>
 
-          {/* Header */}
           <header className="mb-10">
             <span className="inline-block rounded-full border border-[var(--color-ink)] bg-[var(--color-cream)] px-3 py-1 text-[0.6rem] font-bold tracking-[0.15em] uppercase">
-              {note.category}
+              {category}
             </span>
             <h1 className="font-funk mt-4 text-3xl font-extrabold tracking-tight md:text-4xl lg:text-5xl">
-              {note.title}
+              {title}
             </h1>
-            {note.subtitle && (
-              <p className="mt-4 text-lg leading-relaxed text-[var(--color-muted)]">
-                {note.subtitle}
-              </p>
+            {subtitle && (
+              <p className="mt-4 text-lg leading-relaxed text-[var(--color-muted)]">{subtitle}</p>
             )}
             <div className="mt-6 flex flex-wrap items-center gap-4 border-b border-[var(--color-ink)]/15 pb-6 text-xs text-[var(--color-muted)]">
-              <span>{formatDate(note.publishedAt)}</span>
+              <span>{formatDate(publishedAt)}</span>
               <span>·</span>
-              <span>{note.readingTime} min read</span>
+              <span>{readingTime} min read</span>
               <span>·</span>
-              <span>{note.author.name}</span>
+              <span>{authorName}</span>
             </div>
           </header>
 
-          {/* Featured image */}
-          {note.featuredImage && (
+          {featuredImgSrc && (
             <figure className="mb-10">
               <div className="frame-ink relative aspect-[16/10] overflow-hidden">
                 <Image
-                  src={note.featuredImage.url}
-                  alt={note.featuredImage.alt || note.title}
+                  src={featuredImgSrc}
+                  alt={featuredImgAlt}
                   fill
                   className="object-cover"
                   priority
@@ -150,32 +180,33 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
                 />
                 <div className="memphis-dots pointer-events-none absolute inset-0 opacity-15 mix-blend-overlay" />
               </div>
-              {note.featuredImage.caption && (
+              {featuredImgCaption && (
                 <figcaption className="mt-3 text-center text-xs italic text-[var(--color-muted)]">
-                  {note.featuredImage.caption}
+                  {featuredImgCaption}
                 </figcaption>
               )}
             </figure>
           )}
 
-          {/* Body */}
-          <FieldNoteMarkdown content={note.content} />
+          {isSanity && sanityNote?.body ? (
+            <FieldNotePortableText content={sanityNote.body as TypedObject[]} />
+          ) : localNote?.content ? (
+            <FieldNoteMarkdown content={localNote.content} />
+          ) : null}
 
-          {/* Author card */}
           <div className="mt-12 border-t border-[var(--color-ink)]/15 pt-8">
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-vacation-mint)] font-funk text-lg font-bold">
                 PS
               </div>
               <div>
-                <p className="font-display font-semibold">{note.author.name}</p>
-                <p className="text-xs text-[var(--color-muted)]">{note.author.role}</p>
+                <p className="font-display font-semibold">{authorName}</p>
+                <p className="text-xs text-[var(--color-muted)]">{authorRole}</p>
               </div>
             </div>
           </div>
         </article>
 
-        {/* Related notes */}
         {related.length > 0 && (
           <section className="border-t border-[var(--color-ink)]/15 px-5 py-16 md:px-8">
             <div className="mx-auto max-w-6xl">

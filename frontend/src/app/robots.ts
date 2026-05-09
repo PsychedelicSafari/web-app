@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/_next/static/", "/_next/image", "/api/"],
     },
     sitemap: "https://psychedelicsafari.guide/sitemap.xml",
   };
