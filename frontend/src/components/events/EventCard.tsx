@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
+import Link from "next/link";
 
 import type { SiteEvent } from "@/lib/events";
 
@@ -22,19 +20,21 @@ function RelevanceDots({ score }: { score: number }) {
 }
 
 export function EventCard({ event }: { event: SiteEvent }) {
-  const [expanded, setExpanded] = useState(false);
   const hasImage = Boolean(event.image);
 
   return (
-    <article className="frame-ink shadow-hard flex flex-col overflow-hidden bg-[var(--color-cream-warm)] md:flex-row">
-      {/* Image panel — fixed aspect, no stretching */}
+    <Link
+      href={`/the-circuit/${event.slug}`}
+      className="frame-ink shadow-hard group flex flex-col overflow-hidden bg-[var(--color-cream-warm)] transition-shadow hover:shadow-hard-mustard md:flex-row"
+    >
+      {/* Image panel — fixed aspect, stretches to fill card height */}
       <div className="relative h-52 shrink-0 overflow-hidden md:h-auto md:w-[40%]">
         {hasImage ? (
           <Image
             src={event.image}
             alt={event.imageAlt}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, 35vw"
           />
         ) : null}
@@ -50,88 +50,23 @@ export function EventCard({ event }: { event: SiteEvent }) {
         <span className="w-fit rounded-full border border-[var(--color-ink)] bg-[var(--color-cream)] px-3 py-1 text-[0.65rem] font-bold tracking-[0.15em] uppercase">
           {event.type}
         </span>
-        <h3 className="font-display mt-4 text-xl">{event.name}</h3>
+        <h3 className="font-display mt-4 text-xl group-hover:text-[var(--color-neon-pink)]">
+          {event.name}
+        </h3>
         <p className="mt-2 text-xs text-[var(--color-muted)]">
           {event.dates} · {event.location}
         </p>
-
-        {/* Description — clamped by default, full when expanded */}
-        <p
-          className={`mt-4 flex-1 text-sm leading-relaxed text-[var(--color-muted)] ${expanded ? "" : "line-clamp-3"}`}
-        >
+        <p className="mt-4 flex-1 line-clamp-3 text-sm leading-relaxed text-[var(--color-muted)]">
           {event.description}
         </p>
 
-        {/* Expanded detail panel */}
-        {expanded && (
-          <div className="mt-4 space-y-3 border-t border-[var(--color-ink)]/10 pt-4 text-sm text-[var(--color-muted)]">
-            {event.website && (
-              <p>
-                <span className="font-semibold text-[var(--color-ink)]">Event listing: </span>
-                <a
-                  href={event.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-4 hover:text-[var(--color-teal-frame)]"
-                >
-                  {event.website.replace(/^https?:\/\//, "")}
-                </a>
-              </p>
-            )}
-            {event.dates && (
-              <p>
-                <span className="font-semibold text-[var(--color-ink)]">When: </span>
-                {event.dates}
-              </p>
-            )}
-            {event.location && (
-              <p>
-                <span className="font-semibold text-[var(--color-ink)]">Where: </span>
-                {event.location}
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* Footer row */}
         <div className="mt-6 flex items-center justify-between border-t border-[var(--color-ink)]/15 pt-4">
           <RelevanceDots score={event.relevance} />
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setExpanded((v) => !v)}
-              className="text-xs text-[var(--color-muted)] underline-offset-4 hover:underline"
-            >
-              {expanded ? "Close" : "More info"}
-            </button>
-            {event.href ? (
-              <a
-                href={event.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-[var(--color-teal-frame)] underline-offset-4 hover:underline"
-              >
-                View event
-              </a>
-            ) : event.website ? (
-              <a
-                href={event.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-[var(--color-teal-frame)] underline-offset-4 hover:underline"
-              >
-                View event
-              </a>
-            ) : (
-              <a
-                href="#contact"
-                className="text-sm font-bold text-[var(--color-muted)] hover:text-[var(--color-ink)]"
-              >
-                Ask us
-              </a>
-            )}
-          </div>
+          <span className="text-sm font-semibold text-[var(--color-teal-frame)] underline-offset-4 group-hover:underline">
+            View event &rarr;
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

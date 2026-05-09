@@ -10,6 +10,8 @@ import type { FieldNote } from "@/lib/field-notes";
 import { JsonLd } from "@/components/JsonLd";
 import { client } from "@/lib/sanity/client";
 import { fieldNotesPageQuery, fieldNotesQuery } from "@/lib/sanity/queries";
+import { urlFor } from "@/lib/sanity/image";
+import type { SanityImageSource } from "@sanity/image-url";
 
 export const metadata: Metadata = {
   title: "Field Notes | Psychedelic Safari",
@@ -93,7 +95,9 @@ function sanityToFieldNote(s: {
     content: "",
     featuredImage: s.featuredImage?.image?.asset
       ? {
-          url: "",
+          url: urlFor(s.featuredImage.image as SanityImageSource)
+            .width(800)
+            .url(),
           alt: s.featuredImage.alt ?? undefined,
           caption: s.featuredImage.caption ?? undefined,
         }
