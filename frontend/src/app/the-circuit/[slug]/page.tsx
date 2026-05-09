@@ -37,6 +37,7 @@ interface SanityCircuitEvent {
   image?: { asset?: unknown } | null;
   imageAlt?: string;
   gradient?: string;
+  order?: number;
 }
 
 const CATEGORY_FALLBACK_IMAGE: Record<string, string> = {

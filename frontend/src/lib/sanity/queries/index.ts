@@ -140,7 +140,7 @@ export const circuitEventSlugsQuery = groq`*[_type == "circuitEvent"] {
   "slug": slug.current
 }`;
 
-export const circuitEventsQuery = groq`*[_type == "circuitEvent"] | order(dateStart asc) {
+export const circuitEventsQuery = groq`*[_type == "circuitEvent"] | order(coalesce(order, 9999) asc, dateStart asc) {
   _id,
   name,
   "slug": slug.current,
@@ -157,7 +157,8 @@ export const circuitEventsQuery = groq`*[_type == "circuitEvent"] | order(dateSt
   category,
   image,
   imageAlt,
-  gradient
+  gradient,
+  order
 }`;
 
 export const fieldNotesPageQuery = groq`*[_type == "fieldNotesPage" && _id == "fieldNotesPage-singleton"][0] {

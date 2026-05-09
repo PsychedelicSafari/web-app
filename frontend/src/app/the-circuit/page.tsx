@@ -54,6 +54,7 @@ interface SanityCircuitEvent {
   image?: { asset?: unknown } | null;
   imageAlt?: string;
   gradient?: string;
+  order?: number;
 }
 
 function sanityToSiteEvent(s: SanityCircuitEvent): SiteEvent {
@@ -125,7 +126,7 @@ export default async function TheCircuitPage({
 
   const allEvents: SiteEvent[] = sanityEvents?.length
     ? (sanityEvents as SanityCircuitEvent[]).map(sanityToSiteEvent)
-    : getAllEvents();
+    : getAllEvents().sort((a, b) => (a.dateStart ?? "").localeCompare(b.dateStart ?? ""));
 
   const filteredEvents = filterEvents(allEvents, category, q);
 
