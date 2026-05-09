@@ -10,7 +10,37 @@ function WhatsAppIcon() {
   );
 }
 
-export function ContactCTA() {
+interface ContactData {
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  whatsappNumber?: string | null;
+  whatsappMessage?: string | null;
+  baseCampLabel?: string | null;
+  baseCampName?: string | null;
+  baseCampAddress?: string | null;
+  responseTimeText?: string | null;
+  newsletterHeading?: string | null;
+  newsletterBody?: string | null;
+  legalDisclaimer?: string | null;
+}
+
+export function ContactCTA({ data }: { data?: ContactData | null }) {
+  const eyebrow = data?.eyebrow ?? "Get in touch";
+  const heading = data?.heading ?? "Ready when you are";
+  const body = data?.body ?? "WhatsApp is fastest. We reply within 24 hours, often sooner. Your ego has been notified.";
+  const waNumber = data?.whatsappNumber ?? "27795236855";
+  const waMessage = data?.whatsappMessage ?? "Hi%2C+I%27d+like+to+book+a+Psychedelic+Safari+experience";
+  const baseCampLabel = data?.baseCampLabel ?? "Base camp";
+  const baseCampName = data?.baseCampName ?? "Panorama Guest House and Forest Sanctuary";
+  const baseCampAddress = data?.baseCampAddress ?? "10 Orchard Heights, Newlands, Cape Town";
+  const responseTimeText = data?.responseTimeText ?? "Within 24 hours · WhatsApp preferred";
+  const newsletterHeading = data?.newsletterHeading ?? "Trip notes in your inbox";
+  const newsletterBody = data?.newsletterBody ?? 'Mention "updates" in your enquiry. No automated newsletter yet.';
+  const legalDisclaimer =
+    data?.legalDisclaimer ??
+    "This website does not provide medical advice. Psychedelic experiences carry real risks. Always consult a qualified healthcare professional. Screening is mandatory for facilitated experiences we help arrange.";
+
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
@@ -21,8 +51,8 @@ export function ContactCTA() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const subject = encodeURIComponent(`Psychedelic Safari enquiry from ${form.name}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:dfp@psychedelicsafari.guide?subject=${subject}&body=${body}`;
+    const emailBody = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+    window.location.href = `mailto:dfp@psychedelicsafari.guide?subject=${subject}&body=${emailBody}`;
     setSent(true);
   }
 
@@ -34,19 +64,17 @@ export function ContactCTA() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center md:mb-16">
           <p className="font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-pink)] uppercase">
-            <span className="text-[var(--color-neon-cyan)]">◆</span> Get in touch{" "}
+            <span className="text-[var(--color-neon-cyan)]">◆</span> {eyebrow}{" "}
             <span className="text-[var(--color-neon-cyan)]">◆</span>
           </p>
-          <h2 className="font-funk mt-4 text-3xl font-extrabold md:text-5xl">Ready when you are</h2>
-          <p className="mx-auto mt-6 max-w-lg text-sm text-[var(--color-muted)]">
-            WhatsApp is fastest. We reply within 24 hours, often sooner. Your ego has been notified.
-          </p>
+          <h2 className="font-funk mt-4 text-3xl font-extrabold md:text-5xl">{heading}</h2>
+          <p className="mx-auto mt-6 max-w-lg text-sm text-[var(--color-muted)]">{body}</p>
         </div>
 
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col justify-center space-y-8">
             <a
-              href="https://wa.me/27795236855?text=Hi%2C+I%27d+like+to+book+a+Psychedelic+Safari+experience"
+              href={`https://wa.me/${waNumber}?text=${waMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="frame-ink shadow-hard inline-flex items-center justify-center gap-3 rounded-full bg-[#25D366] px-8 py-4 font-display text-sm font-semibold text-white"
@@ -58,20 +86,16 @@ export function ContactCTA() {
             <div className="space-y-4">
               <div className="frame-ink bg-[var(--color-vacation-mint)] p-6">
                 <p className="text-[0.65rem] font-semibold tracking-[0.2em] text-[var(--color-teal-frame)] uppercase">
-                  Base camp
+                  {baseCampLabel}
                 </p>
-                <p className="mt-2 font-display text-sm">
-                  Panorama Guest House and Forest Sanctuary
-                </p>
-                <p className="mt-2 text-xs text-[var(--color-muted)]">
-                  10 Orchard Heights, Newlands, Cape Town
-                </p>
+                <p className="mt-2 font-display text-sm">{baseCampName}</p>
+                <p className="mt-2 text-xs text-[var(--color-muted)]">{baseCampAddress}</p>
               </div>
               <div className="frame-ink bg-[var(--color-cream-warm)] p-6">
                 <p className="text-[0.65rem] font-semibold tracking-[0.2em] text-[var(--color-muted)] uppercase">
                   Response time
                 </p>
-                <p className="mt-2 text-sm">Within 24 hours · WhatsApp preferred</p>
+                <p className="mt-2 text-sm">{responseTimeText}</p>
               </div>
             </div>
           </div>
@@ -159,15 +183,10 @@ export function ContactCTA() {
           </div>
         </div>
 
-        {/* vacation-style promo strip */}
         <div className="frame-ink shadow-hard mt-14 flex flex-col gap-6 bg-[var(--color-mustard)] px-6 py-8 md:flex-row md:items-center md:justify-between md:px-10">
           <div>
-            <p className="font-display text-lg font-semibold md:text-xl">
-              Trip notes in your inbox
-            </p>
-            <p className="mt-2 max-w-md text-sm text-[var(--color-ink-soft)]">
-              Mention &quot;updates&quot; in your enquiry. No automated newsletter yet.
-            </p>
+            <p className="font-display text-lg font-semibold md:text-xl">{newsletterHeading}</p>
+            <p className="mt-2 max-w-md text-sm text-[var(--color-ink-soft)]">{newsletterBody}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a
@@ -186,9 +205,7 @@ export function ContactCTA() {
         </div>
 
         <p className="mx-auto mt-12 max-w-2xl text-center text-xs leading-relaxed text-[var(--color-muted)]">
-          This website does not provide medical advice. Psychedelic experiences carry real risks.
-          Always consult a qualified healthcare professional. Screening is mandatory for facilitated
-          experiences we help arrange.
+          {legalDisclaimer}
         </p>
       </div>
     </section>

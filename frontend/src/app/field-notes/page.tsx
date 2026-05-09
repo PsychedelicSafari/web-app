@@ -5,9 +5,11 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { FieldNoteCard } from "@/components/field-notes/FieldNoteCard";
 import { FieldNoteFilters } from "@/components/field-notes/FieldNoteFilters";
-import { getAllFieldNotes, FIELD_NOTE_CATEGORIES } from "@/lib/field-notes";
+import { getAllFieldNotes } from "@/lib/field-notes";
 import type { FieldNote } from "@/lib/field-notes";
 import { JsonLd } from "@/components/JsonLd";
+import { client } from "@/lib/sanity/client";
+import { fieldNotesPageQuery, fieldNotesQuery } from "@/lib/sanity/queries";
 
 export const metadata: Metadata = {
   title: "Field Notes | Psychedelic Safari",
@@ -56,14 +58,62 @@ function filterNotes(
   return filtered;
 }
 
+function sanityToFieldNote(s: {
+  _id: string;
+  title: string;
+  subtitle?: string | null;
+  slug: string;
+  publishedAt?: string | null;
+  category?: string | null;
+  tags?: string[] | null;
+  readingTime?: number | null;
+  author?: { name?: string | null; role?: string | null } | null;
+  featuredImage?: { image?: { asset?: unknown } | null; alt?: string | null; caption?: string | null } | null;
+  seoDescription?: string | null;
+}): FieldNote {
+  return {
+    id: s._id,
+    slug: s.slug,
+    publishedAt: s.publishedAt ?? "",
+    updatedAt: s.publishedAt ?? "",
+    status: "published",
+    title: s.title,
+    subtitle: s.subtitle ?? undefined,
+    category: s.category ?? "",
+    tags: s.tags ?? [],
+    readingTime: s.readingTime ?? 5,
+    author: { name: s.author?.name ?? "Psychedelic Safari", role: s.author?.role ?? "Field Research" },
+    content: "",
+    featuredImage: s.featuredImage?.image?.asset
+      ? { url: "", alt: s.featuredImage.alt ?? undefined, caption: s.featuredImage.caption ?? undefined }
+      : undefined,
+    seo: { title: s.title, description: s.seoDescription ?? "", keywords: s.tags ?? [] },
+  };
+}
+
 export default async function FieldNotesPage({
   searchParams,
 }: {
   searchParams: Promise<{ category?: string; q?: string }>;
 }) {
   const { category, q } = await searchParams;
-  const allNotes = getAllFieldNotes();
+
+  const [pageData, sanityNotes] = await Promise.all([
+    client.fetch(fieldNotesPageQuery).catch(() => null),
+    client.fetch(fieldNotesQuery).catch(() => null),
+  ]);
+
+  const allNotes: FieldNote[] = sanityNotes?.length
+    ? sanityNotes.map(sanityToFieldNote)
+    : getAllFieldNotes();
+
   const filteredNotes = filterNotes(allNotes, category, q);
+
+  const eyebrow = pageData?.eyebrow ?? "Field notes";
+  const heading = pageData?.heading ?? "Field Notes";
+  const description =
+    pageData?.description ??
+    "Dispatches from the intersection of geography, ceremony, and consciousness. Written by people who've actually been there.";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -94,15 +144,14 @@ export default async function FieldNotesPage({
         <div className="mx-auto max-w-6xl">
           <div className="mb-14 text-center md:mb-20">
             <p className="font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-pink)] uppercase">
-              <span className="text-[var(--color-neon-cyan)]">&#9670;</span> Field notes{" "}
+              <span className="text-[var(--color-neon-cyan)]">&#9670;</span> {eyebrow}{" "}
               <span className="text-[var(--color-neon-cyan)]">&#9670;</span>
             </p>
             <h1 className="font-funk mt-4 text-3xl font-extrabold tracking-tight md:text-5xl">
-              Field Notes
+              {heading}
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[var(--color-muted)]">
-              Dispatches from the intersection of geography, ceremony, and consciousness. Written by
-              people who&apos;ve actually been there.
+              {description}
             </p>
           </div>
 
