@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { EB_Garamond, Inter, Syne } from "next/font/google";
+import { EB_Garamond, Inter, Space_Grotesk, Syne } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
@@ -19,6 +19,12 @@ const syne = Syne({
   subsets: ["latin"],
   variable: "--font-syne",
   weight: ["400", "500", "600", "700", "800"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 const SITE_URL = "https://psychedelicsafari.guide";
@@ -97,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} h-full`}>
+    <html lang="en" data-theme="light" className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} ${spaceGrotesk.variable} h-full`}>
       <body className="h-full">
         <JsonLd
           data={{
