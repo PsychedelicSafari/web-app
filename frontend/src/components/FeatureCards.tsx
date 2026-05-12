@@ -208,7 +208,7 @@ export function FeatureCards() {
                     </span>
                     <div className="index-meta">{r.meta}</div>
                   </span>
-                  <a className="index-price" href={r.href} >
+                  <a className="index-price" href={r.href}>
                     →
                   </a>
                 </li>
