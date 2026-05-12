@@ -56,7 +56,7 @@ const circuitCss = `
   padding: 14px 1.25rem;
   position: sticky;
   z-index: 40;
-  top: 86px;
+  top: var(--nav-h, 86px);
 }
 .filter-bar-inner {
   max-width: 1184px;

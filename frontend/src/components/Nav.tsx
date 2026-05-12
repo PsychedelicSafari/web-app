@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { BrandMark } from "@/components/TableMountain";
 
@@ -17,11 +17,26 @@ const TICKER_TEXT =
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [theme, setThemeState] = useState<"light" | "dark">("light");
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const stored = (localStorage.getItem("ps-theme") as "light" | "dark") || "light";
     setThemeState(stored);
     document.documentElement.setAttribute("data-theme", stored);
+  }, []);
+
+  // Publish actual nav height as --nav-h so any sticky child (filter bar etc.)
+  // can use it instead of a hardcoded guess.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const update = () => {
+      document.documentElement.style.setProperty("--nav-h", `${el.offsetHeight}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
 
   function toggleTheme() {
@@ -32,7 +47,7 @@ export function Nav() {
   }
 
   return (
-    <header className="site-head">
+    <header className="site-head" ref={headerRef}>
       <div className="ticker" aria-label="Site announcements">
         <div className="ticker-track">
           <span>{TICKER_TEXT}</span>
