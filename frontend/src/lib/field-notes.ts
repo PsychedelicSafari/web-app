@@ -45,14 +45,6 @@ const fieldNotes: FieldNote[] = [
   articleIntegration as FieldNote,
 ];
 
-export function getAllFieldNotes(): FieldNote[] {
-  return fieldNotes.filter((n) => n.status === "published");
-}
-
-export function getFieldNoteBySlug(slug: string): FieldNote | undefined {
-  return fieldNotes.find((n) => n.slug === slug);
-}
-
 export const FIELD_NOTE_CATEGORIES = [
   { value: "The Circuit", label: "The Circuit" },
   { value: "Forest Medicine", label: "Forest Medicine" },

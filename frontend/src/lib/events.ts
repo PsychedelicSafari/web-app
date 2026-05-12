@@ -36,9 +36,7 @@ const events: SiteEvent[] = [
     location: "Tankwa Karoo (200km north of Cape Town)",
     region: "Northern Cape",
     description:
-      "Radical self-expression in the Karoo desert. We help with itinerary planning, camp logistics, and adjacent experiences. Ask us for details.",
-    website: "https://afrikaburn.org",
-    instagramHandle: "@afrikaburn",
+      "Radical self-expression in the Karoo desert. We help with itinerary planning, camp logistics, and adjacent experiences in the Tankwa. Ask us for details.",
     relevance: 5,
     category: "festivals",
     image: capeImages.waterfrontDusk,
@@ -330,10 +328,6 @@ const events: SiteEvent[] = [
     scrapeable: true,
   },
 ];
-
-export function getAllEvents(): SiteEvent[] {
-  return events;
-}
 
 export function getPreviewEvents(count = 6): SiteEvent[] {
   return events

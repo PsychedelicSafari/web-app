@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { BrandMark } from "@/components/TableMountain";
 
 const sectionLinks = [
   { label: "Tours", href: "/#tours" },
@@ -11,112 +11,100 @@ const sectionLinks = [
   { label: "Territory", href: "/#territory" },
 ];
 
-const enquireLink = { label: "Enquire", href: "/#contact" } as const;
+const TICKER_TEXT =
+  "PSYCHEDELIC SAFARI · CAPE TOWN → TANKWA KAROO · SCREENING-FIRST · NEWLANDS FOREST BASE CAMP · CONSCIOUS FESTIVAL CIRCUIT · YOUR EGO CALLED, IT'S NOT COMING · SIDE EFFECTS MAY INCLUDE PERSPECTIVE · ";
 
 export function Nav() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolledPastHero, setScrolledPastHero] = useState(false);
-  const ticking = useRef(false);
+  const [open, setOpen] = useState(false);
+  const [theme, setThemeState] = useState<"light" | "dark">("light");
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!isHome) return;
+    const stored = (localStorage.getItem("ps-theme") as "light" | "dark") || "light";
+    setThemeState(stored);
+    document.documentElement.setAttribute("data-theme", stored);
+  }, []);
 
-    const onScroll = () => {
-      if (ticking.current) return;
-      ticking.current = true;
-      requestAnimationFrame(() => {
-        setScrolledPastHero(window.scrollY > window.innerHeight * 0.6);
-        ticking.current = false;
-      });
+  // Publish actual nav height as --nav-h so any sticky child (filter bar etc.)
+  // can use it instead of a hardcoded guess.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const update = () => {
+      document.documentElement.style.setProperty("--nav-h", `${el.offsetHeight}px`);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
-  useEffect(() => {
-    if (!menuOpen) {
-      return;
-    }
-    const onResize = () => setMenuOpen(false);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [menuOpen]);
-
-  // On subpages the logo is always visible. On homepage it fades in after scrolling past the hero.
-  const showLogo = !isHome || scrolledPastHero;
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setThemeState(next);
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("ps-theme", next);
+  }
 
   return (
-    <nav
-      className="sticky top-0 z-50 border-b border-[var(--color-ink)] bg-gradient-to-b from-[var(--color-cream)] to-[var(--color-vacation-mint)]"
-      aria-label="Primary"
-    >
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 md:justify-center md:px-8">
-        <div className="z-10 shrink-0 md:hidden">
-          <button
-            type="button"
-            className="font-funk text-sm font-bold tracking-wide text-[var(--color-ink)]"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-expanded={menuOpen}
-          >
-            Menu +
-          </button>
-        </div>
-
-        <Link
-          href="/"
-          className={`font-funk absolute left-1/2 z-10 -translate-x-1/2 text-center text-lg font-extrabold leading-tight tracking-tight text-[var(--color-ink)] transition-opacity duration-300 md:static md:translate-x-0 md:text-2xl ${
-            showLogo ? "opacity-100" : "opacity-0 pointer-events-none"
-          }`}
-        >
-          Psychedelic Safari
-        </Link>
-
-        <div className="z-10 flex shrink-0 items-center justify-end gap-4 font-funk text-sm font-semibold text-[var(--color-ink)] md:hidden">
-          <Link
-            href={enquireLink.href}
-            className="text-[var(--color-neon-pink)] hover:text-[var(--color-neon-pink-deep)]"
-          >
-            {enquireLink.label}
-          </Link>
+    <header className="site-head" ref={headerRef}>
+      <div className="ticker" aria-label="Site announcements">
+        <div className="ticker-track">
+          <span>{TICKER_TEXT}</span>
+          <span aria-hidden="true">{TICKER_TEXT}</span>
         </div>
       </div>
 
-      {menuOpen && (
-        <div className="frame-ink-2 mx-4 mb-4 bg-[var(--color-cream)] p-4 md:hidden">
-          {sectionLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="block border-b border-[var(--color-ink)]/10 py-3 font-funk text-base font-semibold last:border-0"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
+      <nav className="nav-bar" aria-label="Primary">
+        <Link className="brand" href="/" aria-label="Psychedelic Safari home">
+          <BrandMark />
+          <span className="brand-word">
+            Psychedelic <em>Safari</em>
+          </span>
+        </Link>
+
+        <ul className="nav-links" role="menubar">
+          {sectionLinks.map((l, i) => (
+            <li key={l.href} role="none">
+              <Link role="menuitem" href={l.href}>
+                {l.label}
+              </Link>
+              {i < sectionLinks.length - 1 && (
+                <span aria-hidden="true" className="nav-sep">
+                  ◆
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? "☀ Day" : "☾ Night"}
+          </button>
+          <Link href="/#register" className="btn btn-primary btn-sm">
+            Enquire
+          </Link>
+          <button className="nav-menu-btn" onClick={() => setOpen(!open)} aria-expanded={open}>
+            Menu +
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div className="nav-mobile">
+          {sectionLinks.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
             </Link>
           ))}
         </div>
       )}
-
-      <div className="hidden border-t border-[var(--color-ink)]/15 md:block">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-10 gap-y-1 px-8 py-2 font-funk text-[0.7rem] font-bold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-          {sectionLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="transition-colors hover:text-[var(--color-neon-pink)]"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            href={enquireLink.href}
-            className="text-[var(--color-neon-pink)] transition-colors hover:text-[var(--color-neon-pink-deep)]"
-          >
-            {enquireLink.label}
-          </Link>
-        </div>
-      </div>
-    </nav>
+    </header>
   );
 }

@@ -67,20 +67,11 @@ export const metadata: Metadata = {
     siteName: "Psychedelic Safari",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Psychedelic Safari - Curated wellness tourism in the wild edge of Southern Africa",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "/",
@@ -103,12 +94,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // suppressHydrationWarning: the theme script sets data-theme before React
+    // hydrates, so the attribute won't match the server render. This is expected
+    // and intentional — suppressing the warning on <html> is the canonical fix.
     <html
       lang="en"
-      data-theme="light"
-      className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} ${spaceGrotesk.variable} h-full`}
+      className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} ${spaceGrotesk.variable}`}
+      suppressHydrationWarning
     >
-      <body className="h-full">
+      <head>
+        {/* Blocking theme script in <head> — runs before paint, no FODT.
+            Plain <script> avoids the next/script nesting constraint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('ps-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}}());`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen">
         <JsonLd
           data={{
             "@context": "https://schema.org",

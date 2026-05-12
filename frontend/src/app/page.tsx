@@ -1,66 +1,78 @@
-import { SiteHeader } from "@/components/SiteHeader";
-import { Hero } from "@/components/Hero";
-import { ExperiencePillars } from "@/components/ExperiencePillars";
-import { TourCards } from "@/components/TourCards";
-import { Territory } from "@/components/Territory";
-import { TestimonialQuotes } from "@/components/TestimonialQuotes";
-import { CorporateCta } from "@/components/CorporateCta";
-import { EventCards } from "@/components/EventCards";
-import { ContactCTA } from "@/components/ContactCTA";
+// Homepage — assembles all sections from the Claude Design bundle in the correct order.
+// Nav → Hero → FeatureCards → EventAgenda → Territory → RegistrationCTA → Footer
+
+import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { client } from "@/lib/sanity/client";
-import {
-  announcementTickerQuery,
-  heroSectionQuery,
-  tourIndexQuery,
-  tourCardsQuery,
-  experiencePillarsSectionQuery,
-  territorySectionQuery,
-  testimonialSectionQuery,
-  testimonialsQuery,
-  corporateCtaSectionQuery,
-  contactSectionQuery,
-} from "@/lib/sanity/queries";
+import { FeatureCards } from "@/components/FeatureCards";
+import { EventAgenda } from "@/components/EventAgenda";
+import { Territory } from "@/components/Territory";
+import { RegistrationCTA } from "@/components/RegistrationCTA";
+import { TableMountain } from "@/components/TableMountain";
+import { DitherField } from "@/components/DitherField";
 
-export default async function Home() {
-  const [
-    tickerData,
-    heroData,
-    tourIndexData,
-    tourCards,
-    pillarsData,
-    territoryData,
-    testimonialSectionData,
-    testimonials,
-    corporateCtaData,
-    contactData,
-  ] = await Promise.all([
-    client.fetch(announcementTickerQuery).catch(() => null),
-    client.fetch(heroSectionQuery).catch(() => null),
-    client.fetch(tourIndexQuery).catch(() => null),
-    client.fetch(tourCardsQuery).catch(() => null),
-    client.fetch(experiencePillarsSectionQuery).catch(() => null),
-    client.fetch(territorySectionQuery).catch(() => null),
-    client.fetch(testimonialSectionQuery).catch(() => null),
-    client.fetch(testimonialsQuery).catch(() => null),
-    client.fetch(corporateCtaSectionQuery).catch(() => null),
-    client.fetch(contactSectionQuery).catch(() => null),
-  ]);
-
+export default function Home() {
   return (
     <>
-      <SiteHeader tickerText={tickerData?.text} />
-      <main className="bg-gradient-to-b from-[var(--color-vacation-mint)] to-[var(--color-cream)] pb-0 pt-[6.5rem] text-[var(--color-ink)] md:pt-[8.75rem]">
-        <Hero data={heroData} />
-        <TourCards indexData={tourIndexData} cards={tourCards} />
-        <ExperiencePillars data={pillarsData} />
-        <Territory data={territoryData} />
-        <TestimonialQuotes sectionData={testimonialSectionData} quotes={testimonials} />
-        <CorporateCta data={corporateCtaData} />
-        <EventCards />
-        <ContactCTA data={contactData} />
-        <Footer />
+      <Nav />
+      <main>
+        {/* Hero — matches Hero.jsx from the design bundle */}
+        <section className="hero" id="top">
+          <TableMountain />
+          <DitherField enabled={true} />
+          <div className="hero-mix" aria-hidden="true" />
+          <div className="hero-scanlines" aria-hidden="true" />
+          <div className="hero-grain" aria-hidden="true" />
+
+          <div className="hero-inner">
+            <div className="hero-stamp">
+              <span className="glow-cyan">Cape Town</span>
+              <span aria-hidden="true" style={{ opacity: 0.5 }}>
+                ·
+              </span>
+              <span className="glow-pink">South Africa</span>
+            </div>
+
+            <h1 className="hero-headline">
+              <span className="chrome">Psychedelic</span>
+              <span className="chrome">Safari</span>
+            </h1>
+
+            <p className="hero-sub">
+              A screened guide network for forest walks, sacred sites, and the conscious festival
+              circuit. Five years on the ground, several egos gently resolved.
+            </p>
+
+            <div className="hero-ctas">
+              <a className="btn btn-primary btn-lg" href="#register">
+                Book a private tour
+              </a>
+              <a className="btn btn-ghost btn-lg" href="#circuit">
+                See the circuit →
+              </a>
+            </div>
+
+            <ul className="hero-chips" aria-label="Credentials">
+              <li>Licensed guide</li>
+              <li aria-hidden="true" className="sep">
+                ◆
+              </li>
+              <li>Screening-first</li>
+              <li aria-hidden="true" className="sep pink">
+                ◆
+              </li>
+              <li>5+ years on the ground</li>
+            </ul>
+          </div>
+
+          <div className="hero-rainbow-bottom" aria-hidden="true" />
+        </section>
+
+        <FeatureCards />
+        <EventAgenda />
+        <Territory />
+        <RegistrationCTA />
       </main>
+      <Footer />
     </>
   );
 }
