@@ -2,7 +2,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { EB_Garamond, Inter, Space_Grotesk, Syne } from "next/font/google";
-import Script from "next/script";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
@@ -95,17 +94,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // suppressHydrationWarning: the theme script sets data-theme before React
+    // hydrates, so the attribute won't match the server render. This is expected
+    // and intentional — suppressing the warning on <html> is the canonical fix.
     <html
       lang="en"
       className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} ${spaceGrotesk.variable} h-full`}
+      suppressHydrationWarning
     >
-      {/* Blocking theme script — runs before paint so dark-mode users never see a flash.
-          Must NOT be managed by React (no data-theme prop on <html>) so React reconciliation
-          cannot reset the attribute on client navigations. Matches the design's approach exactly:
-          document.documentElement.setAttribute("data-theme", theme) */}
-      <Script id="theme-init" strategy="beforeInteractive">{`
-        (function(){try{var t=localStorage.getItem('ps-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
-      `}</Script>
+      <head>
+        {/* Blocking theme script in <head> — runs before paint, no FODT.
+            Plain <script> avoids the next/script nesting constraint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('ps-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}}());`,
+          }}
+        />
+      </head>
       <body className="h-full">
         <JsonLd
           data={{
