@@ -18,9 +18,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const note = getFieldNoteBySlug(params.slug);
+  const { slug } = await params;
+  const note = getFieldNoteBySlug(slug);
   if (!note) return {};
   return {
     title: `${note.title} | Field Notes | Psychedelic Safari`,
@@ -338,11 +339,11 @@ const slugCss = `
 
 const NOTE_SHADOWS = ["fn-card-pink", "fn-card-cyan", "fn-card-orange"] as const;
 
-export default function FieldNotePage({ params }: { params: { slug: string } }) {
-  const note = getFieldNoteBySlug(params.slug);
+export default async function FieldNotePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const note = getFieldNoteBySlug(slug);
   if (!note) notFound();
 
-  const track = categoryToTrack(note.category);
   const relatedNotes = getAllFieldNotes()
     .filter((n) => n.slug !== note.slug)
     .slice(0, 3);
@@ -353,8 +354,6 @@ export default function FieldNotePage({ params }: { params: { slug: string } }) 
         month: "long",
       })
     : "";
-
-  void track;
 
   return (
     <>
