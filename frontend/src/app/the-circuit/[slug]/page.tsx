@@ -617,7 +617,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
               — WhatsApp preferred.
             </p>
             <div className="cta-actions">
-              <a href="mailto:dfp@psychedelicsafari.guide" className="btn btn-primary btn-lg">
+              <a href="mailto:kshetra@psychedelicsafari.guide" className="btn btn-primary btn-lg">
                 Send enquiry
               </a>
               <a

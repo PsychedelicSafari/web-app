@@ -89,27 +89,85 @@ function Patterns() {
 }
 
 export function TableMountain() {
+  // Accurate Table Mountain, Cape Town silhouette (left→right):
+  // far-left terrain → Devil's Peak (sharp) → near-vertical cliff →
+  // FLAT TOP → near-vertical cliff → saddle → Lion's Head (pyramid) →
+  // Signal Hill (low) → right terrain
   const silhouette = [
-    "M 0 500",
-    "L 0 470",
-    "C 60 460 110 440 150 380",
-    "C 175 330 195 250 215 168",
-    "C 225 130 245 130 258 168",
-    "C 278 230 298 280 320 310",
-    "C 340 332 360 320 376 290",
-    "C 392 252 408 200 422 140",
-    "C 432 100 452 90 478 90",
-    "L 968 90",
-    "C 994 90 1014 100 1024 140",
-    "C 1038 200 1054 252 1070 290",
-    "C 1086 320 1106 332 1126 310",
-    "C 1148 280 1168 230 1188 168",
-    "C 1201 130 1221 130 1231 168",
-    "C 1252 252 1276 320 1308 358",
-    "C 1340 396 1370 408 1394 392",
-    "C 1414 380 1432 372 1450 380",
-    "C 1470 388 1490 402 1510 418",
-    "C 1540 440 1570 458 1600 472",
+    "M -60 500",
+    "L -60 460",
+
+    // Far-left terrain: gradual irregular rise
+    "C 0 448 38 434 75 416",
+    "L 82 408 90 398 96 386",
+
+    // Sub-peak 1 (foothill)
+    "L 102 370 106 355 109 342",
+    "L 112 332",
+    "L 115 342 118 355 122 370",
+
+    // Sub-peak 2 (slightly taller)
+    "C 128 355 138 334 146 312",
+    "L 150 296 154 280 157 268",
+    "L 159 260",
+    "L 161 268 164 282 168 300",
+
+    // Rise toward Devil's Peak
+    "C 175 280 184 256 192 230",
+    "L 197 210 202 188 207 166",
+    "L 211 146 215 126 218 110",
+    "L 220 98 222 90 223 85",
+    "L 224 82",                   // Devil's Peak summit
+    "L 225 85 227 92 229 104",
+    "L 232 120 235 140 239 162",
+    "C 245 186 252 212 258 236",
+
+    // Saddle (Devil's Peak → Table Mountain)
+    "L 262 250 267 262 271 270",
+    "C 276 276 282 278 288 275",
+
+    // Left cliff — near-vertical ascent
+    "C 293 266 298 248 302 224",
+    "L 305 198 308 170 310 145",
+    "L 312 122 313 104 314 91",
+    "L 315 84",                   // top of left cliff
+
+    // FLAT TOP — Table Mountain's defining feature
+    "L 858 84",
+
+    // Right cliff — near-vertical descent
+    "L 859 89 861 102 863 122",
+    "L 865 148 867 176 869 204",
+    "C 872 224 875 244 878 260",
+
+    // Saddle (Table Mountain → Lion's Head) — deep notch
+    "L 883 274 890 288 899 300",
+    "C 910 314 924 324 940 330",
+
+    // Lion's Head — pyramid shape
+    "C 946 323 954 308 963 291",
+    "L 970 273 978 254 985 237",
+    "L 991 222 997 209 1002 199",
+    "L 1006 191 1009 184 1011 179",
+    "L 1013 175 1014 172 1015 170", // Lion's Head summit
+    "L 1016 172 1018 178 1021 186",
+    "L 1025 198 1031 214 1038 232",
+    "C 1046 250 1056 268 1068 284",
+
+    // After Lion's Head
+    "L 1082 300 1098 314",
+    "C 1116 326 1136 336 1160 344",
+
+    // Signal Hill — low rounded shoulder
+    "L 1178 350",
+    "C 1198 355 1220 357 1244 355",
+    "L 1264 352",
+    "C 1288 349 1314 348 1342 352",
+
+    // Right terrain descending to edge
+    "C 1374 360 1408 374 1442 392",
+    "C 1476 410 1512 432 1550 452",
+    "L 1580 464 1600 472",
     "L 1600 500",
     "Z",
   ].join(" ");

@@ -58,7 +58,7 @@ export function ContactCTA({ data }: { data?: ContactData | null }) {
     const emailBody = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`,
     );
-    window.location.href = `mailto:dfp@psychedelicsafari.guide?subject=${subject}&body=${emailBody}`;
+    window.location.href = `mailto:kshetra@psychedelicsafari.guide?subject=${subject}&body=${emailBody}`;
     setSent(true);
   }
 
@@ -109,7 +109,7 @@ export function ContactCTA({ data }: { data?: ContactData | null }) {
           <div id="enquiry-form" className="frame-ink shadow-hard bg-[var(--color-cream)] p-8">
             <p className="font-display text-xl">Send an enquiry</p>
             <p className="mt-2 text-sm text-[var(--color-muted)]">
-              Opens your mail client to dfp@psychedelicsafari.guide
+              Opens your mail client to kshetra@psychedelicsafari.guide
             </p>
 
             {sent ? (
@@ -202,7 +202,7 @@ export function ContactCTA({ data }: { data?: ContactData | null }) {
               Use enquiry form
             </a>
             <a
-              href="mailto:dfp@psychedelicsafari.guide"
+              href="mailto:kshetra@psychedelicsafari.guide"
               className="inline-flex items-center justify-center rounded-full border border-[var(--color-ink)] bg-transparent px-8 py-3 text-center font-display text-sm font-semibold text-[var(--color-ink)]"
             >
               Email directly

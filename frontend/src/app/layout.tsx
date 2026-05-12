@@ -68,20 +68,11 @@ export const metadata: Metadata = {
     siteName: "Psychedelic Safari",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Psychedelic Safari - Curated wellness tourism in the wild edge of Southern Africa",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "/",

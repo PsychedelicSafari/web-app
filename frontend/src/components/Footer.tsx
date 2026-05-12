@@ -32,7 +32,7 @@ export function Footer() {
           <div className="footer-contact">
             <h3 className="footer-label">Reach us</h3>
             <a href="https://wa.me/27795236855">WhatsApp · +27 79 523 6855</a>
-            <a href="mailto:dfp@psychedelicsafari.guide">dfp@psychedelicsafari.guide</a>
+            <a href="mailto:kshetra@psychedelicsafari.guide">kshetra@psychedelicsafari.guide</a>
             <p className="caption">
               10 Orchard Heights, Newlands
               <br />
