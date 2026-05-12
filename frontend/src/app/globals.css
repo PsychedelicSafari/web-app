@@ -2071,6 +2071,19 @@ textarea.input {
   pointer-events: none;
 }
 
+/* Mobile: show the full mountain silhouette instead of zooming in */
+@media (max-width: 640px) {
+  .hero-mountain {
+    inset: auto;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(220vw, 900px);
+    height: auto;
+  }
+}
+
 /* Tour stack in exclusives grid */
 .tour-stack {
   display: flex;

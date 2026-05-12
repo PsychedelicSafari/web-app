@@ -136,7 +136,7 @@ export function TableMountain() {
   return (
     <svg
       className="hero-mountain"
-      viewBox="0 0 1600 500"
+      viewBox="-60 0 1600 500"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
     >
