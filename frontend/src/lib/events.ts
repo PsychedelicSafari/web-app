@@ -329,10 +329,6 @@ const events: SiteEvent[] = [
   },
 ];
 
-export function getAllEvents(): SiteEvent[] {
-  return events;
-}
-
 export function getPreviewEvents(count = 6): SiteEvent[] {
   return events
     .filter((e) => e.relevance >= 4)
