@@ -368,9 +368,10 @@ export function Territory() {
       style={{
         position: "relative",
         padding: "88px var(--space-5, 24px) 96px",
+        background: "var(--territory-bg)",
         borderTop: "1px solid var(--line-ink)",
         borderBottom: "1px solid var(--line-ink)",
-        color: "var(--fg)",
+        color: "var(--territory-color)",
         overflow: "hidden",
       }}
     >

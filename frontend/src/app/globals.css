@@ -342,6 +342,8 @@ body {
 /* ─── Light theme (default) ────────────────────────────────── */
 :root,
 [data-theme="light"] {
+  --territory-bg: #f0bac8;
+  --territory-color: var(--vac-ink);
   --bg: var(--vac-cream);
   --bg-alt: var(--vac-mint);
   --bg-alt-soft: var(--vac-cream-warm);
@@ -397,6 +399,8 @@ body {
 
 /* ─── Dark theme ───────────────────────────────────────────── */
 [data-theme="dark"] {
+  --territory-bg: #161520;
+  --territory-color: var(--vac-cream);
   --bg: #0e0d11;
   --bg-alt: #161520;
   --bg-alt-soft: #1d1c28;
@@ -2059,21 +2063,6 @@ textarea.input {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-}
-
-/* Territory section — theme-aware */
-.territory {
-  background: #f0bac8;
-}
-[data-theme="dark"] .territory {
-  background: var(--bg-alt);
-  color: var(--fg);
-}
-[data-theme="dark"] .territory .territory-lead {
-  color: var(--fg-2);
-}
-[data-theme="dark"] .territory .territory-footnote {
-  color: var(--fg-2);
 }
 
 /* Utility classes */
