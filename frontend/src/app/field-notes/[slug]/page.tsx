@@ -25,10 +25,10 @@ export async function generateMetadata({
   if (!note) return {};
   return {
     title: `${note.title} | Field Notes | Psychedelic Safari`,
-    description: note.subtitle ?? note.excerpt,
+    description: note.subtitle ?? note.seo?.description,
     openGraph: {
       title: note.title,
-      description: note.subtitle ?? note.excerpt,
+      description: note.subtitle ?? note.seo?.description,
       type: "article",
     },
     alternates: { canonical: `/field-notes/${note.slug}` },

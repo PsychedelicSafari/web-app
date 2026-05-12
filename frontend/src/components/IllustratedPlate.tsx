@@ -56,7 +56,15 @@ export function IllustratedPlate({ type, idx }: { type: PlateType; idx: number }
         </defs>
         <rect width="160" height="90" fill={`url(#${g})`} />
         <rect width="160" height="90" fill={`url(#${p})`} />
-        <circle cx="80" cy="45" r="22" stroke="#24e6d0" strokeWidth="1.2" fill="none" opacity="0.45" />
+        <circle
+          cx="80"
+          cy="45"
+          r="22"
+          stroke="#24e6d0"
+          strokeWidth="1.2"
+          fill="none"
+          opacity="0.45"
+        />
         <circle cx="80" cy="45" r="8" fill="#24e6d0" opacity="0.22" />
         <circle cx="80" cy="45" r="2" fill="#24e6d0" opacity="0.55" />
       </svg>
@@ -79,7 +87,15 @@ export function IllustratedPlate({ type, idx }: { type: PlateType; idx: number }
         </defs>
         <rect width="160" height="90" fill={`url(#${g})`} />
         <rect width="160" height="90" fill={`url(#${p})`} />
-        <circle cx="80" cy="42" r="18" stroke="#f3d87c" strokeWidth="1.2" fill="none" opacity="0.55" />
+        <circle
+          cx="80"
+          cy="42"
+          r="18"
+          stroke="#f3d87c"
+          strokeWidth="1.2"
+          fill="none"
+          opacity="0.55"
+        />
         <circle cx="80" cy="42" r="6" fill="#f3d87c" opacity="0.3" />
       </svg>
     );
