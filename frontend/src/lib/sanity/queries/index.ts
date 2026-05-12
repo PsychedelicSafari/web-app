@@ -18,7 +18,7 @@ export const aboutPageQuery = groq`*[_type == "aboutPage" && _id == "aboutPage-s
   davidEyebrow,
   davidName,
   davidBio,
-  values[] { eyebrow, heading, body },
+  values[] { _key, eyebrow, heading, body },
   ctaHeading,
   ctaBody,
   ctaButtonLabel,
