@@ -6,7 +6,8 @@ const INDEX_ROWS = [
     id: "a",
     name: "Kirstenbosch Wild Side",
     meta: "Half day · from R300 / hr",
-    href: "/#register",
+    href: "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
+    external: true,
   },
   {
     id: "b",
@@ -37,6 +38,9 @@ const CARDS = [
     price: "R300",
     unit: "per hour",
     cta: "Book on Viator",
+    ctaHref:
+      "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
+    ctaExternal: true,
     art: "forest" as const,
     grad: "linear-gradient(135deg, #6a9e8e 0%, #3d6b5c 100%)",
   },
@@ -204,11 +208,20 @@ export function FeatureCards() {
                   <span className="index-letter">{r.id.toUpperCase()}.</span>
                   <span>
                     <span className="index-name">
-                      <a href={r.href}>{r.name}</a>
+                      <a
+                        href={r.href}
+                        {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {r.name}
+                      </a>
                     </span>
                     <div className="index-meta">{r.meta}</div>
                   </span>
-                  <a className="index-price" href={r.href}>
+                  <a
+                    className="index-price"
+                    href={r.href}
+                    {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
                     →
                   </a>
                 </li>
@@ -244,7 +257,11 @@ export function FeatureCards() {
                       <span className="tour-price">{c.price}</span>{" "}
                       <span className="tour-price-unit">{c.unit}</span>
                     </p>
-                    <a href="/#register" className="btn btn-primary btn-sm">
+                    <a
+                      href={c.ctaHref ?? "/#register"}
+                      className="btn btn-primary btn-sm"
+                      {...(c.ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
                       {c.whatsapp && <WhatsAppIcon />}
                       {c.cta}
                     </a>
