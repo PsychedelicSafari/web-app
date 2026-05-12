@@ -6,7 +6,9 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { CircuitGrid } from "@/components/events/CircuitGrid";
-import { getAllEvents } from "@/lib/events";
+import { client } from "@/lib/sanity/client";
+import { circuitEventsQuery } from "@/lib/sanity/queries";
+import type { SiteEvent } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "The Circuit | Psychedelic Safari",
@@ -29,10 +31,53 @@ export const metadata: Metadata = {
   alternates: { canonical: "/the-circuit" },
 };
 
-export default function TheCircuitPage() {
-  const events = getAllEvents().sort((a, b) =>
-    (a.dateStart ?? "").localeCompare(b.dateStart ?? ""),
-  );
+type SanityEvent = {
+  _id: string;
+  name: string;
+  slug: string;
+  type: string;
+  dates: string;
+  dateStart?: string;
+  dateEnd?: string;
+  location: string;
+  region: string;
+  description: string;
+  website?: string;
+  note?: string;
+  relevance: number;
+  category: string;
+  gradient?: string;
+  imageAlt?: string;
+};
+
+function mapToSiteEvent(e: SanityEvent): SiteEvent {
+  return {
+    id: e._id,
+    slug: e.slug ?? "",
+    name: e.name ?? "",
+    type: e.type ?? "",
+    dates: e.dates ?? "",
+    dateStart: e.dateStart,
+    dateEnd: e.dateEnd,
+    location: e.location ?? "",
+    region: e.region ?? "",
+    description: e.description ?? "",
+    website: e.website,
+    note: e.note,
+    relevance: (Math.min(5, Math.max(1, e.relevance ?? 3)) as 1 | 2 | 3 | 4 | 5),
+    category: (e.category as SiteEvent["category"]) ?? "festivals",
+    image: "",
+    imageAlt: e.imageAlt ?? "",
+    gradient: e.gradient ?? "from-[#2a1a4a] to-[#0a0a14]",
+    scrapeable: false,
+  };
+}
+
+export default async function TheCircuitPage() {
+  const rawEvents = await client.fetch<SanityEvent[]>(circuitEventsQuery);
+  const events = (rawEvents ?? [])
+    .map(mapToSiteEvent)
+    .sort((a, b) => (a.dateStart ?? "").localeCompare(b.dateStart ?? ""));
 
   return (
     <>

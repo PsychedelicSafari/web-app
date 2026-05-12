@@ -1,15 +1,26 @@
-"use client";
-
 // Field Notes listing page — ported from pages/FieldNotes/index.html in the Claude Design bundle.
-// TurbulenceArt: feTurbulence + feColorMatrix per category track.
+// Server component: fetches from Sanity at build time.
 // Layout: fn-hero → FeaturedNote → FieldNotesGrid → FieldNotesSignup → Footer
 
-import { useState } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { getAllFieldNotes } from "@/lib/field-notes";
-import type { FieldNote } from "@/lib/field-notes";
+import { client } from "@/lib/sanity/client";
+import { fieldNotesQuery } from "@/lib/sanity/queries";
+import { FieldNotesSignup } from "@/components/field-notes/FieldNotesSignup";
 import { IllustratedPlate, PLATE_TYPES } from "@/components/IllustratedPlate";
+
+type SanityFieldNote = {
+  _id: string;
+  title: string;
+  subtitle?: string;
+  slug: string;
+  publishedAt: string;
+  category: string;
+  tags?: string[];
+  readingTime?: number;
+  author?: { name: string; role?: string };
+  seoDescription?: string;
+};
 
 function categoryToTrack(category: string): string {
   const map: Record<string, string> = {
@@ -312,7 +323,7 @@ const fnCss = `
 
 const NOTE_SHADOWS = ["fn-card-pink", "fn-card-cyan", "fn-card-orange"] as const;
 
-function FeaturedNote({ note, artIdx }: { note: FieldNote; artIdx: number }) {
+function FeaturedNote({ note, artIdx }: { note: SanityFieldNote; artIdx: number }) {
   const track = categoryToTrack(note.category);
   const plateType = PLATE_TYPES[artIdx % PLATE_TYPES.length];
   return (
@@ -337,7 +348,7 @@ function FeaturedNote({ note, artIdx }: { note: FieldNote; artIdx: number }) {
               <div className="fn-featured-foot-left">
                 <span className={trackPillClass(track)}>{track}</span>
                 <span className="fn-card-date">
-                  {note.readingTime} min read · {note.author.name}
+                  {note.readingTime} min read · {note.author?.name ?? "Psychedelic Safari"}
                 </span>
               </div>
               <span className="fn-card-read">Read →</span>
@@ -349,7 +360,15 @@ function FeaturedNote({ note, artIdx }: { note: FieldNote; artIdx: number }) {
   );
 }
 
-function NoteCard({ note, artIdx, shadow }: { note: FieldNote; artIdx: number; shadow: string }) {
+function NoteCard({
+  note,
+  artIdx,
+  shadow,
+}: {
+  note: SanityFieldNote;
+  artIdx: number;
+  shadow: string;
+}) {
   const track = categoryToTrack(note.category);
   const plateType = PLATE_TYPES[artIdx % PLATE_TYPES.length];
   return (
@@ -375,61 +394,11 @@ function NoteCard({ note, artIdx, shadow }: { note: FieldNote; artIdx: number; s
   );
 }
 
-function FieldNotesSignup() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSub] = useState(false);
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (email.trim()) setSub(true);
-  }
-
-  return (
-    <section className="fn-signup" aria-labelledby="fn-signup-heading">
-      <div className="fn-signup-inner">
-        {subscribed ? (
-          <div className="fn-signup-success">
-            <span className="fn-signup-success-mark" aria-hidden="true">
-              ◆
-            </span>
-            <p className="fn-signup-tagline" id="fn-signup-heading">
-              You're on the list.
-            </p>
-            <p className="fn-signup-fine">We'll be in touch when there's something worth saying.</p>
-          </div>
-        ) : (
-          <>
-            <p className="fn-signup-tagline" id="fn-signup-heading">
-              Quarterly at most.
-              <br />
-              Always worth it.
-            </p>
-            <form className="fn-signup-form" onSubmit={handleSubmit}>
-              <input
-                className="input"
-                type="email"
-                placeholder="you@email.com"
-                aria-label="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-              <button className="btn btn-primary" type="submit">
-                Subscribe
-              </button>
-            </form>
-            <p className="fn-signup-fine">No egos were harmed. A few were gently dissolved.</p>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
-
-export default function FieldNotesPage() {
-  const notes = getAllFieldNotes();
-  const featured = notes[0];
-  const rest = notes.slice(1);
+export default async function FieldNotesPage() {
+  const notes = await client.fetch<SanityFieldNote[]>(fieldNotesQuery);
+  const safeNotes = notes ?? [];
+  const featured = safeNotes[0];
+  const rest = safeNotes.slice(1);
 
   return (
     <>
@@ -465,11 +434,11 @@ export default function FieldNotesPage() {
                   <span className="diamond pink">◆</span> All Dispatches{" "}
                   <span className="diamond pink">◆</span>
                 </p>
-                <span className="fn-grid-count">{notes.length} issues</span>
+                <span className="fn-grid-count">{safeNotes.length} issues</span>
               </div>
               <div className="fn-grid" role="list">
                 {rest.map((note, i) => (
-                  <div key={note.id} role="listitem">
+                  <div key={note._id} role="listitem">
                     <NoteCard note={note} artIdx={i + 1} shadow={NOTE_SHADOWS[(i + 1) % 3]} />
                   </div>
                 ))}

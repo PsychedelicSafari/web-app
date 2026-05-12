@@ -9,6 +9,37 @@ const NextStudio = nextDynamic(() => import("next-sanity/studio").then((mod) => 
   ssr: false,
 });
 
+// Fix: Sanity Studio v3 scroll containers don't propagate mouse wheel events
+// correctly in some Next.js environments. This CSS override restores scrollability
+// to the document/form pane without altering the studio layout.
+const studioScrollFix = `
+  [data-sanity] [data-overflow],
+  [data-sanity] [data-overflow="auto"],
+  [data-sanity] [data-overflow="hidden"] {
+    overflow-y: auto !important;
+    overflow-x: hidden;
+  }
+  [data-sanity] [data-ui="Pane"] > div {
+    overflow-y: auto !important;
+  }
+  [data-sanity] [data-ui="FormBuilder"] {
+    overflow-y: auto !important;
+  }
+  /* Ensure the studio fills the viewport so inner containers scroll, not the body */
+  [data-sanity] {
+    height: 100%;
+  }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+`;
+
 export default function StudioPage() {
-  return <NextStudio config={config} />;
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: studioScrollFix }} />
+      <NextStudio config={config} />
+    </>
+  );
 }

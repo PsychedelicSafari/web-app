@@ -3,14 +3,30 @@ import { notFound } from "next/navigation";
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { getAllEvents } from "@/lib/events";
+import { client } from "@/lib/sanity/client";
+import { circuitEventSlugsQuery, circuitEventBySlugQuery, circuitEventsQuery } from "@/lib/sanity/queries";
 
-function getSortedEvents() {
-  return getAllEvents().sort((a, b) => (a.dateStart ?? "").localeCompare(b.dateStart ?? ""));
-}
+type SanityEvent = {
+  _id: string;
+  name: string;
+  slug: string;
+  type: string;
+  dates: string;
+  dateStart?: string;
+  dateEnd?: string;
+  location: string;
+  region: string;
+  description: string;
+  website?: string;
+  note?: string;
+  relevance: number;
+  category: string;
+  gradient?: string;
+};
 
 export async function generateStaticParams() {
-  return getSortedEvents().map((e) => ({ slug: e.slug }));
+  const slugs = await client.fetch<{ slug: string }[]>(circuitEventSlugsQuery);
+  return (slugs ?? []).filter((s) => s.slug).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +35,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const event = getSortedEvents().find((e) => e.slug === slug);
+  const event = await client.fetch<SanityEvent | null>(circuitEventBySlugQuery, { slug });
   if (!event) return { title: "Not Found" };
   return {
     title: `${event.name} | The Circuit | Psychedelic Safari`,
@@ -477,11 +493,13 @@ const RELATED_CARDS: {
 
 export default async function CircuitEventPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const sortedEvents = getSortedEvents();
-  const event = sortedEvents.find((e) => e.slug === slug);
+  const [event, allEvents] = await Promise.all([
+    client.fetch<SanityEvent | null>(circuitEventBySlugQuery, { slug }),
+    client.fetch<SanityEvent[]>(circuitEventsQuery),
+  ]);
   if (!event) notFound();
 
-  const relatedEvents = sortedEvents
+  const relatedEvents = (allEvents ?? [])
     .filter((e) => e.category === event.category && e.slug !== event.slug)
     .slice(0, 3);
 
@@ -624,7 +642,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
                   const card = RELATED_CARDS[i % RELATED_CARDS.length];
                   const Art = card.Art;
                   return (
-                    <article key={ev.id} className="ev-card" style={{ boxShadow: card.shadow }}>
+                    <article key={ev._id} className="ev-card" style={{ boxShadow: card.shadow }}>
                       <div className="ev-card-img">
                         <Art />
                       </div>
@@ -654,11 +672,11 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
               <div className="related-grid">
                 {RELATED_CARDS.map((card, i) => {
                   const Art = card.Art;
-                  const fallbackSlugs = sortedEvents.filter((e) => e.slug !== slug).slice(i, i + 1);
+                  const fallbackSlugs = (allEvents ?? []).filter((e) => e.slug !== slug).slice(i, i + 1);
                   const ev = fallbackSlugs[0];
                   if (!ev) return null;
                   return (
-                    <article key={ev.id} className="ev-card" style={{ boxShadow: card.shadow }}>
+                    <article key={ev._id} className="ev-card" style={{ boxShadow: card.shadow }}>
                       <div className="ev-card-img">
                         <Art />
                       </div>

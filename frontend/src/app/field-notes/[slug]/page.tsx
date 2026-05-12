@@ -3,16 +3,43 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { PortableTextBlock } from "@portabletext/types";
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { getAllFieldNotes, getFieldNoteBySlug } from "@/lib/field-notes";
-import { FieldNoteMarkdown } from "@/components/field-notes/FieldNoteMarkdown";
+import { client } from "@/lib/sanity/client";
+import { fieldNoteSlugsQuery, fieldNoteBySlugQuery, fieldNotesQuery } from "@/lib/sanity/queries";
+import { FieldNotePortableText } from "@/components/field-notes/FieldNotePortableText";
 import { FieldNoteEmailSignup } from "@/components/field-notes/FieldNoteEmailSignup";
+
+type SanityNote = {
+  _id: string;
+  title: string;
+  subtitle?: string;
+  slug: string;
+  publishedAt?: string;
+  category: string;
+  tags?: string[];
+  readingTime?: number;
+  author?: { name: string; role?: string };
+  body?: PortableTextBlock[];
+  seo?: { title?: string; description?: string };
+};
+
+type SanityNotePreview = {
+  _id: string;
+  title: string;
+  subtitle?: string;
+  slug: string;
+  category: string;
+  readingTime?: number;
+  author?: { name: string };
+};
 
 // Static params for SSG
 export async function generateStaticParams() {
-  return getAllFieldNotes().map((n) => ({ slug: n.slug }));
+  const slugs = await client.fetch<{ slug: string }[]>(fieldNoteSlugsQuery);
+  return (slugs ?? []).filter((s) => s.slug).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
@@ -21,7 +48,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const note = getFieldNoteBySlug(slug);
+  const note = await client.fetch<SanityNote | null>(fieldNoteBySlugQuery, { slug });
   if (!note) return {};
   return {
     title: `${note.title} | Field Notes | Psychedelic Safari`,
@@ -341,10 +368,13 @@ const NOTE_SHADOWS = ["fn-card-pink", "fn-card-cyan", "fn-card-orange"] as const
 
 export default async function FieldNotePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const note = getFieldNoteBySlug(slug);
+  const [note, allNotes] = await Promise.all([
+    client.fetch<SanityNote | null>(fieldNoteBySlugQuery, { slug }),
+    client.fetch<SanityNotePreview[]>(fieldNotesQuery),
+  ]);
   if (!note) notFound();
 
-  const relatedNotes = getAllFieldNotes()
+  const relatedNotes = (allNotes ?? [])
     .filter((n) => n.slug !== note.slug)
     .slice(0, 3);
 
@@ -372,7 +402,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
           <h1 className="art-h1">{note.title}</h1>
           {note.subtitle && <p className="art-excerpt">{note.subtitle}</p>}
           <div className="art-byline">
-            <span className="art-byline-author">{note.author.name}</span>
+            <span className="art-byline-author">{note.author?.name ?? "Psychedelic Safari"}</span>
             <span className="art-byline-sep" aria-hidden="true">
               ◆
             </span>
@@ -431,7 +461,9 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
 
         {/* 4. Article body */}
         <article className="art-body">
-          <FieldNoteMarkdown content={note.content} />
+          {note.body && note.body.length > 0 ? (
+            <FieldNotePortableText body={note.body} />
+          ) : null}
         </article>
 
         {/* 5. Related notes */}
@@ -447,7 +479,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
                   const t = categoryToTrack(n.category);
                   return (
                     <a
-                      key={n.id}
+                      key={n._id}
                       href={`/field-notes/${n.slug}`}
                       className={`fn-card ${NOTE_SHADOWS[i % 3]}`}
                     >
