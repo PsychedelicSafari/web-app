@@ -64,7 +64,7 @@ function mapToSiteEvent(e: SanityEvent): SiteEvent {
     description: e.description ?? "",
     website: e.website,
     note: e.note,
-    relevance: (Math.min(5, Math.max(1, e.relevance ?? 3)) as 1 | 2 | 3 | 4 | 5),
+    relevance: Math.min(5, Math.max(1, e.relevance ?? 3)) as 1 | 2 | 3 | 4 | 5,
     category: (e.category as SiteEvent["category"]) ?? "festivals",
     image: "",
     imageAlt: e.imageAlt ?? "",

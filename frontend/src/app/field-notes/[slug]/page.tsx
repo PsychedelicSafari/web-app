@@ -374,9 +374,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
   ]);
   if (!note) notFound();
 
-  const relatedNotes = (allNotes ?? [])
-    .filter((n) => n.slug !== note.slug)
-    .slice(0, 3);
+  const relatedNotes = (allNotes ?? []).filter((n) => n.slug !== note.slug).slice(0, 3);
 
   const publishedDate = note.publishedAt
     ? new Date(note.publishedAt).toLocaleDateString("en-ZA", {
@@ -461,9 +459,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
 
         {/* 4. Article body */}
         <article className="art-body">
-          {note.body && note.body.length > 0 ? (
-            <FieldNotePortableText body={note.body} />
-          ) : null}
+          {note.body && note.body.length > 0 ? <FieldNotePortableText body={note.body} /> : null}
         </article>
 
         {/* 5. Related notes */}

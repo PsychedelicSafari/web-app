@@ -5,9 +5,7 @@ import type { PortableTextBlock } from "@portabletext/types";
 
 const components = {
   block: {
-    normal: ({ children }: { children?: React.ReactNode }) => (
-      <p className="prose-p">{children}</p>
-    ),
+    normal: ({ children }: { children?: React.ReactNode }) => <p className="prose-p">{children}</p>,
     h2: ({ children }: { children?: React.ReactNode }) => (
       <h2 className="art-body-h2">{children}</h2>
     ),
@@ -21,13 +19,7 @@ const components = {
   marks: {
     strong: ({ children }: { children?: React.ReactNode }) => <strong>{children}</strong>,
     em: ({ children }: { children?: React.ReactNode }) => <em>{children}</em>,
-    link: ({
-      value,
-      children,
-    }: {
-      value?: { href?: string };
-      children?: React.ReactNode;
-    }) => (
+    link: ({ value, children }: { value?: { href?: string }; children?: React.ReactNode }) => (
       <a href={value?.href} target="_blank" rel="noopener noreferrer">
         {children}
       </a>

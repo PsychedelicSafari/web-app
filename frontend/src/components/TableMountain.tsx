@@ -89,112 +89,107 @@ function Patterns() {
 }
 
 export function TableMountain() {
-  // Accurate Table Mountain, Cape Town silhouette (left→right):
-  // far-left terrain → Devil's Peak (sharp) → near-vertical cliff →
-  // FLAT TOP → near-vertical cliff → saddle → Lion's Head (pyramid) →
-  // Signal Hill (low) → right terrain
+  // Table Mountain, Cape Town silhouette (viewed from the north/city side):
+  // far-left terrain → Lion's Head (rounded, wider) → near-vertical cliff →
+  // FLAT TOP centered ~x 744 → near-vertical cliff → saddle →
+  // right peak (lower than flat top, rounded dome) → right terrain
   const silhouette = [
     "M -60 500",
-    "L -60 460",
+    "L -60 462",
 
-    // Far-left terrain: gradual irregular rise
-    "C 0 448 38 434 75 416",
-    "L 82 408 90 398 96 386",
+    // Far-left terrain — gradual irregular rise
+    "C 0 450 35 438 68 422",
+    "L 76 412 84 400 90 386",
 
     // Sub-peak 1 (foothill)
-    "L 102 370 106 355 109 342",
-    "L 112 332",
-    "L 115 342 118 355 122 370",
+    "L 95 372 99 358 102 347",
+    "L 105 337",
+    "L 108 347 111 360 115 374",
 
     // Sub-peak 2 (slightly taller)
-    "C 128 355 138 334 146 312",
-    "L 150 296 154 280 157 268",
-    "L 159 260",
-    "L 161 268 164 282 168 300",
+    "C 122 360 132 338 142 314",
+    "L 147 297 152 280 156 268",
+    "L 158 261",
+    "L 160 269 164 284 168 302",
 
-    // Rise toward Devil's Peak
-    "C 175 280 184 256 192 230",
-    "L 197 210 202 188 207 166",
-    "L 211 146 215 126 218 110",
-    "L 220 98 222 90 223 85",
-    "L 224 82",                   // Devil's Peak summit
-    "L 225 85 227 92 229 104",
-    "L 232 120 235 140 239 162",
-    "C 245 186 252 212 258 236",
+    // Rising toward Lion's Head
+    "C 176 282 186 256 196 228",
+    "L 202 207 208 185 213 164",
+    "L 217 150 220 136 224 122 228 110",
+    "L 232 102 236 97 240 94",
 
-    // Saddle (Devil's Peak → Table Mountain)
-    "L 262 250 267 262 271 270",
-    "C 276 276 282 278 288 275",
+    // Lion's Head — lower, wider, pointed tip (L segments, not curves)
+    "L 243 97 248 94 252 92",
+    "L 256 91",
+    "L 260 93 265 97 270 104",
+    "L 275 116 280 132 285 150",
+    "L 290 170 295 192 301 216",
+    "C 307 238 314 262 322 284",
 
-    // Left cliff — near-vertical ascent
-    "C 293 266 298 248 302 224",
-    "L 305 198 308 170 310 145",
-    "L 312 122 313 104 314 91",
-    "L 315 84",                   // top of left cliff
+    // Saddle (Lion's Head → Table Mountain)
+    "L 330 296 340 310 352 321",
+    "C 366 333 382 341 400 344",
 
-    // FLAT TOP — Table Mountain's defining feature
-    "L 858 84",
+    // Left cliff of Table Mountain — near-vertical ascent
+    "C 391 336 403 316 413 291",
+    "L 418 265 423 237 427 209",
+    "L 430 183 433 157 435 133",
+    "L 437 111 438 97 439 87",
+    "L 440 84", // top of left cliff
+
+    // FLAT TOP — center at x = (440+1048)/2 = 744 ✓
+    "L 1048 84",
 
     // Right cliff — near-vertical descent
-    "L 859 89 861 102 863 122",
-    "L 865 148 867 176 869 204",
-    "C 872 224 875 244 878 260",
+    "L 1049 89 1051 103 1053 124",
+    "L 1055 150 1057 180 1059 210",
+    "C 1062 230 1065 252 1069 270",
 
-    // Saddle (Table Mountain → Lion's Head) — deep notch
-    "L 883 274 890 288 899 300",
-    "C 910 314 924 324 940 330",
+    // Saddle (Table Mountain → right peak)
+    "L 1075 286 1085 302 1097 315",
+    "C 1110 328 1128 337 1148 342",
 
-    // Lion's Head — pyramid shape
-    "C 946 323 954 308 963 291",
-    "L 970 273 978 254 985 237",
-    "L 991 222 997 209 1002 199",
-    "L 1006 191 1009 184 1011 179",
-    "L 1013 175 1014 172 1015 170", // Lion's Head summit
-    "L 1016 172 1018 178 1021 186",
-    "L 1025 198 1031 214 1038 232",
-    "C 1046 250 1056 268 1068 284",
-
-    // After Lion's Head
-    "L 1082 300 1098 314",
-    "C 1116 326 1136 336 1160 344",
-
-    // Signal Hill — low rounded shoulder
-    "L 1178 350",
-    "C 1198 355 1220 357 1244 355",
-    "L 1264 352",
-    "C 1288 349 1314 348 1342 352",
+    // Right peak — lower than flat top, rounded dome
+    "C 1158 336 1172 319 1184 301",
+    "L 1194 283 1203 265 1211 249",
+    "L 1217 237 1222 227 1226 219",
+    "C 1229 213 1233 208 1238 206",
+    "C 1245 204 1252 206 1258 213",
+    "C 1264 220 1269 231 1274 246",
+    "L 1281 264 1290 284 1301 304",
+    "C 1314 324 1332 342 1354 358",
 
     // Right terrain descending to edge
-    "C 1374 360 1408 374 1442 392",
-    "C 1476 410 1512 432 1550 452",
-    "L 1580 464 1600 472",
+    "L 1376 372",
+    "C 1402 384 1434 396 1468 410",
+    "C 1504 426 1544 444 1580 458",
+    "L 1600 466",
     "L 1600 500",
     "Z",
   ].join(" ");
 
   const bands: [number, number, string][] = [
-    [0, 150, "p-weave"],
-    [150, 100, "p-scales"],
-    [250, 90, "p-crosshatch"],
-    [340, 90, "p-chevron"],
-    [430, 100, "p-diamonds"],
-    [530, 110, "p-dots"],
-    [640, 100, "p-zigzag"],
-    [740, 90, "p-grid"],
-    [830, 90, "p-fan"],
-    [920, 100, "p-triangles"],
-    [1020, 90, "p-crosses"],
-    [1110, 100, "p-leaf"],
-    [1210, 90, "p-weave"],
-    [1300, 90, "p-fan"],
-    [1390, 100, "p-scales"],
-    [1490, 110, "p-zigzag"],
+    [-60, 220, "p-weave"],
+    [160, 120, "p-scales"],
+    [280, 100, "p-crosshatch"],
+    [380, 100, "p-chevron"],
+    [480, 110, "p-diamonds"],
+    [590, 110, "p-dots"],
+    [700, 110, "p-zigzag"],
+    [810, 100, "p-fan"],
+    [910, 100, "p-grid"],
+    [1010, 100, "p-triangles"],
+    [1110, 100, "p-crosses"],
+    [1210, 100, "p-leaf"],
+    [1310, 100, "p-weave"],
+    [1410, 100, "p-fan"],
+    [1510, 90, "p-scales"],
   ];
 
   return (
     <svg
       className="hero-mountain"
-      viewBox="-60 0 1600 500"
+      viewBox="-60 -150 1600 650"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
     >
@@ -211,18 +206,12 @@ export function TableMountain() {
         ))}
         <g stroke="#0a0908" strokeWidth="1.2" fill="none" opacity="0.85">
           {bands.slice(1).map(([x], i) => (
-            <path key={i} d={`M ${x} 90 C ${x - 6} 200 ${x + 8} 320 ${x} 500`} />
+            <path key={i} d={`M ${x} 84 C ${x - 6} 200 ${x + 8} 320 ${x} 500`} />
           ))}
         </g>
       </g>
 
       <path d={silhouette} fill="none" stroke="#0a0908" strokeWidth="2.4" strokeLinejoin="round" />
-
-      <g transform="translate(1470, 458)">
-        <ellipse cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#0a0908" strokeWidth="1.6" />
-        <path d="M -18 -2 Q 0 -10 18 -2" stroke="#0a0908" strokeWidth="1.2" fill="none" />
-        <path d="M -14 -4 Q 0 -10 14 -4" stroke="#0a0908" strokeWidth="0.9" fill="none" />
-      </g>
 
       <g fill="#0a0908" opacity="0.55">
         {Array.from({ length: 90 }).map((_, i) => {

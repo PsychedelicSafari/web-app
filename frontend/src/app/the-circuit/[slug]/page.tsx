@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { client } from "@/lib/sanity/client";
-import { circuitEventSlugsQuery, circuitEventBySlugQuery, circuitEventsQuery } from "@/lib/sanity/queries";
+import {
+  circuitEventSlugsQuery,
+  circuitEventBySlugQuery,
+  circuitEventsQuery,
+} from "@/lib/sanity/queries";
 
 type SanityEvent = {
   _id: string;
@@ -672,7 +676,9 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
               <div className="related-grid">
                 {RELATED_CARDS.map((card, i) => {
                   const Art = card.Art;
-                  const fallbackSlugs = (allEvents ?? []).filter((e) => e.slug !== slug).slice(i, i + 1);
+                  const fallbackSlugs = (allEvents ?? [])
+                    .filter((e) => e.slug !== slug)
+                    .slice(i, i + 1);
                   const ev = fallbackSlugs[0];
                   if (!ev) return null;
                   return (
