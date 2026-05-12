@@ -630,6 +630,17 @@ button:focus-visible {
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
+.btn-whatsapp {
+  background: #3a8f6e;
+  color: #fff;
+  border-color: #2e7358;
+  box-shadow: 3px 3px 0 0 #1f5240;
+}
+.btn-whatsapp:hover {
+  background: #2e7358;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 #1f5240;
+}
 .btn .ico {
   width: 16px;
   height: 16px;
@@ -2048,6 +2059,21 @@ textarea.input {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+}
+
+/* Territory section — theme-aware */
+.territory {
+  background: #f0bac8;
+}
+[data-theme="dark"] .territory {
+  background: var(--bg-alt);
+  color: var(--fg);
+}
+[data-theme="dark"] .territory .territory-lead {
+  color: var(--fg-2);
+}
+[data-theme="dark"] .territory .territory-footnote {
+  color: var(--fg-2);
 }
 
 /* Utility classes */

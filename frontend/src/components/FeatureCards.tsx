@@ -22,8 +22,8 @@ const INDEX_ROWS = [
   },
   {
     id: "d",
-    name: "Africa Burns 2026 Itinerary",
-    meta: "9 days · screening required",
+    name: "Festival Circuit Itinerary",
+    meta: "Multi-day · screening required",
     href: "/the-circuit",
   },
 ];

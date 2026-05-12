@@ -606,7 +606,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
                 href="https://wa.me/27795236855"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-lg"
+                className="btn btn-whatsapp btn-lg"
               >
                 Plan on WhatsApp
               </a>

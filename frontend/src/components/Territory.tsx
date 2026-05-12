@@ -17,8 +17,8 @@ const REGIONS = [
     eyebrow: "Tankwa Karoo",
     name: "The Open Plain",
     italic: "Where the horizon does the work.",
-    body: "The Karoo is what you came for, whether you know it yet or not. Africa Burns happens here. Open sky, dust, distance, and nothing to react to.",
-    bullets: ["Africa Burns", "Convoy support", "Open-sky ceremony"],
+    body: "The Karoo is what you came for, whether you know it yet or not. Open sky, dust, distance, and nothing to react to. The annual gathering season draws conscious travellers from across Southern Africa.",
+    bullets: ["Festival circuit", "Convoy support", "Open-sky ceremony"],
     shadow: "cyan",
     art: "karoo" as const,
   },
@@ -368,10 +368,9 @@ export function Territory() {
       style={{
         position: "relative",
         padding: "88px var(--space-5, 24px) 96px",
-        background: "#f0bac8",
         borderTop: "1px solid var(--line-ink)",
         borderBottom: "1px solid var(--line-ink)",
-        color: "var(--vac-ink)",
+        color: "var(--fg)",
         overflow: "hidden",
       }}
     >
@@ -430,7 +429,7 @@ export function Territory() {
           <h2
             id="territory-heading"
             className="h2"
-            style={{ color: "var(--vac-ink)", margin: "8px 0 14px" }}
+            style={{ color: "var(--fg)", margin: "8px 0 14px" }}
           >
             The land we{" "}
             <em
@@ -445,7 +444,7 @@ export function Territory() {
             </em>
             .
           </h2>
-          <p className="lead" style={{ maxWidth: "56ch", color: "rgba(26,25,23,0.78)" }}>
+          <p className="lead territory-lead" style={{ maxWidth: "56ch", color: "var(--fg-2)" }}>
             Five years on the ground, with a real address. Cape Town is the anchor — forests, sacred
             sites, and the conscious festival circuit fan out from there.
           </p>
@@ -516,7 +515,7 @@ export function Territory() {
                     fontWeight: 500,
                     fontSize: "28px",
                     lineHeight: 1.05,
-                    color: "var(--vac-ink)",
+                    color: "var(--fg)",
                   }}
                 >
                   {r.name}
@@ -527,7 +526,7 @@ export function Territory() {
                     fontFamily: "var(--font-editorial)",
                     fontStyle: "italic",
                     fontSize: "15px",
-                    color: "rgba(26,25,23,0.72)",
+                    color: "var(--fg-2)",
                   }}
                 >
                   {r.italic}
@@ -538,7 +537,7 @@ export function Territory() {
                     fontFamily: "var(--font-editorial)",
                     fontSize: "15px",
                     lineHeight: 1.55,
-                    color: "var(--vac-ink)",
+                    color: "var(--fg)",
                   }}
                 >
                   {r.body}
@@ -562,7 +561,7 @@ export function Territory() {
                         fontSize: "11px",
                         letterSpacing: "0.06em",
                         textTransform: "uppercase",
-                        color: "var(--vac-ink)",
+                        color: "var(--fg)",
                         padding: "4px 10px",
                         border: "1px solid var(--vac-ink)",
                         background: "rgba(255,255,255,0.55)",
@@ -578,6 +577,7 @@ export function Territory() {
         </div>
 
         <p
+          className="territory-footnote"
           style={{
             margin: "var(--space-8, 48px) auto 0",
             maxWidth: "64ch",
@@ -585,7 +585,7 @@ export function Territory() {
             fontFamily: "var(--font-editorial)",
             fontStyle: "italic",
             fontSize: "15px",
-            color: "rgba(26,25,23,0.78)",
+            color: "var(--fg-2)",
           }}
         >
           We don't run trips we wouldn't do ourselves. If the region's not here, we'll either find a
