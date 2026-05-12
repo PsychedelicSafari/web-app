@@ -1,0 +1,10 @@
+This directory holds the app, which lives in its own git repo.
+Clone it here:
+
+  gh repo clone PsychedelicSafari/web-app app
+  git clone git@github.com:PsychedelicSafari/web-app.git app
+  git clone https://github.com/PsychedelicSafari/web-app.git app
+
+Once cloned, app/ becomes the working tree of the app repo. This .gitkeep
+file is the only thing under app/ tracked by the cowork meta repo; the
+.gitignore ignores everything else (see app/* + !app/.gitkeep pattern).

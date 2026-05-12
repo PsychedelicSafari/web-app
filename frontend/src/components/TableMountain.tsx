@@ -182,18 +182,18 @@ export function BrandMark() {
     <svg className="brand-mark" viewBox="0 0 88 26" aria-hidden="true">
       <path
         d="M 0 24 L 6 21 L 11 14 L 16 6 L 20 14 L 24 10 L 28 4 L 56 4 L 60 12 L 64 6 L 68 16 L 73 11 L 78 18 L 84 21 L 88 24 L 88 26 L 0 26 Z"
-        fill="var(--vac-ink)"
+        fill="currentColor"
       />
       <line
         x1="28"
         y1="4"
         x2="56"
         y2="4"
-        stroke="var(--vac-ink)"
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="square"
       />
-      <line x1="0" y1="25" x2="88" y2="25" stroke="var(--vac-ink)" strokeWidth="1.5" />
+      <line x1="0" y1="25" x2="88" y2="25" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
 }

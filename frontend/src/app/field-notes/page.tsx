@@ -9,47 +9,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { getAllFieldNotes } from "@/lib/field-notes";
 import type { FieldNote } from "@/lib/field-notes";
+import { IllustratedPlate, PLATE_TYPES } from "@/components/IllustratedPlate";
 
-// ── Art palette config ────────────────────────────────────────────────────────
-const ART_PALETTES: Record<
-  string,
-  { bgTop: string; bgBot: string; blend: string; bf: string; oct: number; mx: string }
-> = {
-  Territory: {
-    bgTop: "#0a1507",
-    bgBot: "#040c03",
-    blend: "screen",
-    bf: "0.015 0.018",
-    oct: 4,
-    mx: "0.06 0.03 0.04 0 0.02  0.25 0.42 0.20 0 0.07  0.05 0.07 0.10 0 0.02  0 0 0 0 1",
-  },
-  Integration: {
-    bgTop: "#0a0820",
-    bgBot: "#060412",
-    blend: "screen",
-    bf: "0.010 0.018",
-    oct: 5,
-    mx: "0.30 0.14 0.22 0 0.06  0.04 0.07 0.03 0 0.01  0.38 0.20 0.46 0 0.10  0 0 0 0 1",
-  },
-  Preparation: {
-    bgTop: "#1a0e04",
-    bgBot: "#100a02",
-    blend: "screen",
-    bf: "0.018 0.022",
-    oct: 3,
-    mx: "0.52 0.40 0.46 0 0.09  0.24 0.32 0.20 0 0.05  0.02 0.04 0.03 0 0.01  0 0 0 0 1",
-  },
-  "On-playa": {
-    bgTop: "#08090c",
-    bgBot: "#040608",
-    blend: "overlay",
-    bf: "0.022 0.016",
-    oct: 4,
-    mx: "0.80 0.55 0.70 0 0.20  0.72 0.80 0.65 0 0.18  0.88 0.62 0.82 0 0.22  0 0 0 0 1",
-  },
-};
-
-// Map real note categories to palette keys
 function categoryToTrack(category: string): string {
   const map: Record<string, string> = {
     integration: "Integration",
@@ -61,86 +22,6 @@ function categoryToTrack(category: string): string {
     "plant-medicine": "Integration",
   };
   return map[category.toLowerCase()] ?? "Integration";
-}
-
-function TurbulenceArt({
-  artIdx,
-  track,
-  width,
-  height,
-}: {
-  artIdx: number;
-  track: string;
-  width: number;
-  height: number;
-}) {
-  const uid = `ta${artIdx}`;
-  const seed = artIdx * 7 + 3;
-  const gseed = seed + 29;
-  const p = ART_PALETTES[track] ?? ART_PALETTES["Integration"];
-
-  return (
-    <svg
-      viewBox={`0 0 ${width} ${height}`}
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      style={{ display: "block", width: "100%", height: "auto" }}
-    >
-      <defs>
-        <linearGradient id={`bg-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={p.bgTop} />
-          <stop offset="100%" stopColor={p.bgBot} />
-        </linearGradient>
-        <radialGradient id={`vig-${uid}`} cx="50%" cy="38%" r="68%">
-          <stop offset="0%" stopColor="transparent" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0.45" />
-        </radialGradient>
-        <filter
-          id={`f-${uid}`}
-          x="0"
-          y="0"
-          width="100%"
-          height="100%"
-          colorInterpolationFilters="sRGB"
-        >
-          <feTurbulence
-            type="turbulence"
-            baseFrequency={p.bf}
-            numOctaves={p.oct}
-            seed={seed}
-            result="noise"
-          />
-          <feColorMatrix type="matrix" values={p.mx} in="noise" result="colored" />
-          <feComponentTransfer in="colored">
-            <feFuncR type="linear" slope="1.5" intercept="-0.06" />
-            <feFuncG type="linear" slope="1.5" intercept="-0.06" />
-            <feFuncB type="linear" slope="1.5" intercept="-0.06" />
-          </feComponentTransfer>
-        </filter>
-        <filter id={`g-${uid}`} x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed={gseed} />
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 0.05  0 0 0 0 0.05  0 0 0 0 0.06  0 0 0 0 1"
-          />
-        </filter>
-      </defs>
-      <rect width={width} height={height} fill={`url(#bg-${uid})`} />
-      <rect
-        width={width}
-        height={height}
-        filter={`url(#f-${uid})`}
-        style={{ mixBlendMode: p.blend as React.CSSProperties["mixBlendMode"] }}
-      />
-      <rect
-        width={width}
-        height={height}
-        filter={`url(#g-${uid})`}
-        style={{ mixBlendMode: "overlay", opacity: 0.4 }}
-      />
-      <rect width={width} height={height} fill={`url(#vig-${uid})`} />
-    </svg>
-  );
 }
 
 function trackPillClass(track: string): string {
@@ -433,6 +314,7 @@ const NOTE_SHADOWS = ["fn-card-pink", "fn-card-cyan", "fn-card-orange"] as const
 
 function FeaturedNote({ note, artIdx }: { note: FieldNote; artIdx: number }) {
   const track = categoryToTrack(note.category);
+  const plateType = PLATE_TYPES[artIdx % PLATE_TYPES.length];
   return (
     <section className="fn-featured-section" aria-labelledby="fn-featured-title">
       <div className="fn-featured-inner">
@@ -443,7 +325,7 @@ function FeaturedNote({ note, artIdx }: { note: FieldNote; artIdx: number }) {
           style={{ textDecoration: "none", color: "inherit" }}
         >
           <div className="fn-art-plate">
-            <TurbulenceArt artIdx={artIdx} track={track} width={800} height={450} />
+            <IllustratedPlate type={plateType} idx={artIdx} />
           </div>
           <div className="fn-featured-body">
             <p className="fn-card-issue">{note.category.toUpperCase()}</p>
@@ -469,6 +351,7 @@ function FeaturedNote({ note, artIdx }: { note: FieldNote; artIdx: number }) {
 
 function NoteCard({ note, artIdx, shadow }: { note: FieldNote; artIdx: number; shadow: string }) {
   const track = categoryToTrack(note.category);
+  const plateType = PLATE_TYPES[artIdx % PLATE_TYPES.length];
   return (
     <a
       href={`/field-notes/${note.slug}`}
@@ -477,7 +360,7 @@ function NoteCard({ note, artIdx, shadow }: { note: FieldNote; artIdx: number; s
       aria-label={note.title}
     >
       <div className="fn-art-plate">
-        <TurbulenceArt artIdx={artIdx} track={track} width={640} height={360} />
+        <IllustratedPlate type={plateType} idx={artIdx} />
       </div>
       <div className="fn-card-body">
         <p className="fn-card-issue">{note.category.toUpperCase()}</p>

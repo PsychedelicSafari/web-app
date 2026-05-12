@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { EB_Garamond, Inter, Space_Grotesk, Syne } from "next/font/google";
+import Script from "next/script";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
@@ -105,9 +106,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
       className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} ${spaceGrotesk.variable} h-full`}
     >
+      {/* Blocking theme script — runs before paint so dark-mode users never see a flash.
+          Must NOT be managed by React (no data-theme prop on <html>) so React reconciliation
+          cannot reset the attribute on client navigations. Matches the design's approach exactly:
+          document.documentElement.setAttribute("data-theme", theme) */}
+      <Script id="theme-init" strategy="beforeInteractive">{`
+        (function(){try{var t=localStorage.getItem('ps-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+      `}</Script>
       <body className="h-full">
         <JsonLd
           data={{
