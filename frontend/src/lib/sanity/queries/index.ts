@@ -1,5 +1,30 @@
 import { groq } from "next-sanity";
 
+// About page
+export const aboutPageQuery = groq`*[_type == "aboutPage" && _id == "aboutPage-singleton"][0] {
+  heroEyebrow,
+  heroH1,
+  heroLead,
+  kshetraPhoto,
+  kshetraPhotoAlt,
+  kshetraEyebrow,
+  kshetraName,
+  kshetraSubtitle,
+  kshetraBio,
+  kshetraPullquote,
+  kshetraChips,
+  davidPhoto,
+  davidPhotoAlt,
+  davidEyebrow,
+  davidName,
+  davidBio,
+  values[] { eyebrow, heading, body },
+  ctaHeading,
+  ctaBody,
+  ctaButtonLabel,
+  ctaWhatsappNumber
+}`;
+
 // Circuit events
 export const circuitEventBySlugQuery = groq`*[_type == "circuitEvent" && slug.current == $slug][0] {
   _id,
