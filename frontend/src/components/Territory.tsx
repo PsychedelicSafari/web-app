@@ -346,7 +346,12 @@ function BaseCampCard() {
             </span>
           </div>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            <a href="/#register" className="btn btn-primary btn-sm">
+            <a
+              href="https://www.panoramaguesthouse.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm"
+            >
               Visit the guest house
             </a>
             <a href="/#register" className="btn btn-outline btn-sm">
