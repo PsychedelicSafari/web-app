@@ -459,6 +459,19 @@ body {
   color: var(--selection-fg);
 }
 
+/* Global pointer cursor on all interactive elements */
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+label[for],
+select,
+summary {
+  cursor: pointer;
+}
+
 /* ─── Component layer (from design system kit.css) ─────────── */
 
 /* Focus ring */
