@@ -1,32 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ContactCTA } from "@/components/ContactCTA";
 import { FieldNoteMarkdown } from "@/components/field-notes/FieldNoteMarkdown";
-import { FieldNotePortableText } from "@/components/field-notes/FieldNotePortableText";
-import { FieldNoteCard } from "@/components/field-notes/FieldNoteCard";
 import { getAllFieldNotes, getFieldNoteBySlug } from "@/lib/field-notes";
-import { JsonLd } from "@/components/JsonLd";
-import { client } from "@/lib/sanity/client";
-import { fieldNoteBySlugQuery, fieldNoteSlugsQuery } from "@/lib/sanity/queries";
-import { urlFor } from "@/lib/sanity/image";
-import type { SanityImageSource } from "@sanity/image-url";
-import type { TypedObject } from "@portabletext/types";
+import { ArtPlate } from "@/components/ArtPlate";
 
 export async function generateStaticParams() {
-  const [sanitySlugs, localNotes] = await Promise.all([
-    client.fetch(fieldNoteSlugsQuery).catch(() => []),
-    Promise.resolve(getAllFieldNotes()),
-  ]);
-
-  const slugSet = new Set<string>();
-  (sanitySlugs as { slug: string }[]).forEach((s) => slugSet.add(s.slug));
-  localNotes.forEach((n: { slug: string }) => slugSet.add(n.slug));
-
-  return Array.from(slugSet).map((slug) => ({ slug }));
+  const localNotes = getAllFieldNotes();
+  return localNotes.map((n) => ({ slug: n.slug }));
 }
 
 export async function generateMetadata({
@@ -35,19 +19,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-
-  const sanityNote = await client.fetch(fieldNoteBySlugQuery, { slug }).catch(() => null);
-  const note = sanityNote ?? getFieldNoteBySlug(slug);
+  const note = getFieldNoteBySlug(slug);
 
   if (!note) return { title: "Not Found" };
 
-  const seo =
-    sanityNote?.seo ??
-    (
-      note as {
-        seo?: { title?: string; description?: string; keywords?: string[]; ogImage?: string };
-      }
-    ).seo;
+  const seo = note.seo;
 
   return {
     title: `${seo?.title ?? note.title} | Psychedelic Safari`,
@@ -58,12 +34,8 @@ export async function generateMetadata({
       description: seo?.description ?? "",
       images: seo?.ogImage ? [seo.ogImage] : undefined,
       type: "article",
-      publishedTime: sanityNote?.publishedAt ?? (note as { publishedAt?: string }).publishedAt,
-      authors: [
-        sanityNote?.author?.name ??
-          (note as { author?: { name?: string } }).author?.name ??
-          "Psychedelic Safari",
-      ],
+      publishedTime: note.publishedAt,
+      authors: [note.author?.name ?? "Psychedelic Safari"],
     },
     twitter: {
       card: "summary_large_image",
@@ -74,151 +46,181 @@ export async function generateMetadata({
   };
 }
 
-function formatDate(dateStr: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(new Date(dateStr));
-}
-
 export default async function FieldNotePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  const sanityNote = await client.fetch(fieldNoteBySlugQuery, { slug }).catch(() => null);
-  const localNote = getFieldNoteBySlug(slug);
+  const note = getFieldNoteBySlug(slug);
 
-  if (!sanityNote && !localNote) notFound();
+  if (!note) notFound();
 
-  const isSanity = !!sanityNote;
-  const title = sanityNote?.title ?? localNote?.title ?? "";
-  const subtitle = sanityNote?.subtitle ?? localNote?.subtitle;
-  const publishedAt = sanityNote?.publishedAt ?? localNote?.publishedAt ?? "";
-  const readingTime = sanityNote?.readingTime ?? localNote?.readingTime ?? 5;
-  const authorName = sanityNote?.author?.name ?? localNote?.author?.name ?? "Psychedelic Safari";
-  const authorRole = sanityNote?.author?.role ?? localNote?.author?.role ?? "Field Research";
-  const category = sanityNote?.category ?? localNote?.category ?? "";
-
-  const hasSanityFeaturedImg = isSanity && sanityNote?.featuredImage?.image?.asset;
-  const featuredImgSrc = hasSanityFeaturedImg
-    ? urlFor(sanityNote!.featuredImage!.image as SanityImageSource)
-        .width(1200)
-        .url()
-    : localNote?.featuredImage?.url;
-  const featuredImgAlt =
-    (isSanity ? sanityNote?.featuredImage?.alt : localNote?.featuredImage?.alt) ?? title;
-  const featuredImgCaption = isSanity
-    ? sanityNote?.featuredImage?.caption
-    : localNote?.featuredImage?.caption;
-
-  const allLocalNotes = getAllFieldNotes();
-  const related = allLocalNotes
-    .filter((n) => n.slug !== slug && n.category === category)
+  const seed = note.slug.split("").reduce((a: number, c: string) => a + c.charCodeAt(0), 0);
+  const relatedNotes = getAllFieldNotes()
+    .filter((n) => n.slug !== note.slug)
     .slice(0, 3);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: title,
-    datePublished: publishedAt,
-    author: { "@type": "Organization", name: authorName },
-    publisher: {
-      "@type": "Organization",
-      name: "Psychedelic Safari",
-      url: "https://psychedelicsafari.guide",
-    },
-  };
 
   return (
     <>
       <Nav />
-      <main className="min-h-screen bg-[var(--color-cream)] text-[var(--color-ink)]">
-        <JsonLd data={jsonLd} />
+      <main>
+        <div style={{ position: "relative", height: "42vh", overflow: "hidden" }}>
+          <ArtPlate
+            seed={seed}
+            className="w-full h-full"
+            style={{ position: "absolute", inset: 0 }}
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: "60%",
+              background: "linear-gradient(to bottom, transparent, var(--bg))",
+            }}
+          />
+        </div>
 
-        <article className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
-          <nav className="mb-8 flex items-center gap-2 text-xs text-[var(--color-muted)]">
-            <Link href="/" className="hover:text-[var(--color-ink)]">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/field-notes" className="hover:text-[var(--color-ink)]">
-              Field Notes
-            </Link>
-            <span>/</span>
-            <span className="text-[var(--color-neon-pink)]">{category}</span>
-          </nav>
-
-          <header className="mb-10">
-            <span className="inline-block rounded-full border border-[var(--color-ink)] bg-[var(--color-cream)] px-3 py-1 text-[0.6rem] font-bold tracking-[0.15em] uppercase">
-              {category}
-            </span>
-            <h1 className="font-funk mt-4 text-3xl font-extrabold tracking-tight md:text-4xl lg:text-5xl">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="mt-4 text-lg leading-relaxed text-[var(--color-muted)]">{subtitle}</p>
-            )}
-            <div className="mt-6 flex flex-wrap items-center gap-4 border-b border-[var(--color-ink)]/15 pb-6 text-xs text-[var(--color-muted)]">
-              <span>{formatDate(publishedAt)}</span>
-              <span>·</span>
-              <span>{readingTime} min read</span>
-              <span>·</span>
-              <span>{authorName}</span>
-            </div>
-          </header>
-
-          {featuredImgSrc && (
-            <figure className="mb-10">
-              <div className="frame-ink relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={featuredImgSrc}
-                  alt={featuredImgAlt}
-                  fill
-                  className="object-cover"
-                  priority
-                  sizes="(max-width: 768px) 100vw, 768px"
-                />
-                <div className="memphis-dots pointer-events-none absolute inset-0 opacity-15 mix-blend-overlay" />
-              </div>
-              {featuredImgCaption && (
-                <figcaption className="mt-3 text-center text-xs italic text-[var(--color-muted)]">
-                  {featuredImgCaption}
-                </figcaption>
-              )}
-            </figure>
+        <div
+          style={{
+            maxWidth: "44rem",
+            margin: "-6rem auto 0",
+            padding: "0 1.25rem",
+            position: "relative",
+          }}
+        >
+          <p
+            style={{
+              fontFamily: "var(--font-ui)",
+              fontSize: "0.65rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "var(--neon-pink)",
+              marginBottom: "1rem",
+            }}
+          >
+            {note.category}
+          </p>
+          <h1
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 800,
+              fontSize: "clamp(2rem,5vw,3rem)",
+              lineHeight: 1.1,
+              marginBottom: "1rem",
+            }}
+          >
+            {note.title}
+          </h1>
+          {note.subtitle && (
+            <p
+              style={{
+                fontFamily: "var(--font-editorial)",
+                fontStyle: "italic",
+                fontSize: "1.125rem",
+                lineHeight: 1.75,
+                color: "var(--fg-2)",
+                marginBottom: "1.5rem",
+              }}
+            >
+              {note.subtitle}
+            </p>
           )}
+          <p
+            style={{
+              fontFamily: "var(--font-ui)",
+              fontSize: "0.8rem",
+              color: "var(--fg-2)",
+              borderBottom: "1px solid currentColor",
+              paddingBottom: "1.5rem",
+              marginBottom: "2rem",
+            }}
+          >
+            {note.author.name} ·{" "}
+            {note.publishedAt
+              ? new Date(note.publishedAt).toLocaleDateString("en-ZA", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })
+              : ""}{" "}
+            · {note.readingTime} min read
+          </p>
+        </div>
 
-          {isSanity && sanityNote?.body ? (
-            <FieldNotePortableText content={sanityNote.body as TypedObject[]} />
-          ) : localNote?.content ? (
-            <FieldNoteMarkdown content={localNote.content} />
-          ) : null}
+        <div style={{ maxWidth: "44rem", margin: "0 auto", padding: "0 1.25rem 5rem" }}>
+          <FieldNoteMarkdown content={note.content} />
+        </div>
 
-          <div className="mt-12 border-t border-[var(--color-ink)]/15 pt-8">
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-vacation-mint)] font-funk text-lg font-bold">
-                PS
-              </div>
-              <div>
-                <p className="font-display font-semibold">{authorName}</p>
-                <p className="text-xs text-[var(--color-muted)]">{authorRole}</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        {related.length > 0 && (
-          <section className="border-t border-[var(--color-ink)]/15 px-5 py-16 md:px-8">
-            <div className="mx-auto max-w-6xl">
-              <h2 className="font-funk mb-8 text-center text-xl font-bold">More field notes</h2>
-              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {related.map((r) => (
-                  <FieldNoteCard key={r.id} note={r} />
-                ))}
+        {relatedNotes.length > 0 && (
+          <section style={{ background: "var(--bg-alt)", padding: "5rem 1.25rem" }}>
+            <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
+              <p
+                style={{
+                  fontFamily: "var(--font-ui)",
+                  fontSize: "0.65rem",
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  color: "var(--neon-pink)",
+                  marginBottom: "2rem",
+                  textAlign: "center",
+                }}
+              >
+                ◆ More field notes ◆
+              </p>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%,22rem),1fr))",
+                  gap: "1.5rem",
+                }}
+              >
+                {relatedNotes.map((n, i) => {
+                  const s = n.slug
+                    .split("")
+                    .reduce((a: number, c: string) => a + c.charCodeAt(0), 0);
+                  return (
+                    <article
+                      key={n.id}
+                      className={`frame-ink ${["shadow-hard-pink", "shadow-hard-cyan", "shadow-hard-mustard"][i % 3]}`}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <div style={{ aspectRatio: "16/9" }}>
+                        <ArtPlate seed={s} className="w-full h-full" />
+                      </div>
+                      <div style={{ padding: "1.5rem" }}>
+                        <h3
+                          style={{
+                            fontFamily: "var(--font-editorial)",
+                            fontSize: "1.125rem",
+                            fontWeight: 500,
+                            marginBottom: "0.75rem",
+                          }}
+                        >
+                          {n.title}
+                        </h3>
+                        <a
+                          href={`/field-notes/${n.slug}`}
+                          style={{
+                            fontFamily: "var(--font-ui)",
+                            fontSize: "0.8rem",
+                            fontWeight: 600,
+                            color: "var(--neon-pink)",
+                            textDecoration: "none",
+                          }}
+                        >
+                          Read →
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </section>
         )}
+
+        <ContactCTA />
       </main>
       <Footer />
     </>

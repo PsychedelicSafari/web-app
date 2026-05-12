@@ -3,15 +3,10 @@ import { Suspense } from "react";
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { EventCard } from "@/components/events/EventCard";
 import { EventFilters } from "@/components/events/EventFilters";
 import { getAllEvents, EVENT_CATEGORIES } from "@/lib/events";
 import type { SiteEvent } from "@/lib/events";
-import { JsonLd } from "@/components/JsonLd";
-import { client } from "@/lib/sanity/client";
-import { circuitPageQuery, circuitEventsQuery } from "@/lib/sanity/queries";
-import { urlFor } from "@/lib/sanity/image";
-import type { SanityImageSource } from "@sanity/image-url";
+import { ArtPlate } from "@/components/ArtPlate";
 
 export const metadata: Metadata = {
   title: "The Circuit | Psychedelic Safari",
@@ -35,54 +30,6 @@ export const metadata: Metadata = {
     canonical: "/the-circuit",
   },
 };
-
-interface SanityCircuitEvent {
-  _id: string;
-  name: string;
-  slug?: string;
-  type: string;
-  dates: string;
-  dateStart?: string;
-  dateEnd?: string;
-  location: string;
-  region: string;
-  description: string;
-  website?: string;
-  note?: string;
-  relevance?: number;
-  category?: string;
-  image?: { asset?: unknown } | null;
-  imageAlt?: string;
-  gradient?: string;
-  order?: number;
-}
-
-function sanityToSiteEvent(s: SanityCircuitEvent): SiteEvent {
-  return {
-    id: s._id,
-    slug: s.slug ?? s._id,
-    name: s.name,
-    type: s.type,
-    dates: s.dates,
-    dateStart: s.dateStart,
-    dateEnd: s.dateEnd,
-    location: s.location,
-    region: s.region,
-    description: s.description,
-    website: s.website,
-    note: s.note,
-    relevance: (s.relevance ?? 3) as 1 | 2 | 3 | 4 | 5,
-    category: (s.category ?? "festivals") as SiteEvent["category"],
-    image: s.image?.asset
-      ? urlFor(s.image as SanityImageSource)
-          .width(800)
-          .url()
-      : "",
-    imageAlt: s.imageAlt ?? s.name,
-    gradient: s.gradient ?? "from-[var(--color-neon-pink)]/80 to-[var(--color-ink)]",
-    scrapeable: false,
-  };
-}
 
 function filterEvents(
   events: SiteEvent[],
@@ -112,6 +59,81 @@ function filterEvents(
   return filtered;
 }
 
+function CircuitEventCard({ event, index }: { event: SiteEvent; index: number }) {
+  const shadows = ["shadow-hard-pink", "shadow-hard-cyan", "shadow-hard-mustard"];
+  const shadowClass = shadows[index % 3];
+  const seed = event.slug.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+
+  return (
+    <article className={`frame-ink ${shadowClass}`} style={{ overflow: "hidden" }}>
+      <div style={{ aspectRatio: "16/9", position: "relative" }}>
+        <ArtPlate
+          seed={seed}
+          className="w-full h-full"
+          style={{ position: "absolute", inset: 0 }}
+        />
+      </div>
+      <div style={{ padding: "1.5rem" }}>
+        <p
+          style={{
+            fontSize: "0.65rem",
+            fontFamily: "var(--font-ui)",
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            color: "var(--neon-pink)",
+            marginBottom: "0.5rem",
+          }}
+        >
+          {event.category.replace("-", " ")}
+        </p>
+        <h2
+          style={{
+            fontFamily: "var(--font-editorial)",
+            fontSize: "1.375rem",
+            fontWeight: 500,
+            lineHeight: 1.3,
+            marginBottom: "0.5rem",
+          }}
+        >
+          {event.name}
+        </h2>
+        <p
+          style={{
+            fontFamily: "var(--font-ui)",
+            fontSize: "0.8rem",
+            color: "var(--fg-2)",
+            marginBottom: "0.75rem",
+          }}
+        >
+          {event.dates} · {event.location}
+        </p>
+        <p
+          style={{
+            fontSize: "0.875rem",
+            lineHeight: 1.6,
+            marginBottom: "1rem",
+            color: "var(--fg-2)",
+          }}
+        >
+          {event.description}
+        </p>
+        <a
+          href={`/the-circuit/${event.slug}`}
+          style={{
+            fontFamily: "var(--font-ui)",
+            fontSize: "0.8rem",
+            fontWeight: 600,
+            color: "var(--neon-pink)",
+            textDecoration: "none",
+          }}
+        >
+          View event →
+        </a>
+      </div>
+    </article>
+  );
+}
+
 export default async function TheCircuitPage({
   searchParams,
 }: {
@@ -119,111 +141,113 @@ export default async function TheCircuitPage({
 }) {
   const { category, q } = await searchParams;
 
-  const [pageData, sanityEvents] = await Promise.all([
-    client.fetch(circuitPageQuery).catch(() => null),
-    client.fetch(circuitEventsQuery).catch(() => null),
-  ]);
-
-  const allEvents: SiteEvent[] = sanityEvents?.length
-    ? (sanityEvents as SanityCircuitEvent[]).map(sanityToSiteEvent)
-    : getAllEvents().sort((a, b) => (a.dateStart ?? "").localeCompare(b.dateStart ?? ""));
+  const allEvents = getAllEvents().sort((a, b) =>
+    (a.dateStart ?? "").localeCompare(b.dateStart ?? ""),
+  );
 
   const filteredEvents = filterEvents(allEvents, category, q);
-
-  const eyebrow = pageData?.eyebrow ?? "The circuit";
-  const heading = pageData?.heading ?? "The Circuit";
-  const description =
-    pageData?.description ??
-    "Festivals, retreats, ceremonies, and sacred site walks across the Western Cape. We help you plan around what you already want to attend.";
-  const ctaHeading = pageData?.ctaBlockHeading ?? "Building a trip around an event?";
-  const ctaBody =
-    pageData?.ctaBlockBody ??
-    "Travel, Panorama Guest House stays, forest time, and ceremony by arrangement. Tell us your dates.";
-  const ctaLabel = pageData?.ctaBlockLabel ?? "Plan on WhatsApp";
-  const ctaHref =
-    pageData?.ctaBlockHref ??
-    "https://wa.me/27795236855?text=Hi%2C+I%27m+planning+a+trip+around+an+event+and+want+to+discuss+an+itinerary";
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "The Circuit: Events on Psychedelic Safari",
-    description: "Festivals, retreats, ceremonies, and sacred site walks across the Western Cape.",
-    numberOfItems: allEvents.length,
-    itemListElement: allEvents.map((event, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "Event",
-        name: event.name,
-        description: event.description,
-        startDate: event.dateStart,
-        endDate: event.dateEnd,
-        location: {
-          "@type": "Place",
-          name: event.location,
-          address: {
-            "@type": "PostalAddress",
-            addressRegion: event.region,
-            addressCountry: "ZA",
-          },
-        },
-        url: event.website,
-      },
-    })),
-  };
 
   return (
     <>
       <Nav />
-      <main className="min-h-screen bg-[var(--color-cream)] px-5 py-16 text-[var(--color-ink)] md:px-8 md:py-24">
-        <JsonLd data={jsonLd} />
+      <main>
+        <section
+          style={{
+            background: "var(--bg)",
+            padding: "5rem 1.25rem 3rem",
+            textAlign: "center",
+          }}
+        >
+          <p className="chip chip-on" style={{ display: "inline-flex", marginBottom: "1rem" }}>
+            ◆ THE CIRCUIT ◆
+          </p>
+          <h1
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 800,
+              fontSize: "clamp(2rem,5vw,3.5rem)",
+              lineHeight: 1.1,
+            }}
+          >
+            Festivals. Retreats.
+            <br /> Ceremonies. Sacred sites.
+          </h1>
+          <p
+            style={{
+              fontFamily: "var(--font-editorial)",
+              fontStyle: "italic",
+              fontSize: "1.125rem",
+              maxWidth: "600px",
+              margin: "1.5rem auto 0",
+              color: "var(--fg-2)",
+            }}
+          >
+            We map the conscious festival scene across Southern Africa so you can show up prepared,
+            not overwhelmed.
+          </p>
+        </section>
 
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-14 text-center md:mb-20">
-            <p className="font-funk text-[0.65rem] font-bold tracking-[0.35em] text-[var(--color-neon-pink)] uppercase">
-              <span className="text-[var(--color-neon-cyan)]">&#9670;</span> {eyebrow}{" "}
-              <span className="text-[var(--color-neon-cyan)]">&#9670;</span>
-            </p>
-            <h1 className="font-funk mt-4 text-3xl font-extrabold tracking-tight md:text-5xl">
-              {heading}
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[var(--color-muted)]">
-              {description}
-            </p>
-          </div>
+        <Suspense fallback={null}>
+          <EventFilters />
+        </Suspense>
 
-          <Suspense fallback={null}>
-            <EventFilters />
-          </Suspense>
-
+        <section style={{ maxWidth: "72rem", margin: "0 auto", padding: "3rem 1.25rem 5rem" }}>
           {filteredEvents.length > 0 ? (
-            <div className="grid gap-8 md:grid-cols-2">
-              {filteredEvents.map((event) => (
-                <EventCard key={event.id} event={event} />
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%,28rem), 1fr))",
+                gap: "2rem",
+              }}
+            >
+              {filteredEvents.map((event, i) => (
+                <CircuitEventCard key={event.id} event={event} index={i} />
               ))}
             </div>
           ) : (
-            <div className="py-20 text-center">
-              <p className="text-lg text-[var(--color-muted)]">
-                No events match your search. Try a different filter or keyword.
-              </p>
-            </div>
+            <p
+              style={{
+                textAlign: "center",
+                padding: "5rem 0",
+                color: "var(--fg-2)",
+              }}
+            >
+              No events match your search. Try a different filter or keyword.
+            </p>
           )}
 
-          <div className="frame-ink shadow-hard mt-14 bg-[var(--color-vacation-mint)] p-8 text-center text-[var(--color-ink)] md:p-12">
-            <p className="font-display text-2xl">{ctaHeading}</p>
-            <p className="mx-auto mt-4 max-w-lg text-sm text-[var(--color-ink)]/85">{ctaBody}</p>
+          <div
+            className="frame-ink shadow-hard-mustard"
+            style={{
+              background: "var(--color-vacation-mint, var(--bg-alt))",
+              padding: "3rem",
+              textAlign: "center",
+              marginTop: "4rem",
+            }}
+          >
+            <p style={{ fontFamily: "var(--font-display)", fontSize: "1.5rem" }}>
+              Building a trip around an event?
+            </p>
+            <p
+              style={{
+                marginTop: "1rem",
+                color: "var(--fg-2)",
+                fontSize: "0.875rem",
+              }}
+            >
+              Travel, Panorama Guest House stays, forest time, and ceremony by arrangement.
+            </p>
             <a
-              href={ctaHref}
+              href="https://wa.me/27795236855?text=Hi%2C+I%27m+planning+a+trip+around+an+event"
               target="_blank"
               rel="noopener noreferrer"
-              className="frame-ink shadow-hard-mustard mt-8 inline-flex items-center justify-center rounded-full bg-[var(--color-mustard)] px-10 py-3 font-display text-sm font-semibold text-[var(--color-ink)]"
+              className="btn btn-primary"
+              style={{ marginTop: "2rem" }}
             >
-              {ctaLabel}
+              Plan on WhatsApp
             </a>
           </div>
-        </div>
+        </section>
       </main>
       <Footer />
     </>
