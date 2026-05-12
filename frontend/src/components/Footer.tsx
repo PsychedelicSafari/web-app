@@ -33,11 +33,16 @@ export function Footer() {
             <h3 className="footer-label">Reach us</h3>
             <a href="https://wa.me/27795236855">WhatsApp · +27 79 523 6855</a>
             <a href="mailto:kshetra@psychedelicsafari.guide">kshetra@psychedelicsafari.guide</a>
-            <p className="caption">
+            <a
+              href="https://www.panoramaguesthouse.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="caption"
+            >
               10 Orchard Heights, Newlands
               <br />
               Cape Town, ZA
-            </p>
+            </a>
             <div className="footer-socials" aria-label="Social">
               <a href="https://wa.me/27795236855" aria-label="WhatsApp">
                 <svg viewBox="0 0 24 24" fill="currentColor">
