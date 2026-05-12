@@ -118,17 +118,17 @@ export default async function AboutPage() {
     d.kshetraChips?.length ? d.kshetraChips : DEFAULTS.kshetraChips
   ) as string[];
   const kshetraPhotoAlt = d.kshetraPhotoAlt ?? DEFAULTS.kshetraPhotoAlt;
+  // Width-only resize — next/image + object-position CSS handles the crop
   const kshetraPhotoUrl = d.kshetraPhoto
-    ? urlFor(d.kshetraPhoto).width(560).height(560).fit("crop").url()
+    ? urlFor(d.kshetraPhoto).width(560).url()
     : "/images/team/kshetra-forest-mugshot.jpg";
 
   const davidEyebrow = d.davidEyebrow ?? DEFAULTS.davidEyebrow;
   const davidName = d.davidName ?? DEFAULTS.davidName;
   const davidBio = (d.davidBio?.length ? d.davidBio : DEFAULTS.davidBio) as string[];
   const davidPhotoAlt = d.davidPhotoAlt ?? DEFAULTS.davidPhotoAlt;
-  const davidPhotoUrl = d.davidPhoto
-    ? urlFor(d.davidPhoto).width(440).height(440).fit("crop").url()
-    : null;
+  // No server-side crop — CSS background-size/position handles the framing
+  const davidPhotoUrl = d.davidPhoto ? urlFor(d.davidPhoto).width(880).url() : null;
 
   const values = (d.values?.length ? d.values : DEFAULTS.values) as ValueItem[];
 
