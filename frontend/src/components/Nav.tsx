@@ -8,7 +8,7 @@ const sectionLinks = [
   { label: "Tours", href: "/#tours" },
   { label: "The Circuit", href: "/the-circuit" },
   { label: "Field Notes", href: "/field-notes" },
-  { label: "Territory", href: "/#territory" },
+  { label: "About", href: "/about" },
 ];
 
 const TICKER_TEXT =
@@ -25,8 +25,6 @@ export function Nav() {
     document.documentElement.setAttribute("data-theme", stored);
   }, []);
 
-  // Publish actual nav height as --nav-h so any sticky child (filter bar etc.)
-  // can use it instead of a hardcoded guess.
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
@@ -103,6 +101,15 @@ export function Nav() {
               {l.label}
             </Link>
           ))}
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            style={{ textAlign: "left", padding: "14px 0" }}
+          >
+            {theme === "dark" ? "☀ Day mode" : "☾ Night mode"}
+          </button>
         </div>
       )}
     </header>
