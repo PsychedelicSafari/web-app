@@ -22,6 +22,15 @@ export const structure: StructureResolver = (S) =>
         ),
 
       S.listItem()
+        .title("About Page")
+        .child(
+          S.document()
+            .title("About Page")
+            .schemaType("aboutPage")
+            .documentId("aboutPage-singleton"),
+        ),
+
+      S.listItem()
         .title("Home Page")
         .child(
           S.list()
