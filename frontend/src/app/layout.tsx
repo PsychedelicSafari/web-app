@@ -99,7 +99,7 @@ export default function RootLayout({
     // and intentional — suppressing the warning on <html> is the canonical fix.
     <html
       lang="en"
-      className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} ${spaceGrotesk.variable} h-full`}
+      className={`${inter.variable} ${ebGaramond.variable} ${syne.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -111,7 +111,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="h-full">
+      <body className="min-h-screen">
         <JsonLd
           data={{
             "@context": "https://schema.org",
