@@ -47,3 +47,46 @@ export async function upsertContact(params: UpsertContactParams): Promise<Upsert
   const errorText = await res.text();
   throw new Error(`Brevo API error (${res.status}): ${errorText}`);
 }
+
+export interface NotificationEmailParams {
+  subject: string;
+  htmlContent: string;
+  replyToEmail?: string;
+  replyToName?: string;
+}
+
+export async function sendNotificationEmail(params: NotificationEmailParams): Promise<void> {
+  const apiKey = process.env.BREVO_API_KEY;
+  const fromEmail = process.env.BREVO_NOTIFY_FROM_EMAIL;
+  const fromName = process.env.BREVO_NOTIFY_FROM_NAME ?? "Psychedelic Safari";
+  const toList = (process.env.BREVO_NOTIFY_TO ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (!apiKey || !fromEmail || toList.length === 0) {
+    console.warn("[brevo] notification email skipped (missing config)");
+    return;
+  }
+
+  const body = {
+    sender: { email: fromEmail, name: fromName },
+    to: toList.map((email) => ({ email })),
+    replyTo: params.replyToEmail
+      ? { email: params.replyToEmail, name: params.replyToName ?? params.replyToEmail }
+      : undefined,
+    subject: params.subject,
+    htmlContent: params.htmlContent,
+  };
+
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": apiKey, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+  if (!res.ok) {
+    const errorText = await res.text();
+    console.error(`[brevo] notification email failed (${res.status}): ${errorText}`);
+  }
+}
