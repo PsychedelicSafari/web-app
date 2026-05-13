@@ -80,6 +80,8 @@ function Lanyard({
 
 export function RegistrationCTA() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -93,9 +95,26 @@ export function RegistrationCTA() {
       setForm((f) => ({ ...f, [k]: e.target.value }));
   }
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setSent(true);
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error ?? "Something went wrong, please try again.");
+      }
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong, please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -191,9 +210,19 @@ export function RegistrationCTA() {
                 />
               </label>
 
+              {error ? (
+                <p className="register-error" role="alert" style={{ color: "#c0392b" }}>
+                  {error}
+                </p>
+              ) : null}
               <div className="register-actions">
-                <button type="submit" className="btn btn-primary btn-lg">
-                  Send enquiry
+                <button
+                  type="submit"
+                  className="btn btn-primary btn-lg"
+                  disabled={submitting}
+                  aria-busy={submitting}
+                >
+                  {submitting ? "Sending..." : "Send enquiry"}
                 </button>
                 <a href="https://wa.me/27795236855" className="btn btn-whatsapp btn-lg">
                   <svg className="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
