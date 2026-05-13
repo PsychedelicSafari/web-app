@@ -144,21 +144,20 @@ function RegionArt({ kind }: { kind: "mountain" | "karoo" | "beyond" }) {
 function BaseCampCard() {
   return (
     <article
+      className="grid grid-cols-1 sm:grid-cols-[minmax(260px,1fr)_1.45fr]"
       style={{
         marginTop: "var(--space-6, 32px)",
         background: "var(--bg-card, #f5f2e9)",
         border: "1px solid var(--line-ink)",
         boxShadow: "6px 6px 0 0 var(--neon-cyan, #24e6d0)",
-        display: "grid",
-        gridTemplateColumns: "minmax(260px, 1fr) 1.45fr",
         minHeight: "320px",
       }}
       aria-labelledby="basecamp-heading"
     >
       <div
+        className="border-b border-[var(--line-ink)] sm:border-b-0 sm:border-r"
         style={{
           position: "relative",
-          borderRight: "1px solid var(--line-ink)",
           overflow: "hidden",
           background: "#1a1917",
         }}
@@ -459,11 +458,9 @@ export function Territory() {
         <BaseCampCard />
 
         <div
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           style={{
             marginTop: "var(--space-8, 48px)",
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "24px",
           }}
         >
           {REGIONS.map((r) => (
