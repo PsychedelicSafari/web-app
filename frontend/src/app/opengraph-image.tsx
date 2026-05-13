@@ -269,13 +269,7 @@ export default async function Image() {
                 <circle cx="220" cy="68" r="18" fill="#f3d87c" opacity="0.95" />
                 <g fill="#fff">
                   {KAROO_STARS.map((s, i) => (
-                    <circle
-                      key={i}
-                      cx={s.cx}
-                      cy={s.cy}
-                      r={s.r}
-                      opacity={s.opacity}
-                    />
+                    <circle key={i} cx={s.cx} cy={s.cy} r={s.r} opacity={s.opacity} />
                   ))}
                 </g>
                 <path

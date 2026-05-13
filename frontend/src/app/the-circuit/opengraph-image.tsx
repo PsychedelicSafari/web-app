@@ -58,7 +58,13 @@ export default async function Image() {
       {/* Stars */}
       <svg
         viewBox="0 0 1200 630"
-        style={{ position: "absolute", inset: 0, width: "1200px", height: "630px", display: "flex" }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "1200px",
+          height: "630px",
+          display: "flex",
+        }}
       >
         <g fill="#fff">
           {STARS.map((s, i) => (
