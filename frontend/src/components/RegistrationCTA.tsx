@@ -100,10 +100,10 @@ export function RegistrationCTA() {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/register", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, source: "registration_cta" }),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };

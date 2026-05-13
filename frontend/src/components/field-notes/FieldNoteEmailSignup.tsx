@@ -5,10 +5,30 @@ import { useState } from "react";
 export function FieldNoteEmailSignup() {
   const [email, setEmail] = useState("");
   const [subscribed, setSub] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (email.trim()) setSub(true);
+    if (!email.trim()) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, source: "field_note_article" }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error ?? "Something went wrong, please try again.");
+      }
+      setSub(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong, please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -41,11 +61,22 @@ export function FieldNoteEmailSignup() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
-              <button className="btn btn-primary" type="submit">
-                Subscribe
+              <button
+                className="btn btn-primary"
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+              >
+                {submitting ? "Subscribing..." : "Subscribe"}
               </button>
             </form>
-            <p className="fn-signup-fine">No egos were harmed. A few were gently dissolved.</p>
+            {error ? (
+              <p role="alert" className="fn-signup-fine" style={{ color: "#c0392b" }}>
+                {error}
+              </p>
+            ) : (
+              <p className="fn-signup-fine">No egos were harmed. A few were gently dissolved.</p>
+            )}
           </>
         )}
       </div>
