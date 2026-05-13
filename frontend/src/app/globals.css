@@ -34,8 +34,8 @@
 
 html,
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: var(--bg, var(--color-cream));
+  color: var(--fg, var(--color-ink));
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   scroll-behavior: smooth;
 }
