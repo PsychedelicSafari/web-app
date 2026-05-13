@@ -1,5 +1,5 @@
 // Field Notes article slug page — ported from pages/FieldNotes/article/index.html in the Claude Design bundle.
-// Sections: HeroArt → art-header → TL;DR block → art-body → Related notes → EmailSignup → Footer
+// Sections: HeroArt → art-header → TL;DR block → art-body → Related notes → Footer
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -10,7 +10,6 @@ import { Footer } from "@/components/Footer";
 import { client } from "@/lib/sanity/client";
 import { fieldNoteSlugsQuery, fieldNoteBySlugQuery, fieldNotesQuery } from "@/lib/sanity/queries";
 import { FieldNotePortableText } from "@/components/field-notes/FieldNotePortableText";
-import { FieldNoteEmailSignup } from "@/components/field-notes/FieldNoteEmailSignup";
 
 type SanityNote = {
   _id: string;
@@ -493,9 +492,6 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
             </div>
           </section>
         )}
-
-        {/* 6. Email signup */}
-        <FieldNoteEmailSignup />
       </main>
       <Footer />
     </>
