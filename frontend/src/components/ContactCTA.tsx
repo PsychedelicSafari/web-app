@@ -46,20 +46,34 @@ export function ContactCTA({ data }: { data?: ContactData | null }) {
     "This website does not provide medical advice. Psychedelic experiences carry real risks. Always consult a qualified healthcare professional. Screening is mandatory for facilitated experiences we help arrange.";
 
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Psychedelic Safari enquiry from ${form.name}`);
-    const emailBody = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`,
-    );
-    window.location.href = `mailto:kshetra@psychedelicsafari.guide?subject=${subject}&body=${emailBody}`;
-    setSent(true);
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, source: "contact_cta" }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error ?? "Something went wrong, please try again.");
+      }
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong, please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -109,14 +123,14 @@ export function ContactCTA({ data }: { data?: ContactData | null }) {
           <div id="enquiry-form" className="frame-ink shadow-hard bg-[var(--color-cream)] p-8">
             <p className="font-display text-xl">Send an enquiry</p>
             <p className="mt-2 text-sm text-[var(--color-muted)]">
-              Opens your mail client to kshetra@psychedelicsafari.guide
+              We reply within 24 hours, usually sooner.
             </p>
 
             {sent ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
-                <p className="font-display text-xl">Opening your mail app</p>
+                <p className="font-display text-xl">Enquiry received</p>
                 <p className="mt-2 text-sm text-[var(--color-muted)]">
-                  Send the message and we will reply within 24 hours.
+                  We will reply within 24 hours, WhatsApp is fastest.
                 </p>
               </div>
             ) : (
@@ -178,11 +192,19 @@ export function ContactCTA({ data }: { data?: ContactData | null }) {
                   />
                 </div>
 
+                {error ? (
+                  <p role="alert" className="text-sm text-red-700">
+                    {error}
+                  </p>
+                ) : null}
+
                 <button
                   type="submit"
-                  className="frame-ink shadow-hard-mustard w-full rounded-full bg-[var(--color-mustard)] py-3.5 font-display text-sm font-semibold tracking-wide text-[var(--color-ink)]"
+                  disabled={submitting}
+                  aria-busy={submitting}
+                  className="frame-ink shadow-hard-mustard w-full rounded-full bg-[var(--color-mustard)] py-3.5 font-display text-sm font-semibold tracking-wide text-[var(--color-ink)] disabled:opacity-60"
                 >
-                  Send enquiry
+                  {submitting ? "Sending..." : "Send enquiry"}
                 </button>
               </form>
             )}

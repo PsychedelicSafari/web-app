@@ -2,6 +2,71 @@
 
 // Footer — ported from Footer.jsx in the Claude Design bundle.
 
+import { useState } from "react";
+
+function FooterSubscribe() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, source: "footer" }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error ?? "Something went wrong, please try again.");
+      }
+      setSubscribed(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong, please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (subscribed) {
+    return <p className="p-small">You&apos;re on the list. We&apos;ll be in touch.</p>;
+  }
+
+  return (
+    <>
+      <form className="footer-sub" onSubmit={handleSubmit}>
+        <input
+          className="input"
+          type="email"
+          placeholder="you@email.com"
+          aria-label="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <button
+          className="btn btn-primary btn-sm"
+          type="submit"
+          disabled={submitting}
+          aria-busy={submitting}
+        >
+          {submitting ? "Subscribing..." : "Subscribe"}
+        </button>
+      </form>
+      {error ? (
+        <p role="alert" className="caption" style={{ marginTop: 10, color: "#c0392b" }}>
+          {error}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 export function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -71,17 +136,7 @@ export function Footer() {
               Quarterly dispatches. No automated newsletter — we send one when we have something to
               say.
             </p>
-            <form className="footer-sub" onSubmit={(e) => e.preventDefault()}>
-              <input
-                className="input"
-                type="email"
-                placeholder="you@email.com"
-                aria-label="Email"
-              />
-              <button className="btn btn-primary btn-sm" type="submit">
-                Subscribe
-              </button>
-            </form>
+            <FooterSubscribe />
             <p className="caption" style={{ marginTop: 14 }}>
               No egos were harmed in the making of this website. A few were gently dissolved.
             </p>
