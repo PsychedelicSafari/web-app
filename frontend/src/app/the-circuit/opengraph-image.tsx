@@ -18,6 +18,14 @@ async function loadSyneFont() {
   }
 }
 
+// Pre-computed star field for satori compatibility
+const STARS = Array.from({ length: 38 }, (_, i) => ({
+  cx: (i * 47 + 17) % 1200,
+  cy: ((i * 31) % 260) + 10,
+  r: 0.8 + (i % 4) * 0.4,
+  opacity: 0.5 + (i % 4) * 0.12,
+}));
+
 export default async function Image() {
   const fontData = await loadSyneFont();
   const fonts = fontData
@@ -33,234 +41,277 @@ export default async function Image() {
         flexDirection: "column",
         position: "relative",
         overflow: "hidden",
-        background: "#f5f2e9",
+        background: "#2a0f3f",
       }}
     >
-      {/* Ink dot grid bg */}
+      {/* Sky gradient */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           display: "flex",
-          backgroundImage: "radial-gradient(circle, #1a1917 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          opacity: 0.07,
+          background:
+            "linear-gradient(180deg, #2a0f3f 0%, #6a1a50 30%, #c23b78 58%, #ff7a2a 82%, #ffc94a 100%)",
         }}
       />
 
-      {/* Left colour band */}
+      {/* Stars */}
+      <svg
+        viewBox="0 0 1200 630"
+        style={{ position: "absolute", inset: 0, width: "1200px", height: "630px", display: "flex" }}
+      >
+        <g fill="#fff">
+          {STARS.map((s, i) => (
+            <circle key={i} cx={s.cx} cy={s.cy} r={s.r} opacity={s.opacity} />
+          ))}
+        </g>
+      </svg>
+
+      {/* Top 4-colour bar */}
       <div
         style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: "8px",
-          background: "linear-gradient(180deg, #ff3e7f 0%, #24e6d0 50%, #ffc94a 100%)",
+          height: "5px",
+          background:
+            "linear-gradient(90deg, #ff3e7f 0%, #ff3e7f 25%, #ff7a2a 25%, #ff7a2a 50%, #ffc94a 50%, #ffc94a 75%, #24e6d0 75%, #24e6d0 100%)",
           display: "flex",
+          flexShrink: 0,
+          position: "relative",
+          zIndex: 2,
         }}
       />
 
-      {/* Main content */}
+      {/* Content */}
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          padding: "64px 72px 64px 88px",
           flex: 1,
+          position: "relative",
+          zIndex: 2,
         }}
       >
-        {/* Eyebrow */}
+        {/* Left text panel */}
         <div
           style={{
-            fontFamily: fontData ? "Syne" : "sans-serif",
-            fontWeight: 800,
-            fontSize: "13px",
-            letterSpacing: "6px",
-            color: "#ff3e7f",
-            textTransform: "uppercase",
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-          }}
-        >
-          <span>◆</span>
-          <span>The Circuit</span>
-          <span>◆</span>
-        </div>
-
-        {/* Title */}
-        <div
-          style={{
-            fontFamily: fontData ? "Syne" : "serif",
-            fontWeight: 800,
-            fontSize: "72px",
-            lineHeight: "1.05",
-            letterSpacing: "-2px",
-            color: "#1a1917",
-            marginTop: "20px",
             display: "flex",
             flexDirection: "column",
-          }}
-        >
-          <span>Festivals.</span>
-          <span>Retreats.</span>
-          <span>Sacred Sites.</span>
-        </div>
-
-        {/* Sub */}
-        <div
-          style={{
-            fontFamily: "Georgia, serif",
-            fontSize: "20px",
-            fontStyle: "italic",
-            color: "#5c5850",
-            marginTop: "24px",
-            maxWidth: "560px",
-            lineHeight: "1.5",
-            display: "flex",
-          }}
-        >
-          We map the conscious festival scene across Southern Africa — so you don't have to.
-        </div>
-
-        {/* Event count badge */}
-        <div
-          style={{
-            marginTop: "36px",
-            display: "flex",
+            justifyContent: "center",
+            padding: "48px 0 48px 56px",
+            width: "560px",
             gap: "16px",
-            alignItems: "center",
           }}
         >
-          {["Festivals", "Retreats", "Ceremonies", "Sacred Sites"].map((tag) => (
+          <div
+            style={{
+              fontFamily: fontData ? "Syne" : "sans-serif",
+              fontWeight: 800,
+              fontSize: "11px",
+              letterSpacing: "6px",
+              color: "#ffc94a",
+              textTransform: "uppercase",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+            }}
+          >
+            <span>◆</span>
+            <span>The Circuit</span>
+            <span>◆</span>
+          </div>
+
+          <div
+            style={{
+              fontFamily: fontData ? "Syne" : "serif",
+              fontWeight: 800,
+              fontSize: "80px",
+              lineHeight: "0.92",
+              letterSpacing: "-2px",
+              color: "#f5f2e9",
+              display: "flex",
+              flexDirection: "column",
+              textShadow: "0 4px 24px rgba(42,15,63,0.8)",
+            }}
+          >
+            <span>Festivals.</span>
+            <span>Retreats.</span>
+            <span>Sacred Sites.</span>
+          </div>
+
+          <div
+            style={{
+              fontFamily: "Georgia, serif",
+              fontSize: "18px",
+              fontStyle: "italic",
+              color: "#ebe6db",
+              lineHeight: "1.5",
+              maxWidth: "42ch",
+              display: "flex",
+              opacity: 0.9,
+            }}
+          >
+            The conscious festival scene, mapped across Southern Africa.
+          </div>
+
+          <div style={{ marginTop: "8px", display: "flex", gap: "10px" }}>
+            {["Festivals", "Retreats", "Ceremonies", "Sacred Sites"].map((tag) => (
+              <div
+                key={tag}
+                style={{
+                  background: "rgba(245,242,233,0.15)",
+                  border: "1px solid rgba(245,242,233,0.4)",
+                  color: "#f5f2e9",
+                  fontFamily: fontData ? "Syne" : "sans-serif",
+                  fontWeight: 800,
+                  fontSize: "9px",
+                  letterSpacing: "3px",
+                  textTransform: "uppercase",
+                  padding: "5px 10px",
+                  display: "flex",
+                }}
+              >
+                {tag}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Karoo illustration panel */}
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+            padding: "32px 32px 32px 24px",
+            justifyContent: "center",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              flex: 1,
+              border: "1.5px solid rgba(245,242,233,0.35)",
+              overflow: "hidden",
+              boxShadow: "6px 6px 0 0 rgba(36,230,208,0.6)",
+            }}
+          >
+            <div style={{ display: "flex", flex: 1, position: "relative" }}>
+              <div
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: "5px",
+                  background: "#24e6d0",
+                  display: "flex",
+                }}
+              />
+              <svg
+                viewBox="0 0 320 180"
+                style={{ width: "100%", height: "100%", display: "block" }}
+              >
+                <defs>
+                  <linearGradient id="c-kar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#2a0f3f" />
+                    <stop offset="0.5" stopColor="#c23b78" />
+                    <stop offset="1" stopColor="#ff7a2a" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#c-kar)" />
+                <circle cx="220" cy="68" r="18" fill="#f3d87c" opacity="0.95" />
+                <g fill="#fff">
+                  {Array.from({ length: 22 }, (_, i) => ({
+                    cx: (i * 47 + 17) % 320,
+                    cy: ((i * 13) % 60) + 10,
+                    r: 0.6 + (i % 3) * 0.3,
+                    opacity: 0.6 + (i % 3) * 0.15,
+                  })).map((s, i) => (
+                    <circle key={i} cx={s.cx} cy={s.cy} r={s.r} opacity={s.opacity} />
+                  ))}
+                </g>
+                <path
+                  d="M 0 140 L 60 132 L 120 138 L 200 130 L 260 136 L 320 132 L 320 180 L 0 180 Z"
+                  fill="#3a1226"
+                  opacity="0.85"
+                />
+                <line
+                  x1="0"
+                  y1="155"
+                  x2="320"
+                  y2="155"
+                  stroke="#f5d8a8"
+                  strokeWidth="1"
+                  opacity="0.55"
+                />
+                <g transform="translate(160, 154)">
+                  <polygon points="0,-8 4,0 -4,0" fill="#1a1917" />
+                  <rect x="-1" y="0" width="2" height="6" fill="#1a1917" />
+                </g>
+              </svg>
+            </div>
             <div
-              key={tag}
               style={{
                 background: "#1a1917",
-                color: "#f5f2e9",
-                fontFamily: fontData ? "Syne" : "sans-serif",
-                fontWeight: 800,
-                fontSize: "11px",
-                letterSpacing: "3px",
-                textTransform: "uppercase",
-                padding: "6px 14px",
+                borderTop: "1.5px solid rgba(245,242,233,0.35)",
+                padding: "9px 14px",
                 display: "flex",
               }}
             >
-              {tag}
+              <div
+                style={{
+                  fontFamily: fontData ? "Syne" : "sans-serif",
+                  fontWeight: 800,
+                  fontSize: "9px",
+                  letterSpacing: "4px",
+                  color: "#ffc94a",
+                  textTransform: "uppercase",
+                  display: "flex",
+                }}
+              >
+                TANKWA KAROO
+              </div>
             </div>
-          ))}
+          </div>
         </div>
-      </div>
-
-      {/* Right illustration panel */}
-      <div
-        style={{
-          position: "absolute",
-          right: 0,
-          top: 0,
-          bottom: 0,
-          width: "360px",
-          display: "flex",
-          overflow: "hidden",
-        }}
-      >
-        <svg viewBox="0 0 360 630" width="360" height="630" style={{ display: "block" }}>
-          {/* Zigzag strips */}
-          <rect width="360" height="630" fill="#ebe6db" />
-          <defs>
-            <pattern id="pz2" patternUnits="userSpaceOnUse" width="24" height="16">
-              <path
-                d="M 0 12 L 6 3 L 12 12 L 18 3 L 24 12"
-                stroke="#1a1917"
-                strokeWidth="1.2"
-                fill="none"
-                opacity="0.25"
-              />
-            </pattern>
-            <pattern id="pd2" patternUnits="userSpaceOnUse" width="16" height="16">
-              <circle cx="8" cy="8" r="1.8" fill="#1a1917" opacity="0.18" />
-            </pattern>
-          </defs>
-          <rect x="0" y="0" width="180" height="630" fill="url(#pd2)" />
-          <rect x="180" y="0" width="180" height="630" fill="url(#pz2)" />
-          {/* Vertical divider strips */}
-          <rect x="0" y="0" width="6" height="630" fill="#ff3e7f" opacity="0.8" />
-          <rect x="120" y="0" width="3" height="630" fill="#24e6d0" opacity="0.5" />
-          <rect x="240" y="0" width="3" height="630" fill="#ffc94a" opacity="0.5" />
-          {/* Circle motifs */}
-          <circle
-            cx="180"
-            cy="200"
-            r="80"
-            fill="none"
-            stroke="#1a1917"
-            strokeWidth="1.5"
-            opacity="0.2"
-          />
-          <circle
-            cx="180"
-            cy="200"
-            r="50"
-            fill="none"
-            stroke="#1a1917"
-            strokeWidth="1"
-            opacity="0.15"
-          />
-          <circle cx="180" cy="200" r="20" fill="#1a1917" opacity="0.1" />
-          <circle
-            cx="180"
-            cy="440"
-            r="60"
-            fill="none"
-            stroke="#1a1917"
-            strokeWidth="1.2"
-            opacity="0.18"
-          />
-          {/* Compass diamond */}
-          <polygon
-            points="180,110 200,200 180,290 160,200"
-            fill="none"
-            stroke="#1a1917"
-            strokeWidth="1"
-            opacity="0.2"
-          />
-        </svg>
       </div>
 
       {/* Domain footer */}
       <div
         style={{
           position: "absolute",
-          bottom: "24px",
-          left: "88px",
+          bottom: "18px",
+          left: "56px",
           display: "flex",
+          zIndex: 3,
         }}
       >
-        <span
+        <div
           style={{
+            background: "#ffc94a",
+            color: "#1a1917",
             fontFamily: fontData ? "Syne" : "sans-serif",
             fontWeight: 800,
-            fontSize: "11px",
+            fontSize: "9px",
             letterSpacing: "4px",
-            color: "#5c5850",
             textTransform: "uppercase",
+            padding: "5px 12px",
             display: "flex",
           }}
         >
           psychedelicsafari.guide / the-circuit
-        </span>
+        </div>
       </div>
 
-      {/* Border */}
+      {/* Bottom 4-colour bar */}
       <div
         style={{
-          position: "absolute",
-          inset: "12px",
-          border: "1.5px solid #1a1917",
-          opacity: 0.12,
+          height: "5px",
+          background:
+            "linear-gradient(90deg, #ff3e7f 0%, #ff3e7f 25%, #ff7a2a 25%, #ff7a2a 50%, #ffc94a 50%, #ffc94a 75%, #24e6d0 75%, #24e6d0 100%)",
           display: "flex",
+          flexShrink: 0,
+          position: "relative",
+          zIndex: 2,
         }}
       />
     </div>,

@@ -18,6 +18,9 @@ async function loadSyneFont() {
   }
 }
 
+// Tree positions for mountain panel
+const TREES = [40, 90, 230, 280];
+
 export default async function Image() {
   const fontData = await loadSyneFont();
   const fonts = fontData
@@ -30,247 +33,265 @@ export default async function Image() {
         width: "1200px",
         height: "630px",
         display: "flex",
+        flexDirection: "column",
         position: "relative",
         overflow: "hidden",
-        background: "#1a1917",
+        background: "#f5f2e9",
       }}
     >
-      {/* Leaf pattern overlay */}
+      {/* Subtle dot grid */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           display: "flex",
-          opacity: 0.06,
-          backgroundImage:
-            "repeating-linear-gradient(45deg, #f5f2e9 0px, #f5f2e9 1px, transparent 1px, transparent 20px), repeating-linear-gradient(-45deg, #f5f2e9 0px, #f5f2e9 1px, transparent 1px, transparent 20px)",
+          backgroundImage: "radial-gradient(circle, rgba(26,25,23,0.1) 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
         }}
       />
 
-      {/* Left art strip */}
+      {/* Top 4-colour bar */}
       <div
         style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: "420px",
+          height: "5px",
+          background:
+            "linear-gradient(90deg, #ff3e7f 0%, #ff3e7f 25%, #ff7a2a 25%, #ff7a2a 50%, #ffc94a 50%, #ffc94a 75%, #24e6d0 75%, #24e6d0 100%)",
           display: "flex",
-          overflow: "hidden",
-        }}
-      >
-        <svg viewBox="0 0 420 630" width="420" height="630" style={{ display: "block" }}>
-          <defs>
-            <pattern id="pleaf" patternUnits="userSpaceOnUse" width="18" height="26">
-              <path
-                d="M 9 3 C 16 9 16 17 9 23 C 2 17 2 9 9 3 Z"
-                fill="none"
-                stroke="#b8d4c8"
-                strokeWidth="1"
-                opacity="0.45"
-              />
-              <line
-                x1="9"
-                y1="4"
-                x2="9"
-                y2="22"
-                stroke="#b8d4c8"
-                strokeWidth="0.6"
-                opacity="0.35"
-              />
-            </pattern>
-            <pattern id="pdark" patternUnits="userSpaceOnUse" width="16" height="16">
-              <circle cx="8" cy="8" r="1.5" fill="#b8d4c8" opacity="0.3" />
-            </pattern>
-          </defs>
-          <rect width="420" height="630" fill="#0f0e0d" />
-          <rect width="210" height="630" fill="url(#pleaf)" />
-          <rect x="210" width="210" height="630" fill="url(#pdark)" />
-          {/* Vertical accent lines */}
-          <line x1="210" y1="0" x2="210" y2="630" stroke="#b8d4c8" strokeWidth="1" opacity="0.2" />
-          {/* Circle decoration */}
-          <circle
-            cx="105"
-            cy="315"
-            r="90"
-            fill="none"
-            stroke="#b8d4c8"
-            strokeWidth="1.5"
-            opacity="0.15"
-          />
-          <circle
-            cx="315"
-            cy="160"
-            r="55"
-            fill="none"
-            stroke="#b8d4c8"
-            strokeWidth="1"
-            opacity="0.12"
-          />
-          <circle
-            cx="315"
-            cy="470"
-            r="70"
-            fill="none"
-            stroke="#b8d4c8"
-            strokeWidth="1"
-            opacity="0.12"
-          />
-        </svg>
-      </div>
-
-      {/* Separator line */}
-      <div
-        style={{
-          position: "absolute",
-          left: "420px",
-          top: 0,
-          bottom: 0,
-          width: "2px",
-          background: "#b8d4c8",
-          opacity: 0.3,
-          display: "flex",
+          flexShrink: 0,
+          position: "relative",
+          zIndex: 2,
         }}
       />
 
-      {/* Right text panel */}
+      {/* Body */}
       <div
         style={{
-          position: "absolute",
-          left: "460px",
-          top: 0,
-          right: 0,
-          bottom: 0,
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "56px 64px 56px 48px",
+          flex: 1,
+          position: "relative",
+          zIndex: 1,
         }}
       >
-        {/* Eyebrow */}
+        {/* Left: Mountain illustration panel */}
         <div
           style={{
-            fontFamily: fontData ? "Syne" : "sans-serif",
-            fontWeight: 800,
-            fontSize: "13px",
-            letterSpacing: "6px",
-            color: "#b8d4c8",
-            textTransform: "uppercase",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-          }}
-        >
-          <span>◆</span>
-          <span>Field Notes</span>
-          <span>◆</span>
-        </div>
-
-        {/* Title */}
-        <div
-          style={{
-            fontFamily: fontData ? "Syne" : "serif",
-            fontWeight: 800,
-            fontSize: "78px",
-            lineHeight: "1",
-            letterSpacing: "-2px",
-            color: "#f5f2e9",
-            marginTop: "18px",
             display: "flex",
             flexDirection: "column",
+            width: "520px",
+            padding: "32px 24px 32px 32px",
+            flexShrink: 0,
           }}
         >
-          <span>Field</span>
-          <span>Notes</span>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              flex: 1,
+              border: "1.5px solid #1a1917",
+              overflow: "hidden",
+              boxShadow: "6px 6px 0 0 #ff3e7f",
+            }}
+          >
+            <div style={{ display: "flex", flex: 1, position: "relative" }}>
+              <div
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: "5px",
+                  background: "#ff3e7f",
+                  display: "flex",
+                }}
+              />
+              <svg
+                viewBox="0 0 320 180"
+                style={{ width: "100%", height: "100%", display: "block" }}
+              >
+                <defs>
+                  <linearGradient id="fn-mtn" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#ffd49a" />
+                    <stop offset="1" stopColor="#e07a98" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#fn-mtn)" />
+                <circle cx="240" cy="50" r="14" fill="#fff" opacity="0.85" />
+                <path
+                  d="M 0 130 L 30 120 L 60 80 L 90 50 L 130 35 L 230 35 L 250 65 L 270 95 L 295 125 L 320 130 L 320 180 L 0 180 Z"
+                  fill="#2a2722"
+                />
+                <path
+                  d="M 0 150 C 60 138 130 152 200 145 C 250 140 290 152 320 148 L 320 180 L 0 180 Z"
+                  fill="#0e1814"
+                />
+                {TREES.map((x, i) => (
+                  <g key={i} transform={`translate(${x}, 138)`}>
+                    <rect x="-1" y="0" width="2" height="14" fill="#0e1814" />
+                    <ellipse cx="0" cy="-3" rx="6" ry="8" fill="#0e1814" />
+                  </g>
+                ))}
+              </svg>
+            </div>
+            <div
+              style={{
+                background: "#f5f2e9",
+                borderTop: "1.5px solid #1a1917",
+                padding: "9px 14px",
+                display: "flex",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: fontData ? "Syne" : "sans-serif",
+                  fontWeight: 800,
+                  fontSize: "9px",
+                  letterSpacing: "4px",
+                  color: "#ff3e7f",
+                  textTransform: "uppercase",
+                  display: "flex",
+                }}
+              >
+                CAPE TOWN · TABLE MOUNTAIN
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Divider */}
+        {/* Vertical separator */}
         <div
           style={{
-            width: "60px",
-            height: "3px",
-            background: "#b8d4c8",
-            marginTop: "24px",
+            width: "1.5px",
+            background: "#1a1917",
+            opacity: 0.15,
             display: "flex",
+            alignSelf: "stretch",
+            margin: "32px 0",
           }}
         />
 
-        {/* Subtitle */}
+        {/* Right text panel */}
         <div
           style={{
-            fontFamily: "Georgia, serif",
-            fontSize: "20px",
-            fontStyle: "italic",
-            color: "#ebe6db",
-            marginTop: "20px",
-            lineHeight: "1.55",
-            opacity: 0.85,
             display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "48px 48px 48px 44px",
+            flex: 1,
+            gap: "16px",
           }}
         >
-          Dispatches from the edge of psychedelic experience. Integration, ceremony, and the wild
-          interior.
-        </div>
+          <div
+            style={{
+              fontFamily: fontData ? "Syne" : "sans-serif",
+              fontWeight: 800,
+              fontSize: "11px",
+              letterSpacing: "6px",
+              color: "#ff3e7f",
+              textTransform: "uppercase",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+            }}
+          >
+            <span>◆</span>
+            <span>Field Notes</span>
+            <span>◆</span>
+          </div>
 
-        {/* Tags */}
-        <div
-          style={{
-            marginTop: "32px",
-            display: "flex",
-            gap: "12px",
-            flexWrap: "wrap",
-          }}
-        >
-          {["Integration", "Ceremony", "Medicine", "Africa"].map((tag) => (
+          <div
+            style={{
+              fontFamily: fontData ? "Syne" : "serif",
+              fontWeight: 800,
+              fontSize: "80px",
+              lineHeight: "0.92",
+              letterSpacing: "-2px",
+              color: "#1a1917",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <span>Field</span>
+            <span>Notes</span>
+          </div>
+
+          <div
+            style={{
+              width: "56px",
+              height: "3px",
+              background: "#ff3e7f",
+              display: "flex",
+              marginTop: "4px",
+            }}
+          />
+
+          <div
+            style={{
+              fontFamily: "Georgia, serif",
+              fontSize: "18px",
+              fontStyle: "italic",
+              color: "#5c5850",
+              lineHeight: "1.55",
+              display: "flex",
+            }}
+          >
+            Dispatches from the edge of psychedelic experience. Integration, ceremony, and the wild
+            interior.
+          </div>
+
+          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "4px" }}>
+            {["Integration", "Ceremony", "Medicine", "Africa"].map((tag) => (
+              <div
+                key={tag}
+                style={{
+                  border: "1px solid #1a1917",
+                  color: "#1a1917",
+                  fontFamily: fontData ? "Syne" : "sans-serif",
+                  fontWeight: 800,
+                  fontSize: "9px",
+                  letterSpacing: "3px",
+                  textTransform: "uppercase",
+                  padding: "5px 10px",
+                  display: "flex",
+                  opacity: 0.75,
+                }}
+              >
+                {tag}
+              </div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: "12px", display: "flex" }}>
             <div
-              key={tag}
               style={{
-                border: "1px solid #b8d4c8",
-                color: "#b8d4c8",
+                background: "#1a1917",
+                color: "#f5f2e9",
                 fontFamily: fontData ? "Syne" : "sans-serif",
                 fontWeight: 800,
-                fontSize: "10px",
+                fontSize: "9px",
                 letterSpacing: "3px",
                 textTransform: "uppercase",
-                padding: "5px 12px",
+                padding: "6px 14px",
                 display: "flex",
-                opacity: 0.8,
               }}
             >
-              {tag}
+              psychedelicsafari.guide / field-notes
             </div>
-          ))}
+          </div>
         </div>
       </div>
 
-      {/* Bottom domain bar */}
+      {/* Bottom 4-colour bar */}
       <div
         style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: "44px",
-          background: "#b8d4c8",
+          height: "5px",
+          background:
+            "linear-gradient(90deg, #ff3e7f 0%, #ff3e7f 25%, #ff7a2a 25%, #ff7a2a 50%, #ffc94a 50%, #ffc94a 75%, #24e6d0 75%, #24e6d0 100%)",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          flexShrink: 0,
+          position: "relative",
+          zIndex: 2,
         }}
-      >
-        <span
-          style={{
-            fontFamily: fontData ? "Syne" : "sans-serif",
-            fontWeight: 800,
-            fontSize: "11px",
-            letterSpacing: "5px",
-            color: "#1a1917",
-            textTransform: "uppercase",
-            display: "flex",
-          }}
-        >
-          psychedelicsafari.guide / field-notes
-        </span>
-      </div>
+      />
     </div>,
     { ...size, fonts },
   );
