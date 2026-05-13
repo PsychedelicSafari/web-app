@@ -1,12 +1,11 @@
 // Field Notes listing page — ported from pages/FieldNotes/index.html in the Claude Design bundle.
 // Server component: fetches from Sanity at build time.
-// Layout: fn-hero → FeaturedNote → FieldNotesGrid → FieldNotesSignup → Footer
+// Layout: fn-hero → FeaturedNote → FieldNotesGrid → Footer
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { client } from "@/lib/sanity/client";
 import { fieldNotesQuery } from "@/lib/sanity/queries";
-import { FieldNotesSignup } from "@/components/field-notes/FieldNotesSignup";
 import { IllustratedPlate, PLATE_TYPES } from "@/components/IllustratedPlate";
 
 type SanityFieldNote = {
@@ -185,7 +184,7 @@ const fnCss = `
 }
 .fn-featured-foot-left { display: flex; align-items: center; gap: 12px; }
 .fn-grid-section {
-  background: var(--bg);
+  background: var(--bg-alt-soft, var(--bg-alt));
   border-bottom: 1px solid var(--line-ink);
   padding: 5rem 1.25rem;
 }
@@ -285,40 +284,6 @@ const fnCss = `
 }
 .fn-card:hover .fn-card-read,
 .fn-featured-card:hover .fn-card-read { color: var(--neon-pink); }
-.fn-signup {
-  background: var(--bg-alt-soft, var(--bg-alt));
-  border-bottom: 1px solid var(--line-ink);
-  padding: 5rem 1.25rem;
-}
-.fn-signup-inner {
-  max-width: 580px;
-  margin: 0 auto;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 30px;
-}
-.fn-signup-tagline {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: clamp(1.625rem, 3.2vw, 2.25rem);
-  line-height: 1.25;
-  color: var(--fg);
-  margin: 0;
-  text-wrap: balance;
-}
-.fn-signup-form {
-  display: flex;
-  gap: 10px;
-  width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.fn-signup-form .input { flex: 1; min-width: 220px; font-size: 15px; }
-.fn-signup-fine { font-family: var(--font-editorial); font-style: italic; font-size: 13px; color: var(--fg-3); margin: 0; }
-.fn-signup-success { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.fn-signup-success-mark { font-size: 28px; color: var(--neon-pink); line-height: 1; }
 `;
 
 const NOTE_SHADOWS = ["fn-card-pink", "fn-card-cyan", "fn-card-orange"] as const;
@@ -446,8 +411,6 @@ export default async function FieldNotesPage() {
             </div>
           </section>
         )}
-
-        <FieldNotesSignup />
       </main>
       <Footer />
     </>
