@@ -1,13 +1,13 @@
 /* eslint-disable no-console -- server-side logging for observability */
 
-export interface UpsertContactParams {
+interface UpsertContactParams {
   email: string;
   name?: string;
   attributes?: Record<string, string | number>;
   listIds?: number[];
 }
 
-export interface UpsertContactResult {
+interface UpsertContactResult {
   created: boolean;
 }
 
@@ -48,7 +48,7 @@ export async function upsertContact(params: UpsertContactParams): Promise<Upsert
   throw new Error(`Brevo API error (${res.status}): ${errorText}`);
 }
 
-export interface NotificationEmailParams {
+interface NotificationEmailParams {
   subject: string;
   htmlContent: string;
   replyToEmail?: string;
