@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer";
 import { client } from "@/lib/sanity/client";
 import { fieldNoteSlugsQuery, fieldNoteBySlugQuery, fieldNotesQuery } from "@/lib/sanity/queries";
 import { FieldNotePortableText } from "@/components/field-notes/FieldNotePortableText";
-import { FieldNoteEmailSignup } from "@/components/field-notes/FieldNoteEmailSignup";
+import { FieldNotesSignup } from "@/components/field-notes/FieldNotesSignup";
 
 type SanityNote = {
   _id: string;
@@ -495,7 +495,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
         )}
 
         {/* 6. Email signup */}
-        <FieldNoteEmailSignup />
+        <FieldNotesSignup />
       </main>
       <Footer />
     </>

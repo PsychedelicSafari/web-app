@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { sendNotificationEmail, upsertContact } from "@/lib/brevo";
 
-type Source = "registration_cta" | "contact_cta";
+type Source = "registration_cta";
 
 interface ContactPayload {
   source: Source;
@@ -16,7 +16,7 @@ function isValid(body: unknown): body is ContactPayload {
   if (!body || typeof body !== "object") return false;
   const b = body as Record<string, unknown>;
   return (
-    (b.source === "registration_cta" || b.source === "contact_cta") &&
+    b.source === "registration_cta" &&
     typeof b.name === "string" &&
     b.name.trim().length > 0 &&
     typeof b.email === "string" &&
@@ -43,8 +43,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Missing or invalid fields" }, { status: 400 });
   }
 
-  const sourceLabel = json.source === "registration_cta" ? "Registration form" : "Contact form";
-
   try {
     const result = await upsertContact({
       email: json.email,
@@ -64,7 +62,6 @@ export async function POST(request: NextRequest) {
       `<strong>Email:</strong> ${escapeHtml(json.email)}`,
       json.group ? `<strong>Group size:</strong> ${escapeHtml(json.group)}` : null,
       json.track ? `<strong>Track:</strong> ${escapeHtml(json.track)}` : null,
-      `<strong>Source:</strong> ${sourceLabel}`,
     ]
       .filter(Boolean)
       .join("<br>");

@@ -51,7 +51,9 @@ async function main(): Promise<number> {
     createdCount++;
   }
 
-  console.log(`done. ${createdCount} created, ${REQUIRED_ATTRIBUTES.length - createdCount} already present`);
+  console.log(
+    `done. ${createdCount} created, ${REQUIRED_ATTRIBUTES.length - createdCount} already present`,
+  );
   return 0;
 }
 
