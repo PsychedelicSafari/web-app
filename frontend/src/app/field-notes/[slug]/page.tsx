@@ -8,7 +8,12 @@ import type { PortableTextBlock } from "@portabletext/types";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { client } from "@/lib/sanity/client";
-import { fieldNoteSlugsQuery, fieldNoteBySlugQuery, fieldNotesQuery } from "@/lib/sanity/queries";
+import {
+  fieldNoteSlugsQuery,
+  fieldNoteBySlugQuery,
+  fieldNotesQuery,
+  fieldNotePostPageQuery,
+} from "@/lib/sanity/queries";
 import { FieldNotePortableText } from "@/components/field-notes/FieldNotePortableText";
 
 type SanityNote = {
@@ -22,7 +27,33 @@ type SanityNote = {
   readingTime?: number;
   author?: { name: string; role?: string };
   body?: PortableTextBlock[];
+  tldr?: string[];
   seo?: { title?: string; description?: string };
+};
+
+type FieldNotePostPageData = {
+  bylineFallbackAuthor?: string;
+  readingTimeSuffix?: string;
+  tldrEyebrow?: string;
+  tldrDefaultItems?: string[];
+  relatedEyebrow?: string;
+  relatedReadLabel?: string;
+  metaTitleSuffix?: string;
+};
+
+const CHROME_DEFAULTS = {
+  bylineFallbackAuthor: "Psychedelic Safari",
+  readingTimeSuffix: "min read",
+  tldrEyebrow: "TL;DR",
+  tldrDefaultItems: [
+    "Integration is not processing — it's the slow work of weaving what happened into how you actually live.",
+    "The two weeks after are the highest-risk period for difficult re-entry. Protect your schedule deliberately.",
+    "An insight that takes thirty seconds to arrive can take three months to become behaviour. This is normal, not stalling.",
+    "Most integration happens in the ordinary: the commute, the kitchen, the conversation you've been avoiding.",
+  ],
+  relatedEyebrow: "Continue Reading",
+  relatedReadLabel: "Read →",
+  metaTitleSuffix: " | Field Notes | Psychedelic Safari",
 };
 
 type SanityNotePreview = {
@@ -47,10 +78,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const note = await client.fetch<SanityNote | null>(fieldNoteBySlugQuery, { slug });
+  const [note, chrome] = await Promise.all([
+    client.fetch<SanityNote | null>(fieldNoteBySlugQuery, { slug }).catch(() => null),
+    client.fetch<FieldNotePostPageData | null>(fieldNotePostPageQuery).catch(() => null),
+  ]);
   if (!note) return {};
+  const suffix = chrome?.metaTitleSuffix?.trim() || CHROME_DEFAULTS.metaTitleSuffix;
   return {
-    title: `${note.title} | Field Notes | Psychedelic Safari`,
+    title: `${note.title}${suffix}`,
     description: note.subtitle ?? note.seo?.description,
     openGraph: {
       title: note.title,
@@ -367,13 +402,26 @@ const NOTE_SHADOWS = ["fn-card-pink", "fn-card-cyan", "fn-card-orange"] as const
 
 export default async function FieldNotePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [note, allNotes] = await Promise.all([
-    client.fetch<SanityNote | null>(fieldNoteBySlugQuery, { slug }),
-    client.fetch<SanityNotePreview[]>(fieldNotesQuery),
+  const [note, allNotes, chrome] = await Promise.all([
+    client.fetch<SanityNote | null>(fieldNoteBySlugQuery, { slug }).catch(() => null),
+    client.fetch<SanityNotePreview[]>(fieldNotesQuery).catch(() => []),
+    client.fetch<FieldNotePostPageData | null>(fieldNotePostPageQuery).catch(() => null),
   ]);
   if (!note) notFound();
 
   const relatedNotes = (allNotes ?? []).filter((n) => n.slug !== note.slug).slice(0, 3);
+
+  const bylineFallback =
+    chrome?.bylineFallbackAuthor?.trim() || CHROME_DEFAULTS.bylineFallbackAuthor;
+  const readingTimeSuffix = chrome?.readingTimeSuffix?.trim() || CHROME_DEFAULTS.readingTimeSuffix;
+  const tldrEyebrow = chrome?.tldrEyebrow?.trim() || CHROME_DEFAULTS.tldrEyebrow;
+  const tldrItems: string[] = note.tldr?.length
+    ? note.tldr
+    : chrome?.tldrDefaultItems?.length
+      ? chrome.tldrDefaultItems
+      : CHROME_DEFAULTS.tldrDefaultItems;
+  const relatedEyebrow = chrome?.relatedEyebrow?.trim() || CHROME_DEFAULTS.relatedEyebrow;
+  const relatedReadLabel = chrome?.relatedReadLabel?.trim() || CHROME_DEFAULTS.relatedReadLabel;
 
   const publishedDate = note.publishedAt
     ? new Date(note.publishedAt).toLocaleDateString("en-ZA", {
@@ -399,7 +447,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
           <h1 className="art-h1">{note.title}</h1>
           {note.subtitle && <p className="art-excerpt">{note.subtitle}</p>}
           <div className="art-byline">
-            <span className="art-byline-author">{note.author?.name ?? "Psychedelic Safari"}</span>
+            <span className="art-byline-author">{note.author?.name ?? bylineFallback}</span>
             <span className="art-byline-sep" aria-hidden="true">
               ◆
             </span>
@@ -407,54 +455,30 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
             <span className="art-byline-sep" aria-hidden="true">
               ◆
             </span>
-            <span>{note.readingTime} min read</span>
+            <span>
+              {note.readingTime} {readingTimeSuffix}
+            </span>
           </div>
         </div>
 
         {/* 3. TL;DR block */}
-        <div className="tldr-outer">
-          <div className="tldr-block">
-            <p className="tldr-eyebrow">TL;DR</p>
-            <ul className="tldr-list">
-              <li className="tldr-item">
-                <span className="tldr-diamond" aria-hidden="true">
-                  ◆
-                </span>
-                <span>
-                  Integration is not processing — it's the slow work of weaving what happened into
-                  how you actually live.
-                </span>
-              </li>
-              <li className="tldr-item">
-                <span className="tldr-diamond" aria-hidden="true">
-                  ◆
-                </span>
-                <span>
-                  The two weeks after are the highest-risk period for difficult re-entry. Protect
-                  your schedule deliberately.
-                </span>
-              </li>
-              <li className="tldr-item">
-                <span className="tldr-diamond" aria-hidden="true">
-                  ◆
-                </span>
-                <span>
-                  An insight that takes thirty seconds to arrive can take three months to become
-                  behaviour. This is normal, not stalling.
-                </span>
-              </li>
-              <li className="tldr-item">
-                <span className="tldr-diamond" aria-hidden="true">
-                  ◆
-                </span>
-                <span>
-                  Most integration happens in the ordinary: the commute, the kitchen, the
-                  conversation you've been avoiding.
-                </span>
-              </li>
-            </ul>
+        {tldrItems.length > 0 && (
+          <div className="tldr-outer">
+            <div className="tldr-block">
+              <p className="tldr-eyebrow">{tldrEyebrow}</p>
+              <ul className="tldr-list">
+                {tldrItems.map((item, i) => (
+                  <li key={`tldr-${i}`} className="tldr-item">
+                    <span className="tldr-diamond" aria-hidden="true">
+                      ◆
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* 4. Article body */}
         <article className="art-body">
@@ -466,7 +490,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
           <section className="related-section" aria-labelledby="related-heading">
             <div className="related-inner">
               <span className="related-eyebrow" id="related-heading">
-                Continue Reading
+                {relatedEyebrow}
               </span>
               <div className="related-rule" aria-hidden="true" />
               <div className="related-grid">
@@ -483,7 +507,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
                       {n.subtitle && <p className="fn-card-excerpt">{n.subtitle}</p>}
                       <div className="fn-card-foot">
                         <span className={PILL_TRACK_MAP[t] ?? "fn-pill"}>{t}</span>
-                        <span className="fn-card-read">Read →</span>
+                        <span className="fn-card-read">{relatedReadLabel}</span>
                       </div>
                     </a>
                   );

@@ -8,7 +8,10 @@ import {
   circuitEventSlugsQuery,
   circuitEventBySlugQuery,
   circuitEventsQuery,
+  circuitEventPageQuery,
 } from "@/lib/sanity/queries";
+
+type Inclusion = { label: string; description: string };
 
 type SanityEvent = {
   _id: string;
@@ -26,6 +29,56 @@ type SanityEvent = {
   relevance: number;
   category: string;
   gradient?: string;
+  bodyParagraphs?: string[];
+  pullquote?: string;
+  inclusions?: Inclusion[];
+};
+
+type CircuitEventPageData = {
+  backLinkLabel?: string;
+  inclusionHeading?: string;
+  inclusionDefaults?: Inclusion[];
+  ctaEyebrow?: string;
+  ctaHeading?: string;
+  ctaSub?: string;
+  ctaPrimaryLabel?: string;
+  ctaPrimaryHref?: string;
+  ctaWhatsappLabel?: string;
+  ctaWhatsappHref?: string;
+  relatedHeading?: string;
+  metaTitleSuffix?: string;
+};
+
+const CHROME_DEFAULTS = {
+  backLinkLabel: "← The Circuit",
+  inclusionHeading: "What's included",
+  inclusionDefaults: [
+    {
+      label: "Logistics",
+      description:
+        "Full-day access from 07h00. Bring water, comfortable layers, and a cushion. Transport from the Newlands base camp is included in facilitated bookings. No prior experience required.",
+    },
+    {
+      label: "Integration",
+      description:
+        "A 90-minute integration session is included in the price. Held within one week of the experience, by video or in person, with the same facilitator who held the ceremony.",
+    },
+    {
+      label: "Screening",
+      description:
+        "Mandatory pre-experience screening call with the facilitator. Medical history, current medications, and intention are discussed in full. This is not a formality — it is part of the work.",
+    },
+  ] satisfies Inclusion[],
+  ctaEyebrow: "Plan this with us",
+  ctaHeading: "Book your place on the circuit",
+  ctaSub:
+    "Screening is the first step. Send an enquiry and we'll follow up within 24 hours — WhatsApp preferred.",
+  ctaPrimaryLabel: "Send enquiry",
+  ctaPrimaryHref: "mailto:kshetra@psychedelicsafari.guide",
+  ctaWhatsappLabel: "Plan on WhatsApp",
+  ctaWhatsappHref: "https://wa.me/27795236855",
+  relatedHeading: "Also on the circuit.",
+  metaTitleSuffix: " | The Circuit | Psychedelic Safari",
 };
 
 export async function generateStaticParams() {
@@ -39,10 +92,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const event = await client.fetch<SanityEvent | null>(circuitEventBySlugQuery, { slug });
+  const [event, chrome] = await Promise.all([
+    client.fetch<SanityEvent | null>(circuitEventBySlugQuery, { slug }).catch(() => null),
+    client.fetch<CircuitEventPageData | null>(circuitEventPageQuery).catch(() => null),
+  ]);
   if (!event) return { title: "Not Found" };
+  const suffix = chrome?.metaTitleSuffix?.trim() || CHROME_DEFAULTS.metaTitleSuffix;
   return {
-    title: `${event.name} | The Circuit | Psychedelic Safari`,
+    title: `${event.name}${suffix}`,
     description: event.description ?? "",
     openGraph: {
       title: `${event.name} | Psychedelic Safari`,
@@ -497,9 +554,10 @@ const RELATED_CARDS: {
 
 export default async function CircuitEventPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [event, allEvents] = await Promise.all([
-    client.fetch<SanityEvent | null>(circuitEventBySlugQuery, { slug }),
-    client.fetch<SanityEvent[]>(circuitEventsQuery),
+  const [event, allEvents, chrome] = await Promise.all([
+    client.fetch<SanityEvent | null>(circuitEventBySlugQuery, { slug }).catch(() => null),
+    client.fetch<SanityEvent[]>(circuitEventsQuery).catch(() => []),
+    client.fetch<CircuitEventPageData | null>(circuitEventPageQuery).catch(() => null),
   ]);
   if (!event) notFound();
 
@@ -508,6 +566,31 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
     .slice(0, 3);
 
   const categoryLabel = event.category.replace(/-/g, " ");
+  const backLinkLabel = chrome?.backLinkLabel?.trim() || CHROME_DEFAULTS.backLinkLabel;
+  const inclusionHeading = chrome?.inclusionHeading?.trim() || CHROME_DEFAULTS.inclusionHeading;
+  const inclusions: Inclusion[] = event.inclusions?.length
+    ? event.inclusions
+    : chrome?.inclusionDefaults?.length
+      ? chrome.inclusionDefaults
+      : CHROME_DEFAULTS.inclusionDefaults;
+  const ctaEyebrow = chrome?.ctaEyebrow?.trim() || CHROME_DEFAULTS.ctaEyebrow;
+  const ctaHeading = chrome?.ctaHeading?.trim() || CHROME_DEFAULTS.ctaHeading;
+  const ctaSub = chrome?.ctaSub?.trim() || CHROME_DEFAULTS.ctaSub;
+  const ctaPrimaryLabel = chrome?.ctaPrimaryLabel?.trim() || CHROME_DEFAULTS.ctaPrimaryLabel;
+  const ctaPrimaryHref = chrome?.ctaPrimaryHref?.trim() || CHROME_DEFAULTS.ctaPrimaryHref;
+  const ctaWhatsappLabel = chrome?.ctaWhatsappLabel?.trim() || CHROME_DEFAULTS.ctaWhatsappLabel;
+  const ctaWhatsappHref = chrome?.ctaWhatsappHref?.trim() || CHROME_DEFAULTS.ctaWhatsappHref;
+  const relatedHeading = chrome?.relatedHeading?.trim() || CHROME_DEFAULTS.relatedHeading;
+  const bodyParas: string[] = event.bodyParagraphs?.length
+    ? event.bodyParagraphs
+    : [
+        `${event.description} The work draws together people who take preparation seriously — not because the experience requires solemnity, but because the container shapes what becomes possible. Facilitators hold credentials in both harm reduction and ceremonial facilitation.`,
+        `Screening is mandatory — not because we are cautious in a nervous way, but because preparation is half the work. Medical history, current medications, and intention are discussed in full before any booking is confirmed. Integration sessions are included in the price and take place within the week following the experience.`,
+        `${event.region} is a particular kind of company: a landscape with its own grammar, its own pace. Participants consistently cite the physical environment as the most significant variable in their experience. We don't oversell it. We let the place do its work.`,
+      ];
+  const pullquote =
+    event.pullquote?.trim() ||
+    "The place does its work. We just make sure you arrive ready for it.";
 
   return (
     <>
@@ -522,7 +605,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
             </div>
             <div className="hero-info-col">
               <a href="/the-circuit" className="hero-back-link">
-                ← The Circuit
+                {backLinkLabel}
               </a>
               <p className="eyebrow" style={{ marginTop: 4 }}>
                 <span className="diamond">◆</span> {categoryLabel}{" "}
@@ -541,34 +624,28 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
 
         {/* Event Body */}
         <section className="event-body-section" aria-label="Event description">
-          <div className="prose-col">
-            <p className="prose-p">
-              {event.description} The work draws together people who take preparation seriously —
-              not because the experience requires solemnity, but because the container shapes what
-              becomes possible. Facilitators hold credentials in both harm reduction and ceremonial
-              facilitation.
-            </p>
-            <p className="prose-p">
-              Screening is mandatory — not because we are cautious in a nervous way, but because
-              preparation is half the work. Medical history, current medications, and intention are
-              discussed in full before any booking is confirmed. Integration sessions are included
-              in the price and take place within the week following the experience.
-            </p>
-          </div>
+          {bodyParas.slice(0, Math.ceil(bodyParas.length / 2)).length > 0 && (
+            <div className="prose-col">
+              {bodyParas.slice(0, Math.ceil(bodyParas.length / 2)).map((p, i) => (
+                <p key={`bp-a-${i}`} className="prose-p">
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
 
-          <blockquote className="pullquote-band">
-            <p className="pullquote-inner">
-              &ldquo;The place does its work. We just make sure you arrive ready for it.&rdquo;
-            </p>
-          </blockquote>
+          {pullquote && (
+            <blockquote className="pullquote-band">
+              <p className="pullquote-inner">&ldquo;{pullquote}&rdquo;</p>
+            </blockquote>
+          )}
 
           <div className="prose-col">
-            <p className="prose-p">
-              {event.region} is a particular kind of company: a landscape with its own grammar, its
-              own pace. Participants consistently cite the physical environment as the most
-              significant variable in their experience. We don&apos;t oversell it. We let the place
-              do its work.
-            </p>
+            {bodyParas.slice(Math.ceil(bodyParas.length / 2)).map((p, i) => (
+              <p key={`bp-b-${i}`} className="prose-p">
+                {p}
+              </p>
+            ))}
             {event.note && (
               <p className="prose-p" style={{ fontStyle: "italic", opacity: 0.8 }}>
                 {event.note}
@@ -580,28 +657,15 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
         {/* Inclusion Strip */}
         <section className="inclusion-section" aria-label="What's included">
           <div className="inclusion-inner">
-            <p className="inclusion-heading">What&apos;s included</p>
+            <p className="inclusion-heading">{inclusionHeading}</p>
             <div className="inclusion-grid">
-              {[
-                {
-                  label: "Logistics",
-                  desc: "Full-day access from 07h00. Bring water, comfortable layers, and a cushion. Transport from the Newlands base camp is included in facilitated bookings. No prior experience required.",
-                },
-                {
-                  label: "Integration",
-                  desc: "A 90-minute integration session is included in the price. Held within one week of the experience, by video or in person, with the same facilitator who held the ceremony.",
-                },
-                {
-                  label: "Screening",
-                  desc: "Mandatory pre-experience screening call with the facilitator. Medical history, current medications, and intention are discussed in full. This is not a formality — it is part of the work.",
-                },
-              ].map((item) => (
+              {inclusions.map((item) => (
                 <div className="inclusion-item" key={item.label}>
                   <span className="inclusion-bullet" aria-hidden="true">
                     ◆
                   </span>
                   <span className="inclusion-label">{item.label}</span>
-                  <p className="inclusion-desc">{item.desc}</p>
+                  <p className="inclusion-desc">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -612,25 +676,21 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
         <section id="plan" className="cta-section" aria-label="Plan this event">
           <div className="cta-card">
             <p className="eyebrow eyebrow-center">
-              <span className="diamond">◆</span> Plan this with us{" "}
-              <span className="diamond">◆</span>
+              <span className="diamond">◆</span> {ctaEyebrow} <span className="diamond">◆</span>
             </p>
-            <h2 className="cta-h2">Book your place on the circuit</h2>
-            <p className="cta-sub">
-              Screening is the first step. Send an enquiry and we&apos;ll follow up within 24 hours
-              — WhatsApp preferred.
-            </p>
+            <h2 className="cta-h2">{ctaHeading}</h2>
+            <p className="cta-sub">{ctaSub}</p>
             <div className="cta-actions">
-              <a href="mailto:kshetra@psychedelicsafari.guide" className="btn btn-primary btn-lg">
-                Send enquiry
+              <a href={ctaPrimaryHref} className="btn btn-primary btn-lg">
+                {ctaPrimaryLabel}
               </a>
               <a
-                href="https://wa.me/27795236855"
+                href={ctaWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp btn-lg"
               >
-                Plan on WhatsApp
+                {ctaWhatsappLabel}
               </a>
             </div>
           </div>
@@ -640,7 +700,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
         {relatedEvents.length > 0 ? (
           <section className="related-section" aria-label="Related events">
             <div className="related-inner">
-              <h3 className="related-h3">Also on the circuit.</h3>
+              <h3 className="related-h3">{relatedHeading}</h3>
               <div className="related-grid">
                 {relatedEvents.slice(0, 3).map((ev, i) => {
                   const card = RELATED_CARDS[i % RELATED_CARDS.length];
@@ -672,7 +732,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
         ) : (
           <section className="related-section" aria-label="Related events">
             <div className="related-inner">
-              <h3 className="related-h3">Also on the circuit.</h3>
+              <h3 className="related-h3">{relatedHeading}</h3>
               <div className="related-grid">
                 {RELATED_CARDS.map((card, i) => {
                   const Art = card.Art;

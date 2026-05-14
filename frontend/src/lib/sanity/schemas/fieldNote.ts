@@ -55,6 +55,14 @@ export const fieldNoteType = defineType({
     }),
     defineField({ name: "readingTime", title: "Reading Time (minutes)", type: "number" }),
     defineField({
+      name: "tldr",
+      title: "TL;DR Bullets",
+      type: "array",
+      description:
+        'Optional. Shown in the "TL;DR" block at the top of the post. If empty, the Post Detail Chrome fallback list is used.',
+      of: [{ type: "string" }],
+    }),
+    defineField({
       name: "author",
       title: "Author",
       type: "object",

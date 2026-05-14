@@ -5,13 +5,29 @@ export const structure: StructureResolver = (S) =>
     .title("Content")
     .items([
       S.listItem()
-        .title("Sitewide")
+        .title("Site")
         .child(
           S.list()
-            .title("Sitewide")
+            .title("Site")
             .items([
               S.listItem()
-                .title("Announcement Ticker")
+                .title("Navigation (Top Bar)")
+                .child(
+                  S.document()
+                    .title("Navigation")
+                    .schemaType("navSection")
+                    .documentId("navSection-singleton"),
+                ),
+              S.listItem()
+                .title("Footer")
+                .child(
+                  S.document()
+                    .title("Footer")
+                    .schemaType("footerSection")
+                    .documentId("footerSection-singleton"),
+                ),
+              S.listItem()
+                .title("Announcement Ticker (Top Strip)")
                 .child(
                   S.document()
                     .title("Announcement Ticker")
@@ -20,16 +36,7 @@ export const structure: StructureResolver = (S) =>
                 ),
             ]),
         ),
-
-      S.listItem()
-        .title("About Page")
-        .child(
-          S.document()
-            .title("About Page")
-            .schemaType("aboutPage")
-            .documentId("aboutPage-singleton"),
-        ),
-
+      S.divider(),
       S.listItem()
         .title("Home Page")
         .child(
@@ -45,24 +52,16 @@ export const structure: StructureResolver = (S) =>
                     .documentId("heroSection-singleton"),
                 ),
               S.listItem()
-                .title("2. Tours")
+                .title("2. Tours (Section Header)")
                 .child(
-                  S.list()
-                    .title("Tours")
-                    .items([
-                      S.listItem()
-                        .title("Index Panel")
-                        .child(
-                          S.document()
-                            .title("Tour Index Panel")
-                            .schemaType("tourIndex")
-                            .documentId("tourIndex-singleton"),
-                        ),
-                      S.listItem()
-                        .title("Tour Cards")
-                        .child(S.documentTypeList("tourCard").title("Tour Cards")),
-                    ]),
+                  S.document()
+                    .title("Tours — Section Header")
+                    .schemaType("tourIndex")
+                    .documentId("tourIndex-singleton"),
                 ),
+              S.listItem()
+                .title("2. Tours (Cards)")
+                .child(S.documentTypeList("tourCard").title("Tour Cards")),
               S.listItem()
                 .title("3. Experience Pillars")
                 .child(
@@ -80,24 +79,16 @@ export const structure: StructureResolver = (S) =>
                     .documentId("territorySection-singleton"),
                 ),
               S.listItem()
-                .title("5. Testimonials")
+                .title("5. Testimonials (Section Header)")
                 .child(
-                  S.list()
-                    .title("Testimonials")
-                    .items([
-                      S.listItem()
-                        .title("Section Header")
-                        .child(
-                          S.document()
-                            .title("Testimonials Section Header")
-                            .schemaType("testimonialSection")
-                            .documentId("testimonialSection-singleton"),
-                        ),
-                      S.listItem()
-                        .title("Testimonial Quotes")
-                        .child(S.documentTypeList("testimonial").title("Testimonial Quotes")),
-                    ]),
+                  S.document()
+                    .title("Testimonials — Section Header")
+                    .schemaType("testimonialSection")
+                    .documentId("testimonialSection-singleton"),
                 ),
+              S.listItem()
+                .title("5. Testimonials (Quotes)")
+                .child(S.documentTypeList("testimonial").title("Testimonial Quotes")),
               S.listItem()
                 .title("6. Corporate CTA")
                 .child(
@@ -116,7 +107,24 @@ export const structure: StructureResolver = (S) =>
                 ),
             ]),
         ),
-
+      S.divider(),
+      S.listItem()
+        .title("About Page")
+        .child(
+          S.list()
+            .title("About Page")
+            .items([
+              S.listItem()
+                .title("About Page (/about)")
+                .child(
+                  S.document()
+                    .title("About Page")
+                    .schemaType("aboutPage")
+                    .documentId("aboutPage-singleton"),
+                ),
+            ]),
+        ),
+      S.divider(),
       S.listItem()
         .title("The Circuit")
         .child(
@@ -124,19 +132,27 @@ export const structure: StructureResolver = (S) =>
             .title("The Circuit")
             .items([
               S.listItem()
-                .title("Page Header")
+                .title("Index Page (/the-circuit)")
                 .child(
                   S.document()
-                    .title("Circuit Page Header")
+                    .title("The Circuit — Index Page")
                     .schemaType("circuitPage")
                     .documentId("circuitPage-singleton"),
                 ),
               S.listItem()
-                .title("Events")
-                .child(S.documentTypeList("circuitEvent").title("Events")),
+                .title("Event Detail Chrome (shared labels)")
+                .child(
+                  S.document()
+                    .title("The Circuit — Event Detail Chrome")
+                    .schemaType("circuitEventPage")
+                    .documentId("circuitEventPage-singleton"),
+                ),
+              S.listItem()
+                .title("All Events")
+                .child(S.documentTypeList("circuitEvent").title("Circuit Events")),
             ]),
         ),
-
+      S.divider(),
       S.listItem()
         .title("Field Notes")
         .child(
@@ -144,16 +160,24 @@ export const structure: StructureResolver = (S) =>
             .title("Field Notes")
             .items([
               S.listItem()
-                .title("Page Header")
+                .title("Index Page (/field-notes)")
                 .child(
                   S.document()
-                    .title("Field Notes Page Header")
+                    .title("Field Notes — Index Page")
                     .schemaType("fieldNotesPage")
                     .documentId("fieldNotesPage-singleton"),
                 ),
               S.listItem()
-                .title("Articles")
-                .child(S.documentTypeList("fieldNote").title("Articles")),
+                .title("Post Detail Chrome (shared labels)")
+                .child(
+                  S.document()
+                    .title("Field Notes — Post Detail Chrome")
+                    .schemaType("fieldNotePostPage")
+                    .documentId("fieldNotePostPage-singleton"),
+                ),
+              S.listItem()
+                .title("All Posts")
+                .child(S.documentTypeList("fieldNote").title("Field Note Posts")),
             ]),
         ),
     ]);
