@@ -424,8 +424,9 @@ export default async function FieldNotesPage() {
     client.fetch<SanityFieldNote[]>(fieldNotesQuery).catch(() => []),
     client.fetch<FieldNotesPageData | null>(fieldNotesPageQuery).catch(() => null),
   ]);
-  const curated = pageData?.posts ?? [];
-  const safeNotes = curated.length > 0 ? curated : (notes ?? []);
+  const curated = (pageData?.posts ?? []).filter((n): n is SanityFieldNote => n != null);
+  const safeNotesAll = (notes ?? []).filter((n): n is SanityFieldNote => n != null);
+  const safeNotes = curated.length > 0 ? curated : safeNotesAll;
 
   // Honor the explicit "Featured Field Note" reference if set, else fall back to newest.
   const pinnedFeaturedId = pageData?.featuredPost?._id ?? null;

@@ -79,7 +79,9 @@ async function cleanTerritory() {
     return;
   }
   await client.patch("territorySection-singleton").unset(orphans).commit();
-  console.log(`  ✓ territorySection-singleton: unset ${orphans.length} orphan(s) — ${orphans.join(", ")}`);
+  console.log(
+    `  ✓ territorySection-singleton: unset ${orphans.length} orphan(s) — ${orphans.join(", ")}`,
+  );
 }
 
 async function fillTourIndex() {
@@ -109,8 +111,7 @@ async function ensureHomepageCircuitSingleton() {
     _type: "homepageCircuitSection",
     eyebrow: "The Circuit",
     heading: "The conscious festival circuit.",
-    lead:
-      "Festivals, retreats, ceremonies, and sacred site walks across the Western Cape. We help you plan around what you already want to attend.",
+    lead: "Festivals, retreats, ceremonies, and sacred site walks across the Western Cape. We help you plan around what you already want to attend.",
     previewCount: 4,
     viewAllLabel: "View all events →",
     viewAllHref: "/the-circuit",
@@ -159,13 +160,37 @@ async function prePopulateReferenceArray({ singletonId, field, sourceType, order
     return;
   }
   const existing = Array.isArray(doc[field]) ? doc[field] : [];
+
+  // Strip draft refs and unresolvable refs from an existing picker.
   if (existing.length > 0) {
-    console.log(`  ✓ ${singletonId}.${field}: already has ${existing.length} item(s), leaving alone`);
+    const validRefs = [];
+    for (const item of existing) {
+      if (!item?._ref) continue;
+      if (item._ref.startsWith("drafts.")) continue;
+      const target = await client.getDocument(item._ref);
+      if (!target) continue;
+      validRefs.push(item);
+    }
+    if (validRefs.length !== existing.length) {
+      await client
+        .patch(singletonId)
+        .set({ [field]: validRefs })
+        .commit();
+      console.log(
+        `  ✓ ${singletonId}.${field}: pruned ${existing.length - validRefs.length} bad ref(s) → ${validRefs.length} kept`,
+      );
+    } else {
+      console.log(`  ✓ ${singletonId}.${field}: ${existing.length} ref(s), all valid`);
+    }
     return;
   }
-  const ids = await client.fetch(`*[_type=="${sourceType}"] | order(${orderClause}) { _id }`);
+
+  // Empty array — pre-populate with all published (non-draft) docs of the source type.
+  const ids = await client.fetch(
+    `*[_type=="${sourceType}" && !(_id in path("drafts.**"))] | order(${orderClause}) { _id }`,
+  );
   if (ids.length === 0) {
-    console.log(`  • no ${sourceType} docs to populate ${field}`);
+    console.log(`  • no published ${sourceType} docs to populate ${field}`);
     return;
   }
   const refs = ids.map((d, i) => ({
@@ -173,11 +198,38 @@ async function prePopulateReferenceArray({ singletonId, field, sourceType, order
     _type: "reference",
     _ref: d._id,
   }));
-  await client.patch(singletonId).set({ [field]: refs }).commit();
+  await client
+    .patch(singletonId)
+    .set({ [field]: refs })
+    .commit();
   console.log(`  ✓ ${singletonId}.${field}: populated with ${refs.length} reference(s)`);
 }
 
+async function publishAllDrafts() {
+  // Find every drafts.* doc, then publish each by copying it to its published id.
+  const drafts = await client.fetch(`*[_id in path("drafts.**")]`);
+  if (drafts.length === 0) {
+    console.log("  ✓ no drafts to publish");
+    return;
+  }
+  let published = 0;
+  for (const draft of drafts) {
+    const publishedId = draft._id.replace(/^drafts\./, "");
+    const { _id, _rev, _createdAt, _updatedAt, ...fields } = draft;
+    try {
+      await client.createOrReplace({ ...fields, _id: publishedId });
+      await client.delete(draft._id);
+      published += 1;
+      console.log(`  ✓ published ${publishedId}`);
+    } catch (err) {
+      console.log(`  ✗ failed to publish ${publishedId}: ${err.message}`);
+    }
+  }
+  console.log(`  ✓ published ${published}/${drafts.length} draft(s)`);
+}
+
 async function main() {
+  await publishAllDrafts();
   await cleanTerritory();
   await fillTourIndex();
   await ensureHomepageCircuitSingleton();

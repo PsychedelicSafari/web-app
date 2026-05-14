@@ -248,8 +248,9 @@ export function EventAgenda({
   const viewAllLabel = section?.viewAllLabel?.trim() || DEFAULTS.viewAllLabel;
   const viewAllHref = section?.viewAllHref?.trim() || DEFAULTS.viewAllHref;
 
-  const curated = section?.featuredEvents ?? [];
-  const source = curated.length > 0 ? curated : events;
+  const curated = (section?.featuredEvents ?? []).filter((e): e is CircuitEventData => e != null);
+  const safeEvents = (events ?? []).filter((e): e is CircuitEventData => e != null);
+  const source = curated.length > 0 ? curated : safeEvents;
   const previewEvents = source.slice(0, previewCount);
 
   return (
