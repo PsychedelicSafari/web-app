@@ -41,6 +41,109 @@ export const announcementTickerQuery = groq`*[_type == "announcementTicker" && _
   text
 }`;
 
+// Home page sections
+export const heroSectionQuery = groq`*[_type == "heroSection" && _id == "heroSection-singleton"][0] {
+  stampLeft,
+  stampRight,
+  headlineWord1,
+  headlineWord2,
+  subCopy,
+  primaryCtaLabel,
+  primaryCtaHref,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  chips
+}`;
+
+export const tourIndexQuery = groq`*[_type == "tourIndex" && _id == "tourIndex-singleton"][0] {
+  yearLabel,
+  panelHeading,
+  panelSubtitle,
+  panelDescription,
+  indexRows[]{ name, meta, href, external },
+  ctaLabel,
+  ctaHref,
+  footerNote
+}`;
+
+export const tourCardsQuery = groq`*[_type == "tourCard"] | order(coalesce(order, 9999) asc) {
+  _id,
+  label,
+  name,
+  tagline,
+  meta,
+  price,
+  priceUnit,
+  ctaLabel,
+  ctaHref,
+  ctaExternal,
+  whatsapp,
+  art,
+  gradient,
+  order
+}`;
+
+export const homepageCircuitSectionQuery = groq`*[_type == "homepageCircuitSection" && _id == "homepageCircuitSection-singleton"][0] {
+  eyebrow,
+  heading,
+  lead,
+  previewCount,
+  viewAllLabel,
+  viewAllHref
+}`;
+
+export const territorySectionQuery = groq`*[_type == "territorySection" && _id == "territorySection-singleton"][0] {
+  eyebrow,
+  headingPre,
+  headingEm,
+  headingPost,
+  lead,
+  baseCampFigLabel,
+  baseCampEyebrow,
+  baseCampNamePre,
+  baseCampNameEm,
+  baseCampBody,
+  baseCampStats[]{ value, label },
+  baseCampAddressLabel,
+  baseCampAddress,
+  baseCampPrimaryLabel,
+  baseCampPrimaryHref,
+  baseCampSecondaryLabel,
+  baseCampSecondaryHref,
+  regions[]{ eyebrow, name, italic, body, bullets, shadow, art },
+  footnote
+}`;
+
+export const contactSectionQuery = groq`*[_type == "contactSection" && _id == "contactSection-singleton"][0] {
+  eyebrow,
+  headingPre,
+  headingEm,
+  headingPost,
+  lead,
+  lanyardName,
+  lanyardCamp,
+  lanyardId,
+  lanyardHint,
+  cardHeading,
+  cardCaption,
+  fieldNameLabel,
+  fieldNamePlaceholder,
+  fieldEmailLabel,
+  fieldEmailPlaceholder,
+  fieldGroupLabel,
+  fieldTrackLabel,
+  fieldMessageLabel,
+  fieldMessagePlaceholder,
+  primaryCtaLabel,
+  primaryCtaSubmittingLabel,
+  whatsappLabel,
+  whatsappHref,
+  successHeading,
+  successBody,
+  successResetLabel,
+  finePrint
+}`;
+
 // The Circuit — index + detail chrome
 export const circuitPageQuery = groq`*[_type == "circuitPage" && _id == "circuitPage-singleton"][0] {
   eyebrow,
