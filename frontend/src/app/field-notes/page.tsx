@@ -2,11 +2,58 @@
 // Server component: fetches from Sanity at build time.
 // Layout: fn-hero → FeaturedNote → FieldNotesGrid → Footer
 
+import type { Metadata } from "next";
+
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { client } from "@/lib/sanity/client";
-import { fieldNotesQuery } from "@/lib/sanity/queries";
+import { fieldNotesQuery, fieldNotesPageQuery } from "@/lib/sanity/queries";
 import { IllustratedPlate, PLATE_TYPES } from "@/components/IllustratedPlate";
+
+type FieldNotesPageData = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  featuredKicker?: string;
+  gridEyebrow?: string;
+  gridCountSuffix?: string;
+  readMoreLabel?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  featuredPost?: {
+    _id: string;
+    title: string;
+    subtitle?: string;
+    slug: string;
+    publishedAt?: string;
+    category: string;
+    readingTime?: number;
+    author?: { name: string; role?: string };
+  } | null;
+};
+
+const PAGE_DEFAULTS = {
+  eyebrow: "Field Notes",
+  heading: "Dispatches from the edge.",
+  description:
+    "We write when we have something to say. No newsletter cadence, no content calendar.",
+  featuredKicker: "Latest dispatch",
+  gridEyebrow: "All Dispatches",
+  gridCountSuffix: "issues",
+  readMoreLabel: "Read →",
+  metaTitle: "Field Notes | Psychedelic Safari",
+  metaDescription:
+    "Dispatches from the edge. We write when we have something to say. No newsletter cadence, no content calendar.",
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await client.fetch<FieldNotesPageData | null>(fieldNotesPageQuery).catch(() => null);
+  return {
+    title: data?.metaTitle?.trim() || PAGE_DEFAULTS.metaTitle,
+    description: data?.metaDescription?.trim() || PAGE_DEFAULTS.metaDescription,
+    alternates: { canonical: "/field-notes" },
+  };
+}
 
 type SanityFieldNote = {
   _id: string;
@@ -288,13 +335,23 @@ const fnCss = `
 
 const NOTE_SHADOWS = ["fn-card-pink", "fn-card-cyan", "fn-card-orange"] as const;
 
-function FeaturedNote({ note, artIdx }: { note: SanityFieldNote; artIdx: number }) {
+function FeaturedNote({
+  note,
+  artIdx,
+  kicker,
+  readLabel,
+}: {
+  note: SanityFieldNote;
+  artIdx: number;
+  kicker: string;
+  readLabel: string;
+}) {
   const track = categoryToTrack(note.category);
   const plateType = PLATE_TYPES[artIdx % PLATE_TYPES.length];
   return (
     <section className="fn-featured-section" aria-labelledby="fn-featured-title">
       <div className="fn-featured-inner">
-        <p className="fn-featured-kicker">Latest dispatch</p>
+        <p className="fn-featured-kicker">{kicker}</p>
         <a
           href={`/field-notes/${note.slug}`}
           className="fn-featured-card"
@@ -316,7 +373,7 @@ function FeaturedNote({ note, artIdx }: { note: SanityFieldNote; artIdx: number 
                   {note.readingTime} min read · {note.author?.name ?? "Psychedelic Safari"}
                 </span>
               </div>
-              <span className="fn-card-read">Read →</span>
+              <span className="fn-card-read">{readLabel}</span>
             </div>
           </div>
         </a>
@@ -329,10 +386,12 @@ function NoteCard({
   note,
   artIdx,
   shadow,
+  readLabel,
 }: {
   note: SanityFieldNote;
   artIdx: number;
   shadow: string;
+  readLabel: string;
 }) {
   const track = categoryToTrack(note.category);
   const plateType = PLATE_TYPES[artIdx % PLATE_TYPES.length];
@@ -352,7 +411,7 @@ function NoteCard({
         {note.subtitle && <p className="fn-card-excerpt">{note.subtitle}</p>}
         <div className="fn-card-foot">
           <span className={trackPillClass(track)}>{track}</span>
-          <span className="fn-card-read">Read →</span>
+          <span className="fn-card-read">{readLabel}</span>
         </div>
       </div>
     </a>
@@ -360,10 +419,27 @@ function NoteCard({
 }
 
 export default async function FieldNotesPage() {
-  const notes = await client.fetch<SanityFieldNote[]>(fieldNotesQuery);
+  const [notes, pageData] = await Promise.all([
+    client.fetch<SanityFieldNote[]>(fieldNotesQuery).catch(() => []),
+    client.fetch<FieldNotesPageData | null>(fieldNotesPageQuery).catch(() => null),
+  ]);
   const safeNotes = notes ?? [];
-  const featured = safeNotes[0];
-  const rest = safeNotes.slice(1);
+
+  // Honor the explicit "Featured Field Note" reference if set, else fall back to newest.
+  const pinnedFeaturedId = pageData?.featuredPost?._id ?? null;
+  const featuredFromRef = pinnedFeaturedId
+    ? safeNotes.find((n) => n._id === pinnedFeaturedId)
+    : undefined;
+  const featured = featuredFromRef ?? safeNotes[0];
+  const rest = safeNotes.filter((n) => n._id !== featured?._id);
+
+  const eyebrow = pageData?.eyebrow?.trim() || PAGE_DEFAULTS.eyebrow;
+  const heading = pageData?.heading?.trim() || PAGE_DEFAULTS.heading;
+  const description = pageData?.description?.trim() || PAGE_DEFAULTS.description;
+  const featuredKicker = pageData?.featuredKicker?.trim() || PAGE_DEFAULTS.featuredKicker;
+  const gridEyebrow = pageData?.gridEyebrow?.trim() || PAGE_DEFAULTS.gridEyebrow;
+  const gridCountSuffix = pageData?.gridCountSuffix?.trim() || PAGE_DEFAULTS.gridCountSuffix;
+  const readMoreLabel = pageData?.readMoreLabel?.trim() || PAGE_DEFAULTS.readMoreLabel;
 
   return (
     <>
@@ -375,20 +451,25 @@ export default async function FieldNotesPage() {
           <div className="fn-hero-rainbow" aria-hidden="true" />
           <div className="fn-hero-inner">
             <p className="eyebrow" style={{ color: "var(--neon-pink)" }}>
-              <span style={{ color: "var(--neon-pink)" }}>◆</span> Field Notes{" "}
+              <span style={{ color: "var(--neon-pink)" }}>◆</span> {eyebrow}{" "}
               <span style={{ color: "var(--neon-pink)" }}>◆</span>
             </p>
             <h1 id="fn-title" className="fn-hero-h1">
-              Dispatches from the edge.
+              {heading}
             </h1>
-            <p className="fn-hero-sub">
-              We write when we have something to say. No newsletter cadence, no content calendar.
-            </p>
+            <p className="fn-hero-sub">{description}</p>
           </div>
         </section>
 
         {/* Featured note */}
-        {featured && <FeaturedNote note={featured} artIdx={0} />}
+        {featured && (
+          <FeaturedNote
+            note={featured}
+            artIdx={0}
+            kicker={featuredKicker}
+            readLabel={readMoreLabel}
+          />
+        )}
 
         {/* All notes grid */}
         {rest.length > 0 && (
@@ -396,15 +477,22 @@ export default async function FieldNotesPage() {
             <div className="fn-grid-inner">
               <div className="fn-grid-header">
                 <p className="eyebrow" id="fn-grid-heading">
-                  <span className="diamond pink">◆</span> All Dispatches{" "}
+                  <span className="diamond pink">◆</span> {gridEyebrow}{" "}
                   <span className="diamond pink">◆</span>
                 </p>
-                <span className="fn-grid-count">{safeNotes.length} issues</span>
+                <span className="fn-grid-count">
+                  {safeNotes.length} {gridCountSuffix}
+                </span>
               </div>
               <div className="fn-grid" role="list">
                 {rest.map((note, i) => (
                   <div key={note._id} role="listitem">
-                    <NoteCard note={note} artIdx={i + 1} shadow={NOTE_SHADOWS[(i + 1) % 3]} />
+                    <NoteCard
+                      note={note}
+                      artIdx={i + 1}
+                      shadow={NOTE_SHADOWS[(i + 1) % 3]}
+                      readLabel={readMoreLabel}
+                    />
                   </div>
                 ))}
               </div>

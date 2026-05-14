@@ -81,6 +81,40 @@ export const circuitEventType = defineType({
       type: "number",
       description: "Lower numbers appear first",
     }),
+    defineField({
+      name: "bodyParagraphs",
+      title: "Detail Page Body Paragraphs",
+      type: "array",
+      description:
+        "Optional long-form copy shown on the event's detail page. If empty, a generic body is used.",
+      of: [{ type: "text", rows: 4 }],
+    }),
+    defineField({
+      name: "pullquote",
+      title: "Pullquote (centred italic, between body paragraphs)",
+      type: "text",
+      rows: 2,
+    }),
+    defineField({
+      name: "inclusions",
+      title: "What's Included (overrides global defaults)",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            defineField({ name: "label", title: "Label", type: "string" }),
+            defineField({
+              name: "description",
+              title: "Description",
+              type: "text",
+              rows: 3,
+            }),
+          ],
+          preview: { select: { title: "label", subtitle: "description" } },
+        },
+      ],
+    }),
   ],
   orderings: [
     { title: "Date (Ascending)", name: "dateAsc", by: [{ field: "dateStart", direction: "asc" }] },
