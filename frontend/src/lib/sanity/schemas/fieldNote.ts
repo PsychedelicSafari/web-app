@@ -59,7 +59,7 @@ export const fieldNoteType = defineType({
       title: "TL;DR Bullets",
       type: "array",
       description:
-        'Optional. Shown in the "TL;DR" block at the top of the post. If empty, the Post Detail Chrome fallback list is used.',
+        'Optional. Shown in the "TL;DR" block at the top of the post. If empty, the Post Detail Layout fallback list is used.',
       of: [{ type: "string" }],
     }),
     defineField({

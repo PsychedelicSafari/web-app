@@ -1,5 +1,5 @@
 /**
- * Seeds the site-wide and page-level "chrome" singletons used by the new CMS
+ * Seeds the site-wide and page-level layout singletons used by the new CMS
  * model: navSection, footerSection, heroSection, tourIndex, tourCard,
  * homepageCircuitSection, territorySection, contactSection, circuitPage,
  * circuitEventPage, fieldNotesPage, fieldNotePostPage.
@@ -8,9 +8,9 @@
  * for individual fields so editor changes are never clobbered.
  *
  * For a hard reset that overwrites stale fields, use migrate-cms-cleanup.mjs
- * which createOrReplaces every chrome singleton from the same canonical data.
+ * which createOrReplaces every layout singleton from the same canonical data.
  *
- * Run: node scripts/seed-cms-chrome.mjs
+ * Run: node scripts/seed-cms-layout.mjs
  */
 
 import { createClient } from "@sanity/client";
@@ -18,7 +18,7 @@ import { readFileSync } from "fs";
 import { resolve, join, dirname } from "path";
 import { fileURLToPath } from "url";
 
-import { seedDocs } from "./seed-cms-chrome.data.mjs";
+import { seedDocs } from "./seed-cms-layout.data.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -45,7 +45,7 @@ async function main() {
     await client.patch(_id).setIfMissing(fields).commit();
     console.log(`  ✓ ${_type}/${_id}`);
   }
-  console.log("\n✅ CMS chrome seeded.\n");
+  console.log("\n✅ CMS layout seeded.\n");
 }
 
 main().catch((err) => {

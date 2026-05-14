@@ -1,4 +1,4 @@
-// Canonical chrome seed data. Imported by seed-cms-chrome.mjs and migrate-cms-cleanup.mjs.
+// Canonical layout seed data. Imported by seed-cms-layout.mjs and migrate-cms-cleanup.mjs.
 
 export const seedDocs = [
   {

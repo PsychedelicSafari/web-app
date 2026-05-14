@@ -14,7 +14,7 @@ import { readFileSync } from "fs";
 import { resolve, join, dirname } from "path";
 import { fileURLToPath } from "url";
 
-import { seedDocs } from "./seed-cms-chrome.data.mjs";
+import { seedDocs } from "./seed-cms-layout.data.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -230,8 +230,8 @@ async function publishAllDrafts() {
   console.log(`  ✓ published ${published}/${drafts.length} draft(s)`);
 }
 
-// Singleton types to hard-reset from the canonical seed (these are chrome,
-// not editor content). tourCard is a collection — never force-reset those.
+// Singleton types to hard-reset from the canonical seed (these are layout,
+// not editor content). tourCard is a collection, never force-reset those.
 const FORCE_RESEED_TYPES = new Set([
   "navSection",
   "footerSection",
@@ -248,7 +248,7 @@ const FORCE_RESEED_TYPES = new Set([
   "aboutPage",
 ]);
 
-async function forceReseedChromeSingletons() {
+async function forceReseedLayoutSingletons() {
   let resetCount = 0;
   for (const doc of seedDocs) {
     if (!FORCE_RESEED_TYPES.has(doc._type)) continue;
@@ -267,12 +267,12 @@ async function forceReseedChromeSingletons() {
     resetCount += 1;
     console.log(`  ✓ force-reseeded ${doc._type}/${doc._id}`);
   }
-  console.log(`  ✓ force-reseeded ${resetCount} chrome singleton(s)`);
+  console.log(`  ✓ force-reseeded ${resetCount} layout singleton(s)`);
 }
 
 async function main() {
   await publishAllDrafts();
-  await forceReseedChromeSingletons();
+  await forceReseedLayoutSingletons();
   await cleanTerritory();
   await fillTourIndex();
   await ensureHomepageCircuitSingleton();

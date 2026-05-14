@@ -49,7 +49,7 @@ type CircuitEventPageData = {
   metaTitleSuffix?: string;
 };
 
-const CHROME_DEFAULTS = {
+const LAYOUT_DEFAULTS = {
   backLinkLabel: "← The Circuit",
   inclusionHeading: "What's included",
   inclusionDefaults: [
@@ -92,12 +92,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const [event, chrome] = await Promise.all([
+  const [event, layout] = await Promise.all([
     client.fetch<SanityEvent | null>(circuitEventBySlugQuery, { slug }).catch(() => null),
     client.fetch<CircuitEventPageData | null>(circuitEventPageQuery).catch(() => null),
   ]);
   if (!event) return { title: "Not Found" };
-  const suffix = chrome?.metaTitleSuffix?.trim() || CHROME_DEFAULTS.metaTitleSuffix;
+  const suffix = layout?.metaTitleSuffix?.trim() || LAYOUT_DEFAULTS.metaTitleSuffix;
   return {
     title: `${event.name}${suffix}`,
     description: event.description ?? "",
@@ -554,7 +554,7 @@ const RELATED_CARDS: {
 
 export default async function CircuitEventPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [event, allEvents, chrome] = await Promise.all([
+  const [event, allEvents, layout] = await Promise.all([
     client.fetch<SanityEvent | null>(circuitEventBySlugQuery, { slug }).catch(() => null),
     client.fetch<SanityEvent[]>(circuitEventsQuery).catch(() => []),
     client.fetch<CircuitEventPageData | null>(circuitEventPageQuery).catch(() => null),
@@ -566,21 +566,21 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
     .slice(0, 3);
 
   const categoryLabel = event.category.replace(/-/g, " ");
-  const backLinkLabel = chrome?.backLinkLabel?.trim() || CHROME_DEFAULTS.backLinkLabel;
-  const inclusionHeading = chrome?.inclusionHeading?.trim() || CHROME_DEFAULTS.inclusionHeading;
+  const backLinkLabel = layout?.backLinkLabel?.trim() || LAYOUT_DEFAULTS.backLinkLabel;
+  const inclusionHeading = layout?.inclusionHeading?.trim() || LAYOUT_DEFAULTS.inclusionHeading;
   const inclusions: Inclusion[] = event.inclusions?.length
     ? event.inclusions
-    : chrome?.inclusionDefaults?.length
-      ? chrome.inclusionDefaults
-      : CHROME_DEFAULTS.inclusionDefaults;
-  const ctaEyebrow = chrome?.ctaEyebrow?.trim() || CHROME_DEFAULTS.ctaEyebrow;
-  const ctaHeading = chrome?.ctaHeading?.trim() || CHROME_DEFAULTS.ctaHeading;
-  const ctaSub = chrome?.ctaSub?.trim() || CHROME_DEFAULTS.ctaSub;
-  const ctaPrimaryLabel = chrome?.ctaPrimaryLabel?.trim() || CHROME_DEFAULTS.ctaPrimaryLabel;
-  const ctaPrimaryHref = chrome?.ctaPrimaryHref?.trim() || CHROME_DEFAULTS.ctaPrimaryHref;
-  const ctaWhatsappLabel = chrome?.ctaWhatsappLabel?.trim() || CHROME_DEFAULTS.ctaWhatsappLabel;
-  const ctaWhatsappHref = chrome?.ctaWhatsappHref?.trim() || CHROME_DEFAULTS.ctaWhatsappHref;
-  const relatedHeading = chrome?.relatedHeading?.trim() || CHROME_DEFAULTS.relatedHeading;
+    : layout?.inclusionDefaults?.length
+      ? layout.inclusionDefaults
+      : LAYOUT_DEFAULTS.inclusionDefaults;
+  const ctaEyebrow = layout?.ctaEyebrow?.trim() || LAYOUT_DEFAULTS.ctaEyebrow;
+  const ctaHeading = layout?.ctaHeading?.trim() || LAYOUT_DEFAULTS.ctaHeading;
+  const ctaSub = layout?.ctaSub?.trim() || LAYOUT_DEFAULTS.ctaSub;
+  const ctaPrimaryLabel = layout?.ctaPrimaryLabel?.trim() || LAYOUT_DEFAULTS.ctaPrimaryLabel;
+  const ctaPrimaryHref = layout?.ctaPrimaryHref?.trim() || LAYOUT_DEFAULTS.ctaPrimaryHref;
+  const ctaWhatsappLabel = layout?.ctaWhatsappLabel?.trim() || LAYOUT_DEFAULTS.ctaWhatsappLabel;
+  const ctaWhatsappHref = layout?.ctaWhatsappHref?.trim() || LAYOUT_DEFAULTS.ctaWhatsappHref;
+  const relatedHeading = layout?.relatedHeading?.trim() || LAYOUT_DEFAULTS.relatedHeading;
   const bodyParas: string[] = event.bodyParagraphs?.length
     ? event.bodyParagraphs
     : [

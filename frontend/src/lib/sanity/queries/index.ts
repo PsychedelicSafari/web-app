@@ -1,6 +1,6 @@
 import { groq } from "next-sanity";
 
-// Site-wide chrome
+// Site-wide layout
 export const navSectionQuery = groq`*[_type == "navSection" && _id == "navSection-singleton"][0] {
   brandWordPrimary,
   brandWordItalic,
@@ -164,7 +164,7 @@ export const contactSectionQuery = groq`*[_type == "contactSection" && _id == "c
   finePrint
 }`;
 
-// The Circuit — index + detail chrome
+// The Circuit — index + detail layout
 export const circuitPageQuery = groq`*[_type == "circuitPage" && _id == "circuitPage-singleton"][0] {
   eyebrow,
   heading,
@@ -217,7 +217,7 @@ export const circuitEventPageQuery = groq`*[_type == "circuitEventPage" && _id =
   metaTitleSuffix
 }`;
 
-// Field Notes — index + detail chrome
+// Field Notes — index + detail layout
 export const fieldNotesPageQuery = groq`*[_type == "fieldNotesPage" && _id == "fieldNotesPage-singleton"][0] {
   eyebrow,
   heading,

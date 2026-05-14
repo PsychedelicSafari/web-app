@@ -41,7 +41,7 @@ type FieldNotePostPageData = {
   metaTitleSuffix?: string;
 };
 
-const CHROME_DEFAULTS = {
+const LAYOUT_DEFAULTS = {
   bylineFallbackAuthor: "Psychedelic Safari",
   readingTimeSuffix: "min read",
   tldrEyebrow: "TL;DR",
@@ -78,12 +78,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const [note, chrome] = await Promise.all([
+  const [note, layout] = await Promise.all([
     client.fetch<SanityNote | null>(fieldNoteBySlugQuery, { slug }).catch(() => null),
     client.fetch<FieldNotePostPageData | null>(fieldNotePostPageQuery).catch(() => null),
   ]);
   if (!note) return {};
-  const suffix = chrome?.metaTitleSuffix?.trim() || CHROME_DEFAULTS.metaTitleSuffix;
+  const suffix = layout?.metaTitleSuffix?.trim() || LAYOUT_DEFAULTS.metaTitleSuffix;
   return {
     title: `${note.title}${suffix}`,
     description: note.subtitle ?? note.seo?.description,
@@ -402,7 +402,7 @@ const NOTE_SHADOWS = ["fn-card-pink", "fn-card-cyan", "fn-card-orange"] as const
 
 export default async function FieldNotePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [note, allNotes, chrome] = await Promise.all([
+  const [note, allNotes, layout] = await Promise.all([
     client.fetch<SanityNote | null>(fieldNoteBySlugQuery, { slug }).catch(() => null),
     client.fetch<SanityNotePreview[]>(fieldNotesQuery).catch(() => []),
     client.fetch<FieldNotePostPageData | null>(fieldNotePostPageQuery).catch(() => null),
@@ -412,16 +412,16 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
   const relatedNotes = (allNotes ?? []).filter((n) => n.slug !== note.slug).slice(0, 3);
 
   const bylineFallback =
-    chrome?.bylineFallbackAuthor?.trim() || CHROME_DEFAULTS.bylineFallbackAuthor;
-  const readingTimeSuffix = chrome?.readingTimeSuffix?.trim() || CHROME_DEFAULTS.readingTimeSuffix;
-  const tldrEyebrow = chrome?.tldrEyebrow?.trim() || CHROME_DEFAULTS.tldrEyebrow;
+    layout?.bylineFallbackAuthor?.trim() || LAYOUT_DEFAULTS.bylineFallbackAuthor;
+  const readingTimeSuffix = layout?.readingTimeSuffix?.trim() || LAYOUT_DEFAULTS.readingTimeSuffix;
+  const tldrEyebrow = layout?.tldrEyebrow?.trim() || LAYOUT_DEFAULTS.tldrEyebrow;
   const tldrItems: string[] = note.tldr?.length
     ? note.tldr
-    : chrome?.tldrDefaultItems?.length
-      ? chrome.tldrDefaultItems
-      : CHROME_DEFAULTS.tldrDefaultItems;
-  const relatedEyebrow = chrome?.relatedEyebrow?.trim() || CHROME_DEFAULTS.relatedEyebrow;
-  const relatedReadLabel = chrome?.relatedReadLabel?.trim() || CHROME_DEFAULTS.relatedReadLabel;
+    : layout?.tldrDefaultItems?.length
+      ? layout.tldrDefaultItems
+      : LAYOUT_DEFAULTS.tldrDefaultItems;
+  const relatedEyebrow = layout?.relatedEyebrow?.trim() || LAYOUT_DEFAULTS.relatedEyebrow;
+  const relatedReadLabel = layout?.relatedReadLabel?.trim() || LAYOUT_DEFAULTS.relatedReadLabel;
 
   const publishedDate = note.publishedAt
     ? new Date(note.publishedAt).toLocaleDateString("en-ZA", {

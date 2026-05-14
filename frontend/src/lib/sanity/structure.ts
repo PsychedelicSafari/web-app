@@ -121,10 +121,10 @@ export const structure: StructureResolver = (S) =>
                     .documentId("circuitPage-singleton"),
                 ),
               S.listItem()
-                .title("Event Detail Chrome (shared labels)")
+                .title("Event Detail Layout (shared labels)")
                 .child(
                   S.document()
-                    .title("The Circuit — Event Detail Chrome")
+                    .title("The Circuit — Event Detail Layout")
                     .schemaType("circuitEventPage")
                     .documentId("circuitEventPage-singleton"),
                 ),
@@ -149,10 +149,10 @@ export const structure: StructureResolver = (S) =>
                     .documentId("fieldNotesPage-singleton"),
                 ),
               S.listItem()
-                .title("Post Detail Chrome (shared labels)")
+                .title("Post Detail Layout (shared labels)")
                 .child(
                   S.document()
-                    .title("Field Notes — Post Detail Chrome")
+                    .title("Field Notes — Post Detail Layout")
                     .schemaType("fieldNotePostPage")
                     .documentId("fieldNotePostPage-singleton"),
                 ),

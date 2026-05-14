@@ -2,10 +2,10 @@ import { defineField, defineType } from "sanity";
 
 export const fieldNotePostPageType = defineType({
   name: "fieldNotePostPage",
-  title: "Field Notes — Post Detail Chrome (/field-notes/[slug])",
+  title: "Field Notes — Post Detail Layout (/field-notes/[slug])",
   type: "document",
   description:
-    "Shared labels and chrome that appear on every individual field note page. Edit here once, applies to every post.",
+    "Shared labels and layout that appear on every individual field note page. Edit here once, applies to every post.",
   groups: [
     { name: "header", title: "Article Header" },
     { name: "tldr", title: 'Section — "TL;DR" Block', default: true },
@@ -67,5 +67,5 @@ export const fieldNotePostPageType = defineType({
       initialValue: " | Field Notes | Psychedelic Safari",
     }),
   ],
-  preview: { prepare: () => ({ title: "Field Notes — Post Detail Chrome" }) },
+  preview: { prepare: () => ({ title: "Field Notes — Post Detail Layout" }) },
 });

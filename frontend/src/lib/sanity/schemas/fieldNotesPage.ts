@@ -4,7 +4,7 @@ export const fieldNotesPageType = defineType({
   name: "fieldNotesPage",
   title: "Field Notes — Index Page (/field-notes)",
   type: "document",
-  description: 'Chrome and copy for the index page at "/field-notes".',
+  description: 'Layout and copy for the index page at "/field-notes".',
   groups: [
     { name: "hero", title: 'Hero — "Dispatches from the edge"', default: true },
     { name: "featured", title: 'Section — "Latest dispatch"' },

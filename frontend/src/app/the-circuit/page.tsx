@@ -1,4 +1,4 @@
-// The Circuit listing page — chrome copy comes from the circuitPage singleton; events from circuitEvent docs.
+// The Circuit listing page — layout copy comes from the circuitPage singleton; events from circuitEvent docs.
 
 import type { Metadata } from "next";
 

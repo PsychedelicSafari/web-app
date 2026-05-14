@@ -4,7 +4,7 @@ export const circuitPageType = defineType({
   name: "circuitPage",
   title: "The Circuit — Index Page (/the-circuit)",
   type: "document",
-  description: 'Chrome and copy for the index page at "/the-circuit".',
+  description: 'Layout and copy for the index page at "/the-circuit".',
   groups: [
     { name: "hero", title: "Page Hero", default: true },
     { name: "featured", title: "Featured Event" },
