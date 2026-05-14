@@ -95,8 +95,10 @@ export default async function TheCircuitPage() {
     client.fetch<SanityEvent[]>(circuitEventsQuery).catch(() => []),
     client.fetch<CircuitPageData | null>(circuitPageQuery).catch(() => null),
   ]);
-  const curated = (pageData?.events ?? []).filter((e): e is SanityEvent => e != null);
-  const safeRaw = (rawEvents ?? []).filter((e): e is SanityEvent => e != null);
+  const curated = (pageData?.events ?? []).filter(
+    (e): e is SanityEvent => e !== null && e !== undefined,
+  );
+  const safeRaw = (rawEvents ?? []).filter((e): e is SanityEvent => e !== null && e !== undefined);
   const source = curated.length > 0 ? curated : safeRaw;
   const mapped = source.map(mapToSiteEvent);
   const events =

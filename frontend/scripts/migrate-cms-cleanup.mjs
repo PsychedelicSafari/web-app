@@ -95,7 +95,11 @@ async function fillTourIndex() {
   const patch = {};
   for (const [k, v] of Object.entries(TOUR_INDEX_PANEL_FALLBACK)) {
     const current = doc[k];
-    if (current == null || (typeof current === "string" && current.trim() === "")) {
+    if (
+      current === null ||
+      current === undefined ||
+      (typeof current === "string" && current.trim() === "")
+    ) {
       patch[k] = v;
     }
   }
