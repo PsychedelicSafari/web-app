@@ -53,6 +53,15 @@ export const fieldNotesPageType = defineType({
         "Pin a specific field note as the featured 'Latest dispatch'. If empty, the most recent published note is used.",
     }),
     defineField({
+      name: "posts",
+      title: "Field Notes Shown on Index",
+      type: "array",
+      group: "grid",
+      description:
+        "Pick which field notes appear in the grid. Drag to reorder. Leave empty to fall back to all published notes sorted by date.",
+      of: [{ type: "reference", to: [{ type: "fieldNote" }] }],
+    }),
+    defineField({
       name: "gridEyebrow",
       title: '"All Dispatches" Eyebrow',
       type: "string",

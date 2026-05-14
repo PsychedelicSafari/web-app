@@ -25,6 +25,7 @@ type CircuitPageData = {
   description?: string;
   metaTitle?: string;
   metaDescription?: string;
+  events?: SanityEvent[];
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -94,9 +95,13 @@ export default async function TheCircuitPage() {
     client.fetch<SanityEvent[]>(circuitEventsQuery).catch(() => []),
     client.fetch<CircuitPageData | null>(circuitPageQuery).catch(() => null),
   ]);
-  const events = (rawEvents ?? [])
-    .map(mapToSiteEvent)
-    .sort((a, b) => (a.dateStart ?? "").localeCompare(b.dateStart ?? ""));
+  const curated = pageData?.events ?? [];
+  const source = curated.length > 0 ? curated : (rawEvents ?? []);
+  const mapped = source.map(mapToSiteEvent);
+  const events =
+    curated.length > 0
+      ? mapped
+      : mapped.sort((a, b) => (a.dateStart ?? "").localeCompare(b.dateStart ?? ""));
 
   const eyebrow = pageData?.eyebrow?.trim() || DEFAULTS.eyebrow;
   const heading = pageData?.heading?.trim() || DEFAULTS.heading;

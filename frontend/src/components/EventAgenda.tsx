@@ -248,7 +248,9 @@ export function EventAgenda({
   const viewAllLabel = section?.viewAllLabel?.trim() || DEFAULTS.viewAllLabel;
   const viewAllHref = section?.viewAllHref?.trim() || DEFAULTS.viewAllHref;
 
-  const previewEvents = events.slice(0, previewCount);
+  const curated = section?.featuredEvents ?? [];
+  const source = curated.length > 0 ? curated : events;
+  const previewEvents = source.slice(0, previewCount);
 
   return (
     <>

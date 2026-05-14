@@ -30,6 +30,7 @@ type FieldNotesPageData = {
     readingTime?: number;
     author?: { name: string; role?: string };
   } | null;
+  posts?: SanityFieldNote[];
 };
 
 const PAGE_DEFAULTS = {
@@ -423,7 +424,8 @@ export default async function FieldNotesPage() {
     client.fetch<SanityFieldNote[]>(fieldNotesQuery).catch(() => []),
     client.fetch<FieldNotesPageData | null>(fieldNotesPageQuery).catch(() => null),
   ]);
-  const safeNotes = notes ?? [];
+  const curated = pageData?.posts ?? [];
+  const safeNotes = curated.length > 0 ? curated : (notes ?? []);
 
   // Honor the explicit "Featured Field Note" reference if set, else fall back to newest.
   const pinnedFeaturedId = pageData?.featuredPost?._id ?? null;

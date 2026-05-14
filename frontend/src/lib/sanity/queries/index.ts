@@ -89,7 +89,27 @@ export const homepageCircuitSectionQuery = groq`*[_type == "homepageCircuitSecti
   lead,
   previewCount,
   viewAllLabel,
-  viewAllHref
+  viewAllHref,
+  "featuredEvents": featuredEvents[]-> {
+    _id,
+    name,
+    "slug": slug.current,
+    type,
+    dates,
+    dateStart,
+    dateEnd,
+    location,
+    region,
+    description,
+    website,
+    note,
+    relevance,
+    category,
+    image,
+    imageAlt,
+    gradient,
+    order
+  }
 }`;
 
 export const territorySectionQuery = groq`*[_type == "territorySection" && _id == "territorySection-singleton"][0] {
@@ -159,6 +179,26 @@ export const circuitPageQuery = groq`*[_type == "circuitPage" && _id == "circuit
     _id,
     name,
     "slug": slug.current
+  },
+  "events": events[]-> {
+    _id,
+    name,
+    "slug": slug.current,
+    type,
+    dates,
+    dateStart,
+    dateEnd,
+    location,
+    region,
+    description,
+    website,
+    note,
+    relevance,
+    category,
+    image,
+    imageAlt,
+    gradient,
+    order
   }
 }`;
 
@@ -197,6 +237,19 @@ export const fieldNotesPageQuery = groq`*[_type == "fieldNotesPage" && _id == "f
     category,
     readingTime,
     author
+  },
+  "posts": posts[]-> {
+    _id,
+    title,
+    subtitle,
+    "slug": slug.current,
+    publishedAt,
+    category,
+    tags,
+    readingTime,
+    author,
+    featuredImage { image, alt, caption },
+    "seoDescription": seo.description
   }
 }`;
 

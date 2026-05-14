@@ -48,6 +48,7 @@ export type HomepageCircuitSectionData = {
   previewCount?: number;
   viewAllLabel?: string;
   viewAllHref?: string;
+  featuredEvents?: CircuitEventData[];
 };
 
 export type TerritoryRegionData = {
