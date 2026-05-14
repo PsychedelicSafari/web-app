@@ -2,10 +2,10 @@ import { defineField, defineType } from "sanity";
 
 export const circuitEventPageType = defineType({
   name: "circuitEventPage",
-  title: "The Circuit — Event Detail Chrome (/the-circuit/[event])",
+  title: "The Circuit — Event Detail Layout (/the-circuit/[event])",
   type: "document",
   description:
-    "Shared labels and chrome that appear on every individual event page. Edit here once, applies to every event.",
+    "Shared labels and layout that appear on every individual event page. Edit here once, applies to every event.",
   groups: [
     { name: "hero", title: "Event Header" },
     { name: "included", title: 'Section — "What\'s included"', default: true },
@@ -119,5 +119,5 @@ export const circuitEventPageType = defineType({
       initialValue: " | The Circuit | Psychedelic Safari",
     }),
   ],
-  preview: { prepare: () => ({ title: "The Circuit — Event Detail Chrome" }) },
+  preview: { prepare: () => ({ title: "The Circuit — Event Detail Layout" }) },
 });

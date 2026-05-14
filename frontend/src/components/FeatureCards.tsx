@@ -1,74 +1,19 @@
 // FeatureCards — vacation.inc-style Exclusives panel + illustrated SVG tour cards.
-// Ported from FeatureCards.jsx in the Claude Design bundle.
+// Section copy + index rows come from the tourIndex singleton.
+// Cards come from tourCard documents.
 
-const INDEX_ROWS = [
-  {
-    id: "a",
-    name: "Kirstenbosch Wild Side",
-    meta: "Half day · from R300 / hr",
-    href: "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
-    external: true,
-  },
-  {
-    id: "b",
-    name: "Half-Day Peninsula Safari",
-    meta: "Private · from R2,000 / group",
-    href: "/#register",
-  },
-  {
-    id: "c",
-    name: "Full-Day Private Safari",
-    meta: "Private · from R3,000 / group",
-    href: "/#register",
-  },
-  {
-    id: "d",
-    name: "Festival Circuit Itinerary",
-    meta: "Multi-day · screening required",
-    href: "/the-circuit",
-  },
-];
+import type { TourCardData, TourIndexData } from "@/lib/sanity/types/home";
 
-const CARDS = [
-  {
-    label: "Signature tour",
-    name: "Kirstenbosch Wild Side",
-    tag: "Wild edges of Kirstenbosch — indigenous forest and Afro-Temperate biodiversity.",
-    meta: "Half day · up to 6",
-    price: "R300",
-    unit: "per hour",
-    cta: "Book on Viator",
-    ctaHref:
-      "https://www.viator.com/tours/Cape-Town/Explore-the-wild-side-of-Kirstenbosch-Gardens/d318-5529942P2",
-    ctaExternal: true,
-    art: "forest" as const,
-    grad: "linear-gradient(135deg, #6a9e8e 0%, #3d6b5c 100%)",
-  },
-  {
-    label: "Most popular",
-    name: "Half-Day Peninsula Safari",
-    tag: "Sacred sites, mountain paths, and coastline in one focused half day.",
-    meta: "4–5 hours · up to 3",
-    price: "R2,000",
-    unit: "per group",
-    cta: "WhatsApp",
-    art: "peninsula" as const,
-    grad: "linear-gradient(135deg, #c97a8f 0%, #7a3d4f 100%)",
-    whatsapp: true,
-  },
-  {
-    label: "Signature experience",
-    name: "Full-Day Private Safari",
-    tag: "Forest, mountain, ceremony space, and coast. Pack light. You won't need the baggage.",
-    meta: "Full day · up to 3",
-    price: "R3,000",
-    unit: "per group",
-    cta: "WhatsApp",
-    art: "fullday" as const,
-    grad: "linear-gradient(135deg, #d4a84b 0%, #8a6a2a 100%)",
-    whatsapp: true,
-  },
-];
+const INDEX_DEFAULTS = {
+  yearLabel: "2026 Exclusives",
+  panelHeading: "Psychedelic Safari",
+  panelSubtitle: "An index of the season.",
+  panelDescription:
+    "Base camp: Panorama Guest House, Newlands Forest.\nDirect access to Table Mountain National Park.",
+  ctaLabel: "Book the collection",
+  ctaHref: "/#register",
+  footerNote: "Small groups only. We prefer quality breakthroughs over quantity.",
+};
 
 function TourArt({ kind }: { kind: "forest" | "peninsula" | "fullday" }) {
   if (kind === "forest")
@@ -169,17 +114,32 @@ function WhatsAppIcon() {
   );
 }
 
-export function FeatureCards() {
+export function FeatureCards({
+  index,
+  cards,
+}: {
+  index: TourIndexData | null;
+  cards: TourCardData[];
+}) {
+  const yearLabel = index?.yearLabel?.trim() || INDEX_DEFAULTS.yearLabel;
+  const panelHeading = index?.panelHeading?.trim() || INDEX_DEFAULTS.panelHeading;
+  const panelSubtitle = index?.panelSubtitle?.trim() || INDEX_DEFAULTS.panelSubtitle;
+  const panelDescription = index?.panelDescription?.trim() || INDEX_DEFAULTS.panelDescription;
+  const indexRows = index?.indexRows ?? [];
+  const ctaLabel = index?.ctaLabel?.trim() || INDEX_DEFAULTS.ctaLabel;
+  const ctaHref = index?.ctaHref?.trim() || INDEX_DEFAULTS.ctaHref;
+  const footerNote = index?.footerNote?.trim() || INDEX_DEFAULTS.footerNote;
+
   return (
     <section className="exclusives" id="tours" aria-labelledby="exclusives-heading">
       <div className="exclusives-inner">
         <div className="exclusives-grid">
           <aside className="index-card">
-            <p className="index-card-eyebrow">2026 Exclusives</p>
+            <p className="index-card-eyebrow">{yearLabel}</p>
             <h2 id="exclusives-heading" className="index-card-title">
-              Psychedelic Safari
+              {panelHeading}
             </h2>
-            <p className="index-card-subtitle">An index of the season.</p>
+            <p className="index-card-subtitle">{panelSubtitle}</p>
             <p
               style={{
                 margin: "4px 0 0",
@@ -188,11 +148,10 @@ export function FeatureCards() {
                 fontSize: "13px",
                 lineHeight: 1.55,
                 color: "var(--fg-2)",
+                whiteSpace: "pre-line",
               }}
             >
-              Base camp: Panorama Guest House, Newlands Forest.
-              <br />
-              Direct access to Table Mountain National Park.
+              {panelDescription}
             </p>
             <hr
               style={{
@@ -203,72 +162,83 @@ export function FeatureCards() {
               }}
             />
             <ul className="index-list" style={{ borderTop: 0 }}>
-              {INDEX_ROWS.map((r) => (
-                <li key={r.id} className="index-row">
-                  <span className="index-letter">{r.id.toUpperCase()}.</span>
-                  <span>
-                    <span className="index-name">
-                      <a
-                        href={r.href}
-                        {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      >
-                        {r.name}
-                      </a>
+              {indexRows.map((r, i) => {
+                const letter = String.fromCharCode(65 + i);
+                const href = r.href ?? "#";
+                const external = Boolean(r.external);
+                return (
+                  <li key={`${letter}-${r.name ?? i}`} className="index-row">
+                    <span className="index-letter">{letter}.</span>
+                    <span>
+                      <span className="index-name">
+                        <a
+                          href={href}
+                          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
+                          {r.name}
+                        </a>
+                      </span>
+                      <div className="index-meta">{r.meta}</div>
                     </span>
-                    <div className="index-meta">{r.meta}</div>
-                  </span>
-                  <a
-                    className="index-price"
-                    href={r.href}
-                    {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  >
-                    →
-                  </a>
-                </li>
-              ))}
+                    <a
+                      className="index-price"
+                      href={href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      →
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
             <a
-              href="/#register"
+              href={ctaHref}
               className="btn btn-primary"
               style={{ width: "100%", justifyContent: "center" }}
             >
-              Book the collection
+              {ctaLabel}
             </a>
-            <p className="index-footnote">
-              Small groups only. We prefer quality breakthroughs over quantity.
-            </p>
+            <p className="index-footnote">{footerNote}</p>
           </aside>
 
           <div className="tour-stack">
-            {CARDS.map((c) => (
-              <article key={c.name} className="tour-card">
-                <div className="tour-photo">
-                  <div className="tour-grad" style={{ background: c.grad }} aria-hidden="true" />
-                  <TourArt kind={c.art} />
-                  <div className="tour-grain" aria-hidden="true" />
-                </div>
-                <div className="tour-body">
-                  <span className="tour-label">{c.label}</span>
-                  <h3 className="tour-name">{c.name}</h3>
-                  <p className="tour-tag">{c.tag}</p>
-                  <p className="tour-meta">{c.meta}</p>
-                  <div className="tour-foot">
-                    <p>
-                      <span className="tour-price">{c.price}</span>{" "}
-                      <span className="tour-price-unit">{c.unit}</span>
-                    </p>
-                    <a
-                      href={c.ctaHref ?? "/#register"}
-                      className="btn btn-primary btn-sm"
-                      {...(c.ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    >
-                      {c.whatsapp && <WhatsAppIcon />}
-                      {c.cta}
-                    </a>
+            {cards.map((c) => {
+              const art: "forest" | "peninsula" | "fullday" = c.art ?? "forest";
+              const ctaHref = c.ctaHref ?? "/#register";
+              return (
+                <article key={c._id} className="tour-card">
+                  <div className="tour-photo">
+                    <div
+                      className="tour-grad"
+                      style={{ background: c.gradient }}
+                      aria-hidden="true"
+                    />
+                    <TourArt kind={art} />
+                    <div className="tour-grain" aria-hidden="true" />
                   </div>
-                </div>
-              </article>
-            ))}
+                  <div className="tour-body">
+                    <span className="tour-label">{c.label}</span>
+                    <h3 className="tour-name">{c.name}</h3>
+                    <p className="tour-tag">{c.tagline}</p>
+                    <p className="tour-meta">{c.meta}</p>
+                    <div className="tour-foot">
+                      <p>
+                        <span className="tour-price">{c.price}</span>{" "}
+                        <span className="tour-price-unit">{c.priceUnit}</span>
+                      </p>
+                      <a
+                        href={ctaHref}
+                        className="btn btn-primary btn-sm"
+                        {...(c.ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {c.whatsapp && <WhatsAppIcon />}
+                        {c.ctaLabel}
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

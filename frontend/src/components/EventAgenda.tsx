@@ -1,16 +1,23 @@
 // EventAgenda — homepage circuit preview section.
-// Ported from EventAgenda.jsx in the Claude Design bundle.
-// Uses real events from lib/events.ts, shows top 4 by relevance.
+// Section copy comes from the homepageCircuitSection singleton.
+// Event cards come from the circuitEvent docs (same source as /the-circuit).
 
-import { getPreviewEvents } from "@/lib/events";
-import type { SiteEvent } from "@/lib/events";
+import type { CircuitEventData, HomepageCircuitSectionData } from "@/lib/sanity/types/home";
+
+const DEFAULTS = {
+  eyebrow: "THE CIRCUIT",
+  heading: "The conscious festival circuit.",
+  lead: "Festivals, retreats, ceremonies, and sacred site walks across the Western Cape. We help you plan around what you already want to attend.",
+  previewCount: 4,
+  viewAllLabel: "View all events →",
+  viewAllHref: "/the-circuit",
+};
 
 const EVENT_MARKS = ["hatch", "dots", "diamond-grid", "cross"] as const;
 type Mark = (typeof EVENT_MARKS)[number];
 
-function EventThumb({ event, index }: { event: SiteEvent; index: number }) {
+function EventThumb({ index }: { index: number }) {
   const id = `ct-${index}`;
-  // Use the event's gradient string to derive an accent color
   const accents = ["#ff3e7f", "#24e6d0", "#f3d87c", "#a87dff"];
   const accent = accents[index % 4];
   const marks: Mark = EVENT_MARKS[index % 4];
@@ -227,8 +234,28 @@ const circuitCss = `
 }
 `;
 
-export function EventAgenda() {
-  const events = getPreviewEvents(4);
+export function EventAgenda({
+  section,
+  events,
+}: {
+  section: HomepageCircuitSectionData | null;
+  events: CircuitEventData[];
+}) {
+  const eyebrow = section?.eyebrow?.trim() || DEFAULTS.eyebrow;
+  const heading = section?.heading?.trim() || DEFAULTS.heading;
+  const lead = section?.lead?.trim() || DEFAULTS.lead;
+  const previewCount = section?.previewCount ?? DEFAULTS.previewCount;
+  const viewAllLabel = section?.viewAllLabel?.trim() || DEFAULTS.viewAllLabel;
+  const viewAllHref = section?.viewAllHref?.trim() || DEFAULTS.viewAllHref;
+
+  const curated = (section?.featuredEvents ?? []).filter(
+    (e): e is CircuitEventData => e !== null && e !== undefined,
+  );
+  const safeEvents = (events ?? []).filter(
+    (e): e is CircuitEventData => e !== null && e !== undefined,
+  );
+  const source = curated.length > 0 ? curated : safeEvents;
+  const previewEvents = source.slice(0, previewCount);
 
   return (
     <>
@@ -237,46 +264,50 @@ export function EventAgenda() {
         <div className="agenda-inner">
           <header className="agenda-head">
             <p className="eyebrow">
-              <span className="diamond">◆</span> THE CIRCUIT <span className="diamond">◆</span>
+              <span className="diamond">◆</span> {eyebrow.toUpperCase()}{" "}
+              <span className="diamond">◆</span>
             </p>
             <h2 id="circuit-heading" className="h2">
-              The conscious festival circuit.
+              {heading}
             </h2>
             <p className="lead" style={{ fontStyle: "italic", maxWidth: "52ch" }}>
-              Festivals, retreats, ceremonies, and sacred site walks across the Western Cape. We
-              help you plan around what you already want to attend.
+              {lead}
             </p>
           </header>
 
           <ul className="circuit-list" role="list" aria-label="Upcoming events">
-            {events.map((event, i) => (
-              <li key={event.slug}>
-                <a href={`/the-circuit/${event.slug}`} className="circuit-item">
-                  <div className="circuit-rail" aria-hidden="true">
-                    <span className="circuit-diamond-bullet">◆</span>
-                    {i < 2 && <span className="circuit-rule-line" />}
-                  </div>
-                  <div className="circuit-thumb-inner">
-                    <EventThumb event={event} index={i} />
-                  </div>
-                  <div className="circuit-info">
-                    <span className="circuit-category">
-                      {CATEGORY_LABEL[event.category] ?? event.category.toUpperCase()}
-                    </span>
-                    <h3 className="circuit-name">{event.name}</h3>
-                    <p className="circuit-meta">
-                      {event.dates} · {event.location}
-                    </p>
-                    <p className="circuit-teaser">{event.description}</p>
-                  </div>
-                </a>
-              </li>
-            ))}
+            {previewEvents.map((event, i) => {
+              const slug = event.slug ?? "";
+              const category = event.category ?? "";
+              return (
+                <li key={event._id}>
+                  <a href={`/the-circuit/${slug}`} className="circuit-item">
+                    <div className="circuit-rail" aria-hidden="true">
+                      <span className="circuit-diamond-bullet">◆</span>
+                      {i < 2 && <span className="circuit-rule-line" />}
+                    </div>
+                    <div className="circuit-thumb-inner">
+                      <EventThumb index={i} />
+                    </div>
+                    <div className="circuit-info">
+                      <span className="circuit-category">
+                        {CATEGORY_LABEL[category] ?? category.toUpperCase()}
+                      </span>
+                      <h3 className="circuit-name">{event.name}</h3>
+                      <p className="circuit-meta">
+                        {event.dates} · {event.location}
+                      </p>
+                      <p className="circuit-teaser">{event.description}</p>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="circuit-foot">
-            <a href="/the-circuit" className="circuit-btn-pill">
-              View all events →
+            <a href={viewAllHref} className="circuit-btn-pill">
+              {viewAllLabel}
             </a>
           </div>
         </div>

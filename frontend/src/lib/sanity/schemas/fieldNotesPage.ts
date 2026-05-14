@@ -4,7 +4,7 @@ export const fieldNotesPageType = defineType({
   name: "fieldNotesPage",
   title: "Field Notes — Index Page (/field-notes)",
   type: "document",
-  description: 'Chrome and copy for the index page at "/field-notes".',
+  description: 'Layout and copy for the index page at "/field-notes".',
   groups: [
     { name: "hero", title: 'Hero — "Dispatches from the edge"', default: true },
     { name: "featured", title: 'Section — "Latest dispatch"' },
@@ -51,6 +51,15 @@ export const fieldNotesPageType = defineType({
       to: [{ type: "fieldNote" }],
       description:
         "Pin a specific field note as the featured 'Latest dispatch'. If empty, the most recent published note is used.",
+    }),
+    defineField({
+      name: "posts",
+      title: "Field Notes Shown on Index",
+      type: "array",
+      group: "grid",
+      description:
+        "Pick which field notes appear in the grid. Drag to reorder. Leave empty to fall back to all published notes sorted by date.",
+      of: [{ type: "reference", to: [{ type: "fieldNote" }] }],
     }),
     defineField({
       name: "gridEyebrow",

@@ -1,38 +1,29 @@
 // Territory — pink funk section with BaseCampCard + 3 region cards.
-// Ported from Territory.jsx in the Claude Design bundle.
+// All copy comes from the territorySection singleton.
 
-const REGIONS = [
-  {
-    id: "cpt",
-    eyebrow: "Cape Town",
-    name: "The Mountain",
-    italic: "Mother City. Foothills of Table Mountain.",
-    body: "Newlands Forest, Kirstenbosch, the Contour Path, Skeleton's Gorge. Sacred sites and coastline within an hour of base camp.",
-    bullets: ["Forest walks", "Sacred sites", "Half-day circuits"],
-    shadow: "pink",
-    art: "mountain" as const,
-  },
-  {
-    id: "tankwa",
-    eyebrow: "Tankwa Karoo",
-    name: "The Open Plain",
-    italic: "Where the horizon does the work.",
-    body: "The Karoo is what you came for, whether you know it yet or not. Open sky, dust, distance, and nothing to react to. The annual gathering season draws conscious travellers from across Southern Africa.",
-    bullets: ["Festival circuit", "Convoy support", "Open-sky ceremony"],
-    shadow: "cyan",
-    art: "karoo" as const,
-  },
-  {
-    id: "beyond",
-    eyebrow: "Beyond Cape Town",
-    name: "The Wider Cape",
-    italic: "Relationships across the country.",
-    body: "Trusted facilitators and integration partners in Johannesburg, Durban, the Winelands, and the Garden Route. We co-design custom itineraries.",
-    bullets: ["Johannesburg", "Durban", "Garden Route"],
-    shadow: "mustard",
-    art: "beyond" as const,
-  },
-];
+import type { TerritorySectionData } from "@/lib/sanity/types/home";
+
+const DEFAULTS = {
+  eyebrow: "Territory",
+  headingPre: "The land we",
+  headingEm: "work in",
+  headingPost: ".",
+  lead: "Five years on the ground, with a real address. Cape Town is the anchor, forests, sacred sites, and the conscious festival circuit fan out from there.",
+  baseCampFigLabel: "Fig. 4 · Newlands, Cape Town",
+  baseCampEyebrow: "Base camp",
+  baseCampNamePre: "Panorama",
+  baseCampNameEm: "Guest House",
+  baseCampBody:
+    "Highest point in Newlands, at the foothills of Table Mountain. Direct forest access into Table Mountain National Park and the Contour Path network.",
+  baseCampAddressLabel: "Address",
+  baseCampAddress: "10 Orchard Heights, Newlands, Cape Town",
+  baseCampPrimaryLabel: "Visit the guest house",
+  baseCampPrimaryHref: "https://www.panoramaguesthouse.com/",
+  baseCampSecondaryLabel: "Plan a stay",
+  baseCampSecondaryHref: "/#register",
+  footnote:
+    "We don't run trips we wouldn't do ourselves. If the region's not here, we'll either find a partner who knows it, or tell you to go somewhere else.",
+};
 
 function RegionArt({ kind }: { kind: "mountain" | "karoo" | "beyond" }) {
   if (kind === "mountain")
@@ -141,7 +132,28 @@ function RegionArt({ kind }: { kind: "mountain" | "karoo" | "beyond" }) {
   );
 }
 
-function BaseCampCard() {
+function BaseCampCard({ data }: { data: TerritorySectionData | null }) {
+  const figLabel = data?.baseCampFigLabel?.trim() || DEFAULTS.baseCampFigLabel;
+  const eyebrow = data?.baseCampEyebrow?.trim() || DEFAULTS.baseCampEyebrow;
+  const namePre = data?.baseCampNamePre?.trim() || DEFAULTS.baseCampNamePre;
+  const nameEm = data?.baseCampNameEm?.trim() || DEFAULTS.baseCampNameEm;
+  const body = data?.baseCampBody?.trim() || DEFAULTS.baseCampBody;
+  const stats =
+    data?.baseCampStats && data.baseCampStats.length > 0
+      ? data.baseCampStats
+      : [
+          { value: "180°", label: "ocean views" },
+          { value: "2.2km", label: "to Kirstenbosch" },
+          { value: "14km", label: "to the cableway" },
+          { value: "3", label: "cities · JHB · DBN · CPT" },
+        ];
+  const addressLabel = data?.baseCampAddressLabel?.trim() || DEFAULTS.baseCampAddressLabel;
+  const address = data?.baseCampAddress?.trim() || DEFAULTS.baseCampAddress;
+  const primaryLabel = data?.baseCampPrimaryLabel?.trim() || DEFAULTS.baseCampPrimaryLabel;
+  const primaryHref = data?.baseCampPrimaryHref?.trim() || DEFAULTS.baseCampPrimaryHref;
+  const secondaryLabel = data?.baseCampSecondaryLabel?.trim() || DEFAULTS.baseCampSecondaryLabel;
+  const secondaryHref = data?.baseCampSecondaryHref?.trim() || DEFAULTS.baseCampSecondaryHref;
+
   return (
     <article
       className="grid grid-cols-1 sm:grid-cols-[minmax(260px,1fr)_1.45fr]"
@@ -211,7 +223,7 @@ function BaseCampCard() {
             letterSpacing: "0.02em",
           }}
         >
-          Fig. 4 · Newlands, Cape Town
+          {figLabel}
         </span>
       </div>
 
@@ -237,7 +249,7 @@ function BaseCampCard() {
             gap: "8px",
           }}
         >
-          <span style={{ color: "var(--neon-cyan, #24e6d0)" }}>◆</span> Base camp{" "}
+          <span style={{ color: "var(--neon-cyan, #24e6d0)" }}>◆</span> {eyebrow}{" "}
           <span style={{ color: "var(--neon-cyan, #24e6d0)" }}>◆</span>
         </p>
         <h3
@@ -252,8 +264,8 @@ function BaseCampCard() {
             color: "var(--fg)",
           }}
         >
-          Panorama{" "}
-          <em style={{ fontStyle: "italic", color: "var(--neon-pink, #ff3e7f)" }}>Guest House</em>
+          {namePre}{" "}
+          <em style={{ fontStyle: "italic", color: "var(--neon-pink, #ff3e7f)" }}>{nameEm}</em>
         </h3>
         <p
           style={{
@@ -265,8 +277,7 @@ function BaseCampCard() {
             maxWidth: "48ch",
           }}
         >
-          Highest point in Newlands, at the foothills of Table Mountain. Direct forest access into
-          Table Mountain National Park and the Contour Path network.
+          {body}
         </p>
 
         <ul
@@ -281,13 +292,11 @@ function BaseCampCard() {
           }}
           aria-label="Base camp facts"
         >
-          {[
-            { n: "180°", l: "ocean views" },
-            { n: "2.2km", l: "to Kirstenbosch" },
-            { n: "14km", l: "to the cableway" },
-            { n: "3", l: "cities · JHB · DBN · CPT" },
-          ].map(({ n, l }) => (
-            <li key={l} style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+          {stats.map((s, i) => (
+            <li
+              key={`${s.value ?? i}-${s.label ?? i}`}
+              style={{ display: "flex", flexDirection: "column", gap: "2px" }}
+            >
               <span
                 style={{
                   fontFamily: "var(--font-display)",
@@ -297,7 +306,7 @@ function BaseCampCard() {
                   color: "var(--fg)",
                 }}
               >
-                {n}
+                {s.value}
               </span>
               <span
                 style={{
@@ -308,7 +317,7 @@ function BaseCampCard() {
                   color: "var(--fg-3)",
                 }}
               >
-                {l}
+                {s.label}
               </span>
             </li>
           ))}
@@ -336,25 +345,25 @@ function BaseCampCard() {
                 color: "var(--fg-3)",
               }}
             >
-              Address
+              {addressLabel}
             </span>
             <span
               style={{ fontFamily: "var(--font-editorial)", fontSize: "15px", color: "var(--fg)" }}
             >
-              10 Orchard Heights, Newlands, Cape Town
+              {address}
             </span>
           </div>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
             <a
-              href="https://www.panoramaguesthouse.com/"
+              href={primaryHref}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
             >
-              Visit the guest house
+              {primaryLabel}
             </a>
-            <a href="/#register" className="btn btn-outline btn-sm">
-              Plan a stay
+            <a href={secondaryHref} className="btn btn-outline btn-sm">
+              {secondaryLabel}
             </a>
           </div>
         </div>
@@ -363,7 +372,15 @@ function BaseCampCard() {
   );
 }
 
-export function Territory() {
+export function Territory({ data }: { data: TerritorySectionData | null }) {
+  const eyebrow = data?.eyebrow?.trim() || DEFAULTS.eyebrow;
+  const headingPre = data?.headingPre?.trim() || DEFAULTS.headingPre;
+  const headingEm = data?.headingEm?.trim() || DEFAULTS.headingEm;
+  const headingPost = data?.headingPost?.trim() || DEFAULTS.headingPost;
+  const lead = data?.lead?.trim() || DEFAULTS.lead;
+  const footnote = data?.footnote?.trim() || DEFAULTS.footnote;
+  const regions = data?.regions ?? [];
+
   return (
     <section
       className="territory"
@@ -426,7 +443,7 @@ export function Territory() {
             <span className="diamond" style={{ color: "var(--neon-pink, #ff3e7f)" }}>
               ◆
             </span>{" "}
-            Territory{" "}
+            {eyebrow}{" "}
             <span className="diamond" style={{ color: "var(--neon-pink, #ff3e7f)" }}>
               ◆
             </span>
@@ -436,7 +453,7 @@ export function Territory() {
             className="h2"
             style={{ color: "var(--fg)", margin: "8px 0 14px" }}
           >
-            The land we{" "}
+            {headingPre}{" "}
             <em
               style={{
                 fontStyle: "italic",
@@ -445,17 +462,16 @@ export function Territory() {
                 padding: "0 4px",
               }}
             >
-              work in
+              {headingEm}
             </em>
-            .
+            {headingPost}
           </h2>
           <p className="lead territory-lead" style={{ maxWidth: "56ch", color: "var(--fg-2)" }}>
-            Five years on the ground, with a real address. Cape Town is the anchor — forests, sacred
-            sites, and the conscious festival circuit fan out from there.
+            {lead}
           </p>
         </header>
 
-        <BaseCampCard />
+        <BaseCampCard data={data} />
 
         <div
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -463,120 +479,124 @@ export function Territory() {
             marginTop: "var(--space-8, 48px)",
           }}
         >
-          {REGIONS.map((r) => (
-            <article
-              key={r.id}
-              style={{
-                background: "var(--bg-card, #f5f2e9)",
-                border: "1px solid var(--vac-ink)",
-                display: "flex",
-                flexDirection: "column",
-                minHeight: "440px",
-                boxShadow:
-                  r.shadow === "pink"
-                    ? "6px 6px 0 0 var(--neon-pink, #ff3e7f)"
-                    : r.shadow === "cyan"
-                      ? "6px 6px 0 0 var(--neon-cyan, #24e6d0)"
-                      : "6px 6px 0 0 var(--vac-mustard, #f3d87c)",
-              }}
-            >
-              <div
+          {regions.map((r, i) => {
+            const shadow = r.shadow ?? "pink";
+            const art: "mountain" | "karoo" | "beyond" = r.art ?? "mountain";
+            return (
+              <article
+                key={`${r.name ?? i}-${i}`}
                 style={{
-                  borderBottom: "1px solid var(--vac-ink)",
-                  overflow: "hidden",
-                  background: "#1a1917",
-                  aspectRatio: "16 / 9",
-                }}
-              >
-                <RegionArt kind={r.art} />
-              </div>
-              <div
-                style={{
-                  padding: "22px 22px 24px",
+                  background: "var(--bg-card, #f5f2e9)",
+                  border: "1px solid var(--vac-ink)",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "10px",
-                  flex: 1,
+                  minHeight: "440px",
+                  boxShadow:
+                    shadow === "pink"
+                      ? "6px 6px 0 0 var(--neon-pink, #ff3e7f)"
+                      : shadow === "cyan"
+                        ? "6px 6px 0 0 var(--neon-cyan, #24e6d0)"
+                        : "6px 6px 0 0 var(--vac-mustard, #f3d87c)",
                 }}
               >
-                <span
+                <div
                   style={{
-                    fontFamily: "var(--font-ui)",
-                    fontWeight: 700,
-                    fontSize: "10px",
-                    letterSpacing: "0.32em",
-                    textTransform: "uppercase",
-                    color: "var(--neon-pink, #ff3e7f)",
+                    borderBottom: "1px solid var(--vac-ink)",
+                    overflow: "hidden",
+                    background: "#1a1917",
+                    aspectRatio: "16 / 9",
                   }}
                 >
-                  {r.eyebrow}
-                </span>
-                <h3
+                  <RegionArt kind={art} />
+                </div>
+                <div
                   style={{
-                    margin: "2px 0 0",
-                    fontFamily: "var(--font-editorial)",
-                    fontWeight: 500,
-                    fontSize: "28px",
-                    lineHeight: 1.05,
-                    color: "var(--fg)",
-                  }}
-                >
-                  {r.name}
-                </h3>
-                <p
-                  style={{
-                    margin: 0,
-                    fontFamily: "var(--font-editorial)",
-                    fontStyle: "italic",
-                    fontSize: "15px",
-                    color: "var(--fg-2)",
-                  }}
-                >
-                  {r.italic}
-                </p>
-                <p
-                  style={{
-                    margin: "6px 0 0",
-                    fontFamily: "var(--font-editorial)",
-                    fontSize: "15px",
-                    lineHeight: 1.55,
-                    color: "var(--fg)",
-                  }}
-                >
-                  {r.body}
-                </p>
-                <ul
-                  style={{
-                    listStyle: "none",
-                    padding: "12px 0 0",
-                    margin: "auto 0 0",
-                    borderTop: "1px dashed rgba(26,25,23,0.3)",
+                    padding: "22px 22px 24px",
                     display: "flex",
-                    flexWrap: "wrap",
-                    gap: "8px",
+                    flexDirection: "column",
+                    gap: "10px",
+                    flex: 1,
                   }}
                 >
-                  {r.bullets.map((b) => (
-                    <li
-                      key={b}
-                      style={{
-                        fontFamily: "var(--font-ui)",
-                        fontSize: "11px",
-                        letterSpacing: "0.06em",
-                        textTransform: "uppercase",
-                        color: "var(--fg)",
-                        padding: "4px 10px",
-                        border: "1px solid var(--vac-ink)",
-                        background: "rgba(255,255,255,0.55)",
-                      }}
-                    >
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
+                  <span
+                    style={{
+                      fontFamily: "var(--font-ui)",
+                      fontWeight: 700,
+                      fontSize: "10px",
+                      letterSpacing: "0.32em",
+                      textTransform: "uppercase",
+                      color: "var(--neon-pink, #ff3e7f)",
+                    }}
+                  >
+                    {r.eyebrow}
+                  </span>
+                  <h3
+                    style={{
+                      margin: "2px 0 0",
+                      fontFamily: "var(--font-editorial)",
+                      fontWeight: 500,
+                      fontSize: "28px",
+                      lineHeight: 1.05,
+                      color: "var(--fg)",
+                    }}
+                  >
+                    {r.name}
+                  </h3>
+                  <p
+                    style={{
+                      margin: 0,
+                      fontFamily: "var(--font-editorial)",
+                      fontStyle: "italic",
+                      fontSize: "15px",
+                      color: "var(--fg-2)",
+                    }}
+                  >
+                    {r.italic}
+                  </p>
+                  <p
+                    style={{
+                      margin: "6px 0 0",
+                      fontFamily: "var(--font-editorial)",
+                      fontSize: "15px",
+                      lineHeight: 1.55,
+                      color: "var(--fg)",
+                    }}
+                  >
+                    {r.body}
+                  </p>
+                  <ul
+                    style={{
+                      listStyle: "none",
+                      padding: "12px 0 0",
+                      margin: "auto 0 0",
+                      borderTop: "1px dashed rgba(26,25,23,0.3)",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "8px",
+                    }}
+                  >
+                    {(r.bullets ?? []).map((b) => (
+                      <li
+                        key={b}
+                        style={{
+                          fontFamily: "var(--font-ui)",
+                          fontSize: "11px",
+                          letterSpacing: "0.06em",
+                          textTransform: "uppercase",
+                          color: "var(--fg)",
+                          padding: "4px 10px",
+                          border: "1px solid var(--vac-ink)",
+                          background: "rgba(255,255,255,0.55)",
+                        }}
+                      >
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <p
@@ -591,8 +611,7 @@ export function Territory() {
             color: "var(--fg-2)",
           }}
         >
-          We don't run trips we wouldn't do ourselves. If the region's not here, we'll either find a
-          partner who knows it — or tell you to go somewhere else.
+          {footnote}
         </p>
       </div>
     </section>

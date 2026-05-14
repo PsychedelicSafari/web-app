@@ -19,7 +19,7 @@ export async function upsertContact(params: UpsertContactParams): Promise<Upsert
   const listIdFromEnv = process.env.BREVO_LIST_ID;
   if (listIds.length === 0 && listIdFromEnv) listIds.push(Number(listIdFromEnv));
 
-  const attributes: Record<string, string | number> = { ...(params.attributes ?? {}) };
+  const attributes: Record<string, string | number> = { ...params.attributes };
   if (params.name && !attributes.FIRSTNAME) attributes.FIRSTNAME = params.name;
 
   const email = params.email.toLowerCase().trim();

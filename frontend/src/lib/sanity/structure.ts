@@ -63,12 +63,12 @@ export const structure: StructureResolver = (S) =>
                 .title("2. Tours (Cards)")
                 .child(S.documentTypeList("tourCard").title("Tour Cards")),
               S.listItem()
-                .title("3. Experience Pillars")
+                .title("3. Circuit Preview")
                 .child(
                   S.document()
-                    .title("Experience Pillars")
-                    .schemaType("experiencePillarsSection")
-                    .documentId("experiencePillarsSection-singleton"),
+                    .title("Circuit Preview")
+                    .schemaType("homepageCircuitSection")
+                    .documentId("homepageCircuitSection-singleton"),
                 ),
               S.listItem()
                 .title("4. Territory")
@@ -79,26 +79,7 @@ export const structure: StructureResolver = (S) =>
                     .documentId("territorySection-singleton"),
                 ),
               S.listItem()
-                .title("5. Testimonials (Section Header)")
-                .child(
-                  S.document()
-                    .title("Testimonials — Section Header")
-                    .schemaType("testimonialSection")
-                    .documentId("testimonialSection-singleton"),
-                ),
-              S.listItem()
-                .title("5. Testimonials (Quotes)")
-                .child(S.documentTypeList("testimonial").title("Testimonial Quotes")),
-              S.listItem()
-                .title("6. Corporate CTA")
-                .child(
-                  S.document()
-                    .title("Corporate CTA")
-                    .schemaType("corporateCtaSection")
-                    .documentId("corporateCtaSection-singleton"),
-                ),
-              S.listItem()
-                .title("7. Contact")
+                .title("5. Contact")
                 .child(
                   S.document()
                     .title("Contact Section")
@@ -140,10 +121,10 @@ export const structure: StructureResolver = (S) =>
                     .documentId("circuitPage-singleton"),
                 ),
               S.listItem()
-                .title("Event Detail Chrome (shared labels)")
+                .title("Event Detail Layout (shared labels)")
                 .child(
                   S.document()
-                    .title("The Circuit — Event Detail Chrome")
+                    .title("The Circuit — Event Detail Layout")
                     .schemaType("circuitEventPage")
                     .documentId("circuitEventPage-singleton"),
                 ),
@@ -168,10 +149,10 @@ export const structure: StructureResolver = (S) =>
                     .documentId("fieldNotesPage-singleton"),
                 ),
               S.listItem()
-                .title("Post Detail Chrome (shared labels)")
+                .title("Post Detail Layout (shared labels)")
                 .child(
                   S.document()
-                    .title("Field Notes — Post Detail Chrome")
+                    .title("Field Notes — Post Detail Layout")
                     .schemaType("fieldNotePostPage")
                     .documentId("fieldNotePostPage-singleton"),
                 ),

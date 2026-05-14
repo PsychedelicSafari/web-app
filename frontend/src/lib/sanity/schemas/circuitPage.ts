@@ -4,10 +4,11 @@ export const circuitPageType = defineType({
   name: "circuitPage",
   title: "The Circuit — Index Page (/the-circuit)",
   type: "document",
-  description: 'Chrome and copy for the index page at "/the-circuit".',
+  description: 'Layout and copy for the index page at "/the-circuit".',
   groups: [
     { name: "hero", title: "Page Hero", default: true },
     { name: "featured", title: "Featured Event" },
+    { name: "events", title: "Events Shown" },
     { name: "cta", title: 'CTA Block ("Building a trip around an event?")' },
     { name: "seo", title: "SEO" },
   ],
@@ -43,6 +44,15 @@ export const circuitPageType = defineType({
       group: "featured",
       to: [{ type: "circuitEvent" }],
       description: "If set, this event gets visual prominence at the top of the grid.",
+    }),
+    defineField({
+      name: "events",
+      title: "Events Shown on Index Page",
+      type: "array",
+      group: "events",
+      description:
+        "Pick which circuit events appear on the index grid. Drag to reorder. Leave empty to fall back to all events sorted by date.",
+      of: [{ type: "reference", to: [{ type: "circuitEvent" }] }],
     }),
     defineField({
       name: "ctaBlockHeading",
