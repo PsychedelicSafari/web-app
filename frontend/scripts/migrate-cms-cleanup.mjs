@@ -103,9 +103,104 @@ async function fillTourIndex() {
   console.log(`  ✓ tourIndex-singleton: filled ${Object.keys(patch).join(", ")}`);
 }
 
+async function ensureHomepageCircuitSingleton() {
+  await client.createIfNotExists({
+    _id: "homepageCircuitSection-singleton",
+    _type: "homepageCircuitSection",
+    eyebrow: "The Circuit",
+    heading: "The conscious festival circuit.",
+    lead:
+      "Festivals, retreats, ceremonies, and sacred site walks across the Western Cape. We help you plan around what you already want to attend.",
+    previewCount: 4,
+    viewAllLabel: "View all events →",
+    viewAllHref: "/the-circuit",
+  });
+  console.log("  ✓ homepageCircuitSection-singleton: exists");
+}
+
+async function ensureCircuitPageSingleton() {
+  await client.createIfNotExists({
+    _id: "circuitPage-singleton",
+    _type: "circuitPage",
+    eyebrow: "The circuit",
+    heading: "The conscious festival circuit.",
+    description:
+      "Festivals, retreats, ceremonies, and sacred site walks across the Western Cape. We help you plan around what you already want to attend.",
+    metaTitle: "The Circuit | Psychedelic Safari",
+    metaDescription:
+      "Festivals, retreats, ceremonies, and sacred site walks across the Western Cape. We help you plan around what you already want to attend.",
+  });
+  console.log("  ✓ circuitPage-singleton: exists");
+}
+
+async function ensureFieldNotesPageSingleton() {
+  await client.createIfNotExists({
+    _id: "fieldNotesPage-singleton",
+    _type: "fieldNotesPage",
+    eyebrow: "Field Notes",
+    heading: "Dispatches from the edge.",
+    description:
+      "We write when we have something to say. No newsletter cadence, no content calendar.",
+    featuredKicker: "Latest dispatch",
+    gridEyebrow: "All Dispatches",
+    gridCountSuffix: "issues",
+    readMoreLabel: "Read →",
+    metaTitle: "Field Notes | Psychedelic Safari",
+    metaDescription:
+      "Dispatches from the edge. We write when we have something to say. No newsletter cadence, no content calendar.",
+  });
+  console.log("  ✓ fieldNotesPage-singleton: exists");
+}
+
+async function prePopulateReferenceArray({ singletonId, field, sourceType, orderClause }) {
+  const doc = await client.getDocument(singletonId);
+  if (!doc) {
+    console.log(`  • ${singletonId} not found, skipping ${field}`);
+    return;
+  }
+  const existing = Array.isArray(doc[field]) ? doc[field] : [];
+  if (existing.length > 0) {
+    console.log(`  ✓ ${singletonId}.${field}: already has ${existing.length} item(s), leaving alone`);
+    return;
+  }
+  const ids = await client.fetch(`*[_type=="${sourceType}"] | order(${orderClause}) { _id }`);
+  if (ids.length === 0) {
+    console.log(`  • no ${sourceType} docs to populate ${field}`);
+    return;
+  }
+  const refs = ids.map((d, i) => ({
+    _key: `ref-${i}-${d._id.replace(/[^a-z0-9]/gi, "")}`.slice(0, 32),
+    _type: "reference",
+    _ref: d._id,
+  }));
+  await client.patch(singletonId).set({ [field]: refs }).commit();
+  console.log(`  ✓ ${singletonId}.${field}: populated with ${refs.length} reference(s)`);
+}
+
 async function main() {
   await cleanTerritory();
   await fillTourIndex();
+  await ensureHomepageCircuitSingleton();
+  await ensureCircuitPageSingleton();
+  await ensureFieldNotesPageSingleton();
+  await prePopulateReferenceArray({
+    singletonId: "homepageCircuitSection-singleton",
+    field: "featuredEvents",
+    sourceType: "circuitEvent",
+    orderClause: "coalesce(order, 9999) asc, dateStart asc",
+  });
+  await prePopulateReferenceArray({
+    singletonId: "circuitPage-singleton",
+    field: "events",
+    sourceType: "circuitEvent",
+    orderClause: "coalesce(order, 9999) asc, dateStart asc",
+  });
+  await prePopulateReferenceArray({
+    singletonId: "fieldNotesPage-singleton",
+    field: "posts",
+    sourceType: "fieldNote",
+    orderClause: "publishedAt desc",
+  });
   console.log("\n✅ CMS cleanup migration complete.\n");
 }
 
