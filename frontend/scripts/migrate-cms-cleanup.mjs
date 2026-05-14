@@ -14,6 +14,8 @@ import { readFileSync } from "fs";
 import { resolve, join, dirname } from "path";
 import { fileURLToPath } from "url";
 
+import { seedDocs } from "./seed-cms-chrome.data.mjs";
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 
@@ -228,8 +230,49 @@ async function publishAllDrafts() {
   console.log(`  ✓ published ${published}/${drafts.length} draft(s)`);
 }
 
+// Singleton types to hard-reset from the canonical seed (these are chrome,
+// not editor content). tourCard is a collection — never force-reset those.
+const FORCE_RESEED_TYPES = new Set([
+  "navSection",
+  "footerSection",
+  "announcementTicker",
+  "heroSection",
+  "tourIndex",
+  "homepageCircuitSection",
+  "territorySection",
+  "contactSection",
+  "circuitPage",
+  "circuitEventPage",
+  "fieldNotesPage",
+  "fieldNotePostPage",
+  "aboutPage",
+]);
+
+async function forceReseedChromeSingletons() {
+  let resetCount = 0;
+  for (const doc of seedDocs) {
+    if (!FORCE_RESEED_TYPES.has(doc._type)) continue;
+    // createOrReplace wipes any stale orphan fields AND overwrites partial data
+    // with the canonical seed values. Preserve picker arrays the migration
+    // already populated on this run by merging from current state.
+    const current = await client.getDocument(doc._id);
+    const preserved = {};
+    if (current) {
+      // Keep curated reference arrays the editor may have ordered.
+      for (const k of ["featuredEvents", "events", "posts", "featuredEvent", "featuredPost"]) {
+        if (current[k] !== undefined) preserved[k] = current[k];
+      }
+    }
+    await client.createOrReplace({ ...doc, ...preserved });
+    resetCount += 1;
+    console.log(`  ✓ force-reseeded ${doc._type}/${doc._id}`);
+  }
+  console.log(`  ✓ force-reseeded ${resetCount} chrome singleton(s)`);
+}
+
 async function main() {
   await publishAllDrafts();
+  await forceReseedChromeSingletons();
   await cleanTerritory();
   await fillTourIndex();
   await ensureHomepageCircuitSingleton();
