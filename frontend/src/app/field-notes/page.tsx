@@ -8,7 +8,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { client } from "@/lib/sanity/client";
 import { fieldNotesQuery, fieldNotesPageQuery } from "@/lib/sanity/queries";
-import { IllustratedPlate, PLATE_TYPES } from "@/components/IllustratedPlate";
+import { IllustratedPlate, plateForSlug } from "@/components/IllustratedPlate";
 
 type FieldNotesPageData = {
   eyebrow?: string;
@@ -348,7 +348,7 @@ function FeaturedNote({
   readLabel: string;
 }) {
   const track = categoryToTrack(note.category);
-  const plateType = PLATE_TYPES[artIdx % PLATE_TYPES.length];
+  const plateType = plateForSlug(note.slug);
   return (
     <section className="fn-featured-section" aria-labelledby="fn-featured-title">
       <div className="fn-featured-inner">
@@ -395,7 +395,7 @@ function NoteCard({
   readLabel: string;
 }) {
   const track = categoryToTrack(note.category);
-  const plateType = PLATE_TYPES[artIdx % PLATE_TYPES.length];
+  const plateType = plateForSlug(note.slug);
   return (
     <a
       href={`/field-notes/${note.slug}`}

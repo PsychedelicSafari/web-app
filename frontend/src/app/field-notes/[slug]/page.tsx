@@ -1,5 +1,5 @@
 // Field Notes article slug page — ported from pages/FieldNotes/article/index.html in the Claude Design bundle.
-// Sections: HeroArt → art-header → TL;DR block → art-body → Related notes → Footer
+// Sections: hero plate, art-header, TL;DR block, art-body, Related notes, Footer.
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -15,6 +15,7 @@ import {
   fieldNotePostPageQuery,
 } from "@/lib/sanity/queries";
 import { FieldNotePortableText } from "@/components/field-notes/FieldNotePortableText";
+import { IllustratedPlate, plateForSlug } from "@/components/IllustratedPlate";
 
 type SanityNote = {
   _id: string;
@@ -96,123 +97,6 @@ export async function generateMetadata({
   };
 }
 
-// ── Article hero art — Tankwa Karoo night, integration rings ─────────────────
-const STARS = [
-  { cx: 82, cy: 38, r: 1.1 },
-  { cx: 198, cy: 22, r: 0.8 },
-  { cx: 314, cy: 55, r: 1.3 },
-  { cx: 445, cy: 30, r: 0.9 },
-  { cx: 572, cy: 48, r: 1.0 },
-  { cx: 680, cy: 18, r: 0.7 },
-  { cx: 790, cy: 44, r: 1.2 },
-  { cx: 920, cy: 28, r: 0.9 },
-  { cx: 1050, cy: 52, r: 1.1 },
-  { cx: 1170, cy: 35, r: 0.8 },
-  { cx: 1305, cy: 58, r: 1.0 },
-  { cx: 1398, cy: 24, r: 0.7 },
-  { cx: 140, cy: 75, r: 0.8 },
-  { cx: 268, cy: 90, r: 1.1 },
-  { cx: 410, cy: 68, r: 0.9 },
-  { cx: 540, cy: 82, r: 0.7 },
-  { cx: 660, cy: 72, r: 1.2 },
-  { cx: 810, cy: 88, r: 0.8 },
-  { cx: 950, cy: 74, r: 1.0 },
-  { cx: 1090, cy: 90, r: 0.9 },
-  { cx: 1240, cy: 64, r: 1.1 },
-  { cx: 1360, cy: 80, r: 0.8 },
-  { cx: 58, cy: 108, r: 0.7 },
-  { cx: 380, cy: 115, r: 1.0 },
-  { cx: 710, cy: 100, r: 0.8 },
-  { cx: 1040, cy: 112, r: 0.9 },
-  { cx: 1330, cy: 104, r: 0.7 },
-  { cx: 230, cy: 130, r: 0.6 },
-  { cx: 500, cy: 125, r: 0.9 },
-  { cx: 760, cy: 135, r: 0.7 },
-  { cx: 1000, cy: 128, r: 1.0 },
-  { cx: 1260, cy: 118, r: 0.6 },
-  { cx: 160, cy: 155, r: 0.5 },
-  { cx: 440, cy: 148, r: 0.7 },
-  { cx: 700, cy: 162, r: 0.6 },
-];
-const RINGS = [30, 68, 118, 184, 268, 372, 500];
-
-function HeroArt() {
-  return (
-    <svg
-      className="art-hero-svg"
-      viewBox="0 0 1440 520"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#080416" />
-          <stop offset="30%" stopColor="#2e0d52" />
-          <stop offset="60%" stopColor="#6e1852" />
-          <stop offset="80%" stopColor="#b83258" />
-          <stop offset="100%" stopColor="#e06040" />
-        </linearGradient>
-        <radialGradient id="hGlow" cx="50%" cy="68%" r="42%">
-          <stop offset="0%" stopColor="#ff7a2a" stopOpacity="0.7" />
-          <stop offset="45%" stopColor="#ff3e7f" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#6a2cb5" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="hFire" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ffc94a" stopOpacity="1" />
-          <stop offset="60%" stopColor="#ff7a2a" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#ff3e7f" stopOpacity="0" />
-        </radialGradient>
-        <filter id="hBlur">
-          <feGaussianBlur stdDeviation="14" />
-        </filter>
-      </defs>
-      <rect width="1440" height="520" fill="url(#hSky)" />
-      {STARS.map((s, i) => (
-        <circle key={i} cx={s.cx} cy={s.cy} r={s.r} fill="#fff" opacity={0.45 + (i % 4) * 0.12} />
-      ))}
-      <ellipse cx="720" cy="350" rx="580" ry="260" fill="url(#hGlow)" opacity="0.9" />
-      <ellipse
-        cx="720"
-        cy="346"
-        rx="160"
-        ry="80"
-        fill="#ff3e7f"
-        opacity="0.12"
-        filter="url(#hBlur)"
-      />
-      {RINGS.map((r, i) => (
-        <circle
-          key={r}
-          cx="720"
-          cy="346"
-          r={r}
-          fill="none"
-          stroke={i % 2 === 0 ? "#ff3e7f" : "#24e6d0"}
-          strokeWidth={Math.max(0.3, 0.85 - i * 0.1)}
-          opacity={Math.max(0.06, 0.42 - i * 0.056)}
-        />
-      ))}
-      <path
-        d="M0 348 Q240 340 480 345 Q720 350 960 342 Q1200 336 1440 346 L1440 520 L0 520Z"
-        fill="#5c1e10"
-      />
-      <path
-        d="M0 360 Q360 354 720 358 Q1080 362 1440 355 L1440 520 L0 520Z"
-        fill="#3e1208"
-        opacity="0.8"
-      />
-      <path d="M604 347 L614 329 L624 347Z" fill="#200a04" opacity="0.9" />
-      <path d="M648 348 L655 335 L662 348Z" fill="#200a04" opacity="0.85" />
-      <path d="M755 345 L767 326 L779 345Z" fill="#200a04" opacity="0.9" />
-      <path d="M794 347 L800 337 L806 347Z" fill="#200a04" opacity="0.8" />
-      <path d="M836 346 L844 330 L852 346Z" fill="#200a04" opacity="0.75" />
-      <ellipse cx="720" cy="348" rx="36" ry="16" fill="url(#hFire)" opacity="0.95" />
-      <circle cx="720" cy="344" r="5.5" fill="#ffc94a" opacity="0.98" />
-      <circle cx="720" cy="344" r="2.5" fill="#fff" opacity="0.9" />
-    </svg>
-  );
-}
-
 const PILL_TRACK_MAP: Record<string, string> = {
   "On-playa": "fn-pill fn-pill-on-playa",
   Integration: "fn-pill fn-pill-integration",
@@ -241,7 +125,7 @@ const slugCss = `
   min-height: 280px;
   overflow: hidden;
 }
-.art-hero-svg { width: 100%; height: 100%; display: block; }
+.art-hero svg { width: 100%; height: 100%; display: block; }
 .art-hero-fade {
   position: absolute;
   bottom: 0; left: 0; right: 0;
@@ -435,9 +319,13 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
       <style>{slugCss}</style>
       <Nav />
       <main id="top">
-        {/* 1. Hero art */}
+        {/* 1. Hero art. Uses the same plate as the field-notes index card. */}
         <div className="art-hero">
-          <HeroArt />
+          <IllustratedPlate
+            type={plateForSlug(note.slug)}
+            idx={0}
+            preserveAspectRatio="xMidYMid slice"
+          />
           <div className="art-hero-fade" aria-hidden="true" />
         </div>
 
