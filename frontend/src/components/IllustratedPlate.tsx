@@ -6,13 +6,37 @@
 export const PLATE_TYPES = ["desert", "forest", "night", "peninsula", "fullday", "dawn"] as const;
 export type PlateType = (typeof PLATE_TYPES)[number];
 
-export function IllustratedPlate({ type, idx }: { type: PlateType; idx: number }) {
+// Deterministic plate selection from a slug. Used so a field note (or any
+// slugged entity) renders the same plate on its index card and on its detail
+// page hero, regardless of display order.
+export function plateForSlug(slug: string): PlateType {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i += 1) {
+    hash = (hash * 31 + slug.charCodeAt(i)) | 0;
+  }
+  return PLATE_TYPES[Math.abs(hash) % PLATE_TYPES.length];
+}
+
+export function IllustratedPlate({
+  type,
+  idx,
+  preserveAspectRatio,
+}: {
+  type: PlateType;
+  idx: number;
+  preserveAspectRatio?: string;
+}) {
   const g = `ipg${idx}`;
   const p = `ipp${idx}`;
 
   if (type === "desert")
     return (
-      <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg
+        viewBox="0 0 160 90"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        preserveAspectRatio={preserveAspectRatio}
+      >
         <defs>
           <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#120805" />
@@ -44,7 +68,12 @@ export function IllustratedPlate({ type, idx }: { type: PlateType; idx: number }
 
   if (type === "forest")
     return (
-      <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg
+        viewBox="0 0 160 90"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        preserveAspectRatio={preserveAspectRatio}
+      >
         <defs>
           <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#030e08" />
@@ -72,7 +101,12 @@ export function IllustratedPlate({ type, idx }: { type: PlateType; idx: number }
 
   if (type === "night")
     return (
-      <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg
+        viewBox="0 0 160 90"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        preserveAspectRatio={preserveAspectRatio}
+      >
         <defs>
           <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#02010e" />
@@ -102,7 +136,12 @@ export function IllustratedPlate({ type, idx }: { type: PlateType; idx: number }
 
   if (type === "peninsula")
     return (
-      <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg
+        viewBox="0 0 160 90"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        preserveAspectRatio={preserveAspectRatio}
+      >
         <defs>
           <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#020d18" />
@@ -132,7 +171,12 @@ export function IllustratedPlate({ type, idx }: { type: PlateType; idx: number }
 
   if (type === "fullday")
     return (
-      <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg
+        viewBox="0 0 160 90"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        preserveAspectRatio={preserveAspectRatio}
+      >
         <defs>
           <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#081206" />
@@ -158,7 +202,12 @@ export function IllustratedPlate({ type, idx }: { type: PlateType; idx: number }
   /* dawn */
   const rays = [-44, -33, -22, -11, 0, 11, 22, 33, 44];
   return (
-    <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 160 90"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      preserveAspectRatio={preserveAspectRatio}
+    >
       <defs>
         <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#08040f" />
