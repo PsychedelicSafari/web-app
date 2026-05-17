@@ -1,26 +1,16 @@
-"use client";
-
-import { useState } from "react";
-import { RowsPhotoAlbum } from "react-photo-album";
-import "react-photo-album/rows.css";
-import Lightbox from "yet-another-react-lightbox";
-import Captions from "yet-another-react-lightbox/plugins/captions";
-import Zoom from "yet-another-react-lightbox/plugins/zoom";
-import "yet-another-react-lightbox/styles.css";
-import "yet-another-react-lightbox/plugins/captions.css";
+import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { GalleryClient, type GalleryPhoto } from "./GalleryClient";
 import styles from "./page.module.css";
 
-type Photo = {
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-  title: string;
+export const metadata: Metadata = {
+  title: "Gallery · Psychedelic Safari",
+  description:
+    "Cape Town through the lens of the work. Photography from the Western Cape, 2024 to 2026.",
 };
 
-const PHOTOS: Photo[] = [
+const PHOTOS: GalleryPhoto[] = [
   {
     src: "/images/gallery/kesh-photo-040.jpg",
     width: 2048,
@@ -283,8 +273,6 @@ const PHOTOS: Photo[] = [
 ];
 
 export default function GalleryPage() {
-  const [index, setIndex] = useState(-1);
-
   return (
     <>
       <Nav />
@@ -307,12 +295,7 @@ export default function GalleryPage() {
             </p>
           </div>
 
-          <RowsPhotoAlbum
-            photos={PHOTOS}
-            targetRowHeight={280}
-            spacing={10}
-            onClick={({ index: i }) => setIndex(i)}
-          />
+          <GalleryClient photos={PHOTOS} />
 
           <p className={styles.footnote}>
             Photography shared with permission. The Western Cape through Kshetra's lens.
@@ -320,14 +303,6 @@ export default function GalleryPage() {
         </section>
       </main>
       <Footer />
-
-      <Lightbox
-        open={index >= 0}
-        index={index}
-        close={() => setIndex(-1)}
-        slides={PHOTOS}
-        plugins={[Captions, Zoom]}
-      />
     </>
   );
 }
