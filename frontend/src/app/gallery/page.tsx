@@ -31,6 +31,11 @@ const ITEMS: Item[] = [
     span: "wide",
   },
   {
+    src: "/images/gallery/dalle-safari-protea-table-mountain.webp",
+    label: "Psychedelic safari, Table Mountain",
+    span: "sqLg",
+  },
+  {
     src: "/images/gallery/kesh-photo-008.jpg",
     label: "Spring wildflower, Karoo light",
     span: "tall",
@@ -102,14 +107,9 @@ const ITEMS: Item[] = [
   { src: "/images/gallery/kesh-photo-114.jpg", label: "The Bedford in the trees", span: "sqLg" },
   { src: "/images/gallery/kesh-photo-115.jpg", label: "Red kloof descent", span: "tall" },
   {
-    src: "/images/gallery/dalle-safari-protea-table-mountain.webp",
-    label: "Psychedelic safari, Table Mountain",
-    span: "wide",
-  },
-  {
     src: "/images/gallery/dalle-safari-baboons-protea.webp",
     label: "Protea, baboons, the Micra",
-    span: "sqLg",
+    span: "wide",
   },
 ];
 

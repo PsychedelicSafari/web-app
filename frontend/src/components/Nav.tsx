@@ -22,6 +22,7 @@ const DEFAULTS = {
     { label: "Tours", href: "/#tours" },
     { label: "The Circuit", href: "/the-circuit" },
     { label: "Field Notes", href: "/field-notes" },
+    { label: "Gallery", href: "/gallery" },
     { label: "About", href: "/about" },
   ] satisfies NavLink[],
   ctaLabel: "Enquire",
@@ -37,12 +38,22 @@ export async function Nav() {
     client.fetch<TickerData | null>(announcementTickerQuery).catch(() => null),
   ]);
 
+  const baseLinks = nav?.navLinks?.length ? nav.navLinks : DEFAULTS.navLinks;
+  const galleryLink: NavLink = { label: "Gallery", href: "/gallery" };
+  const hasGallery = baseLinks.some((l) => l.href === "/gallery");
+  const aboutIdx = baseLinks.findIndex((l) => l.href === "/about");
+  const mergedLinks = hasGallery
+    ? baseLinks
+    : aboutIdx >= 0
+      ? [...baseLinks.slice(0, aboutIdx), galleryLink, ...baseLinks.slice(aboutIdx)]
+      : [...baseLinks, galleryLink];
+
   return (
     <NavClient
       brandWordPrimary={nav?.brandWordPrimary?.trim() || DEFAULTS.brandWordPrimary}
       brandWordItalic={nav?.brandWordItalic?.trim() || DEFAULTS.brandWordItalic}
       brandAriaLabel={nav?.brandAriaLabel?.trim() || DEFAULTS.brandAriaLabel}
-      navLinks={nav?.navLinks?.length ? nav.navLinks : DEFAULTS.navLinks}
+      navLinks={mergedLinks}
       ctaLabel={nav?.ctaLabel?.trim() || DEFAULTS.ctaLabel}
       ctaHref={nav?.ctaHref?.trim() || DEFAULTS.ctaHref}
       mobileMenuLabel={nav?.mobileMenuLabel?.trim() || DEFAULTS.mobileMenuLabel}
