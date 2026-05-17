@@ -152,7 +152,7 @@ export default function GalleryPage() {
           </div>
 
           <div className={styles.mosaic}>
-            {ITEMS.map((it) => (
+            {ITEMS.map((it, i) => (
               <button
                 key={it.src}
                 type="button"
@@ -160,7 +160,13 @@ export default function GalleryPage() {
                 onClick={() => setOpen(it)}
                 aria-label={`View photo: ${it.label}`}
               >
-                <div className={styles.cellImg} style={{ backgroundImage: `url(${it.src})` }} />
+                <img
+                  className={styles.cellImg}
+                  src={it.src}
+                  alt={it.label}
+                  loading={i < 4 ? "eager" : "lazy"}
+                  decoding="async"
+                />
                 <span className={styles.caption}>{it.label}</span>
               </button>
             ))}
