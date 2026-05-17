@@ -13,6 +13,8 @@ import { circuitEventType } from "./circuitEvent";
 import { fieldNotesPageType } from "./fieldNotesPage";
 import { fieldNotePostPageType } from "./fieldNotePostPage";
 import { fieldNoteType } from "./fieldNote";
+import { galleryPageType } from "./galleryPage";
+import { galleryPhotoType } from "./galleryPhoto";
 
 export const schemaTypes = [
   // Sitewide
@@ -36,4 +38,7 @@ export const schemaTypes = [
   fieldNotesPageType,
   fieldNotePostPageType,
   fieldNoteType,
+  // Gallery
+  galleryPageType,
+  galleryPhotoType,
 ];

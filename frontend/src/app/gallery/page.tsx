@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { client } from "@/lib/sanity/client";
+import { galleryPageQuery } from "@/lib/sanity/queries";
 import { GalleryClient, type GalleryPhoto } from "./GalleryClient";
 import styles from "./page.module.css";
 
@@ -8,6 +10,21 @@ export const metadata: Metadata = {
   title: "Gallery · Psychedelic Safari",
   description:
     "Cape Town through the lens of the work. Photography from the Western Cape, 2024 to 2026.",
+};
+
+type SanityGalleryPage = {
+  heroEyebrow?: string;
+  heroHeadline?: string;
+  heroLead?: string;
+  introHeading?: string;
+  introCaption?: string;
+  footnote?: string;
+  photos?: Array<{
+    _id: string;
+    alt: string;
+    caption?: string;
+    image: { url: string; width: number; height: number } | null;
+  }> | null;
 };
 
 const PHOTOS: GalleryPhoto[] = [
@@ -272,34 +289,52 @@ const PHOTOS: GalleryPhoto[] = [
   },
 ];
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const data = await client.fetch<SanityGalleryPage | null>(galleryPageQuery).catch(() => null);
+
+  const sanityPhotos: GalleryPhoto[] = (data?.photos ?? [])
+    .filter((p) => p.image && p.image.url && p.image.width && p.image.height)
+    .map((p) => ({
+      src: p.image!.url,
+      width: p.image!.width,
+      height: p.image!.height,
+      alt: p.alt,
+      title: p.caption || p.alt,
+    }));
+
+  const photos = sanityPhotos.length > 0 ? sanityPhotos : PHOTOS;
+
+  const eyebrow = data?.heroEyebrow || "◆ THE GROUND ◆";
+  const headline = data?.heroHeadline || "The mountain, the forest, the people.";
+  const lead =
+    data?.heroLead ||
+    "Cape Town through the lens of the work. Walks on Table Mountain, ceremony in the fynbos, the kloofs and beaches and quiet rooms where the practice actually happens. Photography from the past several seasons.";
+  const introHeading = data?.introHeading || "Western Cape, 2024 to 2026";
+  const introCaption =
+    data?.introCaption || "From Newlands Forest to Cape Point. Shared with Kshetra's permission.";
+  const footnote =
+    data?.footnote ||
+    "Photography shared with permission. The Western Cape through Kshetra's lens.";
+
   return (
     <>
       <Nav />
       <main className={styles.page}>
         <section className={styles.hero}>
-          <p className={styles.eyebrow}>◆ THE GROUND ◆</p>
-          <h1 className={styles.title}>The mountain, the forest, the people.</h1>
-          <p className={styles.lead}>
-            Cape Town through the lens of the work. Walks on Table Mountain, ceremony in the fynbos,
-            the kloofs and beaches and quiet rooms where the practice actually happens. Photography
-            from the past several seasons.
-          </p>
+          <p className={styles.eyebrow}>{eyebrow}</p>
+          <h1 className={styles.title}>{headline}</h1>
+          <p className={styles.lead}>{lead}</p>
         </section>
 
         <section className={styles.section}>
           <div className={styles.intro}>
-            <h2 className={styles.introHeading}>Western Cape, 2024 to 2026</h2>
-            <p className={styles.introCaption}>
-              From Newlands Forest to Cape Point. Shared with Kshetra's permission.
-            </p>
+            <h2 className={styles.introHeading}>{introHeading}</h2>
+            <p className={styles.introCaption}>{introCaption}</p>
           </div>
 
-          <GalleryClient photos={PHOTOS} />
+          <GalleryClient photos={photos} />
 
-          <p className={styles.footnote}>
-            Photography shared with permission. The Western Cape through Kshetra's lens.
-          </p>
+          <p className={styles.footnote}>{footnote}</p>
         </section>
       </main>
       <Footer />
