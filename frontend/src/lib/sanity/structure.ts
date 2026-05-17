@@ -161,4 +161,24 @@ export const structure: StructureResolver = (S) =>
                 .child(S.documentTypeList("fieldNote").title("Field Note Posts")),
             ]),
         ),
+      S.divider(),
+      S.listItem()
+        .title("Gallery")
+        .child(
+          S.list()
+            .title("Gallery")
+            .items([
+              S.listItem()
+                .title("Gallery Page (/gallery)")
+                .child(
+                  S.document()
+                    .title("Gallery Page")
+                    .schemaType("galleryPage")
+                    .documentId("galleryPage-singleton"),
+                ),
+              S.listItem()
+                .title("All Photos")
+                .child(S.documentTypeList("galleryPhoto").title("Gallery Photos")),
+            ]),
+        ),
     ]);

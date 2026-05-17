@@ -372,3 +372,23 @@ export const fieldNoteBySlugQuery = groq`*[_type == "fieldNote" && slug.current 
 export const fieldNoteSlugsQuery = groq`*[_type == "fieldNote" && status == "published"] {
   "slug": slug.current
 }`;
+
+// Gallery
+export const galleryPageQuery = groq`*[_type == "galleryPage" && _id == "galleryPage-singleton"][0] {
+  heroEyebrow,
+  heroHeadline,
+  heroLead,
+  introHeading,
+  introCaption,
+  footnote,
+  "photos": photos[]-> {
+    _id,
+    alt,
+    caption,
+    "image": image.asset-> {
+      url,
+      "width": metadata.dimensions.width,
+      "height": metadata.dimensions.height
+    }
+  }
+}`;
