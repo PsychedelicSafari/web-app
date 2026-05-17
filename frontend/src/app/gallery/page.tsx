@@ -101,6 +101,16 @@ const ITEMS: Item[] = [
   { src: "/images/gallery/kesh-photo-109.jpg", label: "Rainbow over Cape Point", span: "wide" },
   { src: "/images/gallery/kesh-photo-114.jpg", label: "The Bedford in the trees", span: "sqLg" },
   { src: "/images/gallery/kesh-photo-115.jpg", label: "Red kloof descent", span: "tall" },
+  {
+    src: "/images/gallery/dalle-safari-protea-table-mountain.webp",
+    label: "Psychedelic safari, Table Mountain",
+    span: "wide",
+  },
+  {
+    src: "/images/gallery/dalle-safari-baboons-protea.webp",
+    label: "Protea, baboons, the Micra",
+    span: "sqLg",
+  },
 ];
 
 export default function GalleryPage() {
