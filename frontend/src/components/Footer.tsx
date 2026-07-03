@@ -39,6 +39,8 @@ const DEFAULTS = {
     { label: "Tours", href: "#tours" },
     { label: "The Circuit", href: "/the-circuit" },
     { label: "Field Notes", href: "/field-notes" },
+    { label: "Gallery", href: "/gallery" },
+    { label: "About", href: "/about" },
     { label: "Territory", href: "#territory" },
     { label: "Register", href: "#register" },
   ] satisfies FooterLink[],
