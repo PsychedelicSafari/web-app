@@ -76,6 +76,10 @@ This creates `SOURCE`, `MESSAGE`, `GROUP_SIZE`, `TRACK` as text attributes (the 
 
 Required env vars: `BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_NOTIFY_FROM_EMAIL`, `BREVO_NOTIFY_FROM_NAME`, `BREVO_NOTIFY_TO` (comma-separated). Local dev reads from `.env.local`, Vercel reads from project env vars (all three targets).
 
+## Observability (PostHog + Sentry)
+
+PostHog handles product analytics. Browser events proxy through the same-origin `/ingest` path (rewrites in `next.config.ts`) so they survive ad blockers without extra hosts. AI crawlers don't run JS, so an edge middleware also logs bot fetches into the same project. Sentry captures errors, traces, and session replay, and a client-side noise filter drops extension and crawler junk that isn't our code. Source maps only upload when `SENTRY_AUTH_TOKEN` is set at build; without it the build still succeeds and just skips the upload. Env vars (`NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`) live in Vercel across all three targets and in GitHub Actions secrets. See `frontend/.env.example` for placeholders.
+
 ## App invariants
 
 _Fill in with one-liners a new engineer would be surprised by; e.g., "all routes are statically generated", "provider data is not fetched at request time", "SEO meta lives in X not Y"._
