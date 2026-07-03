@@ -38,7 +38,7 @@ npm run test:e2e           # playwright test
 
 ## Deployment
 
-Vercel project `web-app` ([dashboard](https://vercel.com/david-foxpowells-projects/web-app)). Push to `main` triggers a production deploy; PRs get preview URLs. No GitHub Actions deploy step. DNS managed in [`psychadelics-ai/aws-shared-config:dns.tf`](https://github.com/psychadelics-ai/aws-shared-config/blob/main/dns.tf).
+Vercel project `web-app` ([dashboard](https://vercel.com/psychedelic-safari/web-app)). Push to `main` triggers a production deploy; PRs get preview URLs. No GitHub Actions deploy step. DNS managed in [`psychadelics-ai/aws-shared-config:dns.tf`](https://github.com/psychadelics-ai/aws-shared-config/blob/main/dns.tf).
 
 ## Style Rules (universal)
 
