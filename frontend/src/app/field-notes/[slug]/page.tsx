@@ -141,6 +141,18 @@ const slugCss = `
   position: relative;
   z-index: 3;
 }
+.art-back-link {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--fg-3);
+  text-decoration: none;
+  margin: 0 0 18px;
+  transition: color 0.15s;
+}
+.art-back-link:hover { color: var(--neon-pink); }
 .art-category {
   display: block;
   font-family: var(--font-ui);
@@ -331,6 +343,9 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
 
         {/* 2. Article header */}
         <div className="art-header">
+          <a href="/field-notes" className="art-back-link">
+            ← Field Notes
+          </a>
           <span className="art-category">{note.category}</span>
           <h1 className="art-h1">{note.title}</h1>
           {note.subtitle && <p className="art-excerpt">{note.subtitle}</p>}
