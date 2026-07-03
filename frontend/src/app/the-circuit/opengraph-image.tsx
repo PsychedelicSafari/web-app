@@ -1,22 +1,10 @@
 import { ImageResponse } from "next/og";
+import { loadSyneFont } from "../_fonts/load-font";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
   "The Circuit – Festivals, Retreats, Ceremonies & Sacred Sites | Psychedelic Safari";
-
-async function loadSyneFont() {
-  try {
-    const css = await fetch("https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap", {
-      headers: { "User-Agent": "Mozilla/5.0" },
-    }).then((r) => r.text());
-    const url = css.match(/src: url\((.+?)\) format/)?.[1];
-    if (!url) throw new Error("Font URL not found");
-    return fetch(url).then((r) => r.arrayBuffer());
-  } catch {
-    return null;
-  }
-}
 
 // Pre-computed star field for satori compatibility
 const STARS = Array.from({ length: 38 }, (_, i) => ({
@@ -27,10 +15,7 @@ const STARS = Array.from({ length: 38 }, (_, i) => ({
 }));
 
 export default async function Image() {
-  const fontData = await loadSyneFont();
-  const fonts = fontData
-    ? [{ name: "Syne", data: fontData, weight: 800 as const, style: "normal" as const }]
-    : [];
+  const fonts = await loadSyneFont();
 
   return new ImageResponse(
     <div
@@ -108,7 +93,7 @@ export default async function Image() {
         >
           <div
             style={{
-              fontFamily: fontData ? "Syne" : "sans-serif",
+              fontFamily: "Syne",
               fontWeight: 800,
               fontSize: "11px",
               letterSpacing: "6px",
@@ -126,7 +111,7 @@ export default async function Image() {
 
           <div
             style={{
-              fontFamily: fontData ? "Syne" : "serif",
+              fontFamily: "Syne",
               fontWeight: 800,
               fontSize: "80px",
               lineHeight: "0.92",
@@ -165,7 +150,7 @@ export default async function Image() {
                   background: "rgba(245,242,233,0.15)",
                   border: "1px solid rgba(245,242,233,0.4)",
                   color: "#f5f2e9",
-                  fontFamily: fontData ? "Syne" : "sans-serif",
+                  fontFamily: "Syne",
                   fontWeight: 800,
                   fontSize: "9px",
                   letterSpacing: "3px",
@@ -265,7 +250,7 @@ export default async function Image() {
             >
               <div
                 style={{
-                  fontFamily: fontData ? "Syne" : "sans-serif",
+                  fontFamily: "Syne",
                   fontWeight: 800,
                   fontSize: "9px",
                   letterSpacing: "4px",
@@ -295,7 +280,7 @@ export default async function Image() {
           style={{
             background: "#ffc94a",
             color: "#1a1917",
-            fontFamily: fontData ? "Syne" : "sans-serif",
+            fontFamily: "Syne",
             fontWeight: 800,
             fontSize: "9px",
             letterSpacing: "4px",
