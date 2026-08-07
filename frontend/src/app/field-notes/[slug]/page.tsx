@@ -14,8 +14,11 @@ import {
   fieldNotesQuery,
   fieldNotePostPageQuery,
 } from "@/lib/sanity/queries";
+import {
+  FieldNoteArtwork,
+  fieldNoteArtworkForSlug,
+} from "@/components/field-notes/FieldNoteArtwork";
 import { FieldNotePortableText } from "@/components/field-notes/FieldNotePortableText";
-import { IllustratedPlate, plateForSlug } from "@/components/IllustratedPlate";
 
 type SanityNote = {
   _id: string;
@@ -85,6 +88,7 @@ export async function generateMetadata({
   ]);
   if (!note) return {};
   const suffix = layout?.metaTitleSuffix?.trim() || LAYOUT_DEFAULTS.metaTitleSuffix;
+  const artwork = fieldNoteArtworkForSlug(note.slug);
   return {
     title: `${note.title}${suffix}`,
     description: note.subtitle ?? note.seo?.description,
@@ -92,6 +96,7 @@ export async function generateMetadata({
       title: note.title,
       description: note.subtitle ?? note.seo?.description,
       type: "article",
+      images: artwork ? [{ url: artwork.src, alt: artwork.alt }] : undefined,
     },
     alternates: { canonical: `/field-notes/${note.slug}` },
   };
@@ -111,6 +116,7 @@ function categoryToTrack(category: string): string {
     preparation: "Preparation",
     "on-playa": "On-playa",
     festivals: "On-playa",
+    "the circuit": "On-playa",
     "sacred-sites": "Territory",
     "plant-medicine": "Integration",
   };
@@ -125,7 +131,14 @@ const slugCss = `
   min-height: 280px;
   overflow: hidden;
 }
-.art-hero svg { width: 100%; height: 100%; display: block; }
+.art-hero svg,
+.art-hero .field-note-artwork-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
 .art-hero-fade {
   position: absolute;
   bottom: 0; left: 0; right: 0;
@@ -331,11 +344,13 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
       <style>{slugCss}</style>
       <Nav />
       <main id="top">
-        {/* 1. Hero art. Uses the same plate as the field-notes index card. */}
+        {/* 1. Hero art. Uses the same artwork as the field-notes index card. */}
         <div className="art-hero">
-          <IllustratedPlate
-            type={plateForSlug(note.slug)}
+          <FieldNoteArtwork
+            slug={note.slug}
             idx={0}
+            priority
+            sizes="100vw"
             preserveAspectRatio="xMidYMid slice"
           />
           <div className="art-hero-fade" aria-hidden="true" />
