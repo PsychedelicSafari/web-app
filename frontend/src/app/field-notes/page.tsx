@@ -6,9 +6,9 @@ import type { Metadata } from "next";
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { FieldNoteArtwork } from "@/components/field-notes/FieldNoteArtwork";
 import { client } from "@/lib/sanity/client";
 import { fieldNotesQuery, fieldNotesPageQuery } from "@/lib/sanity/queries";
-import { IllustratedPlate, plateForSlug } from "@/components/IllustratedPlate";
 
 type FieldNotesPageData = {
   eyebrow?: string;
@@ -76,6 +76,7 @@ function categoryToTrack(category: string): string {
     preparation: "Preparation",
     "on-playa": "On-playa",
     festivals: "On-playa",
+    "the circuit": "On-playa",
     "sacred-sites": "Territory",
     "plant-medicine": "Integration",
   };
@@ -150,7 +151,8 @@ const fnCss = `
   flex-shrink: 0;
   line-height: 0;
 }
-.fn-art-plate svg { display: block; width: 100%; height: auto; }
+.fn-art-plate svg,
+.fn-art-plate .field-note-artwork-image { display: block; width: 100%; height: auto; }
 .fn-art-plate::after {
   content: "";
   position: absolute; inset: 0;
@@ -348,7 +350,6 @@ function FeaturedNote({
   readLabel: string;
 }) {
   const track = categoryToTrack(note.category);
-  const plateType = plateForSlug(note.slug);
   return (
     <section className="fn-featured-section" aria-labelledby="fn-featured-title">
       <div className="fn-featured-inner">
@@ -359,7 +360,12 @@ function FeaturedNote({
           style={{ textDecoration: "none", color: "inherit" }}
         >
           <div className="fn-art-plate">
-            <IllustratedPlate type={plateType} idx={artIdx} />
+            <FieldNoteArtwork
+              slug={note.slug}
+              idx={artIdx}
+              priority
+              sizes="(max-width: 1184px) 100vw, 1184px"
+            />
           </div>
           <div className="fn-featured-body">
             <p className="fn-card-issue">{note.category.toUpperCase()}</p>
@@ -395,7 +401,6 @@ function NoteCard({
   readLabel: string;
 }) {
   const track = categoryToTrack(note.category);
-  const plateType = plateForSlug(note.slug);
   return (
     <a
       href={`/field-notes/${note.slug}`}
@@ -404,7 +409,7 @@ function NoteCard({
       aria-label={note.title}
     >
       <div className="fn-art-plate">
-        <IllustratedPlate type={plateType} idx={artIdx} />
+        <FieldNoteArtwork slug={note.slug} idx={artIdx} sizes="(max-width: 720px) 100vw, 50vw" />
       </div>
       <div className="fn-card-body">
         <p className="fn-card-issue">{note.category.toUpperCase()}</p>
@@ -430,7 +435,8 @@ export default async function FieldNotesPage() {
   const safeNotesAll = (notes ?? []).filter(
     (n): n is SanityFieldNote => n !== null && n !== undefined,
   );
-  const safeNotes = curated.length > 0 ? curated : safeNotesAll;
+  const curatedIds = new Set(curated.map((note) => note._id));
+  const safeNotes = [...curated, ...safeNotesAll.filter((note) => !curatedIds.has(note._id))];
 
   // Honor the explicit "Featured Field Note" reference if set, else fall back to newest.
   const pinnedFeaturedId = pageData?.featuredPost?._id ?? null;
