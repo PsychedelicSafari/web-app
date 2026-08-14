@@ -28,6 +28,7 @@ export type TourCardData = {
   _id: string;
   label?: string;
   name?: string;
+  slug?: string;
   tagline?: string;
   meta?: string;
   price?: string;

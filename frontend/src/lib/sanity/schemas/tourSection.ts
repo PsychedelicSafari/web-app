@@ -114,6 +114,15 @@ export const tourCardType = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "slug",
+      title: "Anchor Slug",
+      type: "slug",
+      description:
+        "Used as the on-page anchor id so index rows can link straight to this card (e.g. #inner-compass).",
+      options: { source: "name" },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: "tagline",
       title: "Tagline",
       type: "text",

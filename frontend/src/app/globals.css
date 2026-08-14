@@ -1345,6 +1345,7 @@ button:focus-visible {
   display: grid;
   grid-template-columns: 42% 58%;
   overflow: hidden;
+  scroll-margin-top: 96px;
 }
 .tour-card:nth-child(3n + 1) {
   box-shadow: var(--shadow-hard-pink);
