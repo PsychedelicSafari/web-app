@@ -206,7 +206,7 @@ export function FeatureCards({
               const art: "forest" | "peninsula" | "fullday" = c.art ?? "forest";
               const ctaHref = c.ctaHref ?? "/#register";
               return (
-                <article key={c._id} className="tour-card">
+                <article key={c._id} id={c.slug} className="tour-card">
                   <div className="tour-photo">
                     <div
                       className="tour-grad"

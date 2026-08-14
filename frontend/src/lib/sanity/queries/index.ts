@@ -70,6 +70,7 @@ export const tourCardsQuery = groq`*[_type == "tourCard"] | order(coalesce(order
   _id,
   label,
   name,
+  "slug": slug.current,
   tagline,
   meta,
   price,
