@@ -4,6 +4,17 @@ Curated psychedelic wellness tourism in South Africa. Small-group retreats with 
 
 Live at: https://psychedelicsafari.guide (point DNS at the ALB after Terraform + ACM validation)
 
+## Where this repo lives
+
+This repo is public on purpose. Vercel only checks the commit author on private
+repos, so a private repo here would block every push from anyone who is not the
+Vercel account owner. Public means both of us can push and it just deploys, with
+previews, at no cost.
+
+The app code is public. The research, context and notes are not. Those live in
+the private `PsychedelicSafari/geothrive` repo, which clones this one into
+`apps/safari`. Work on the app here. Nothing sensitive belongs in this repo.
+
 ## Repo layout
 
 - **`frontend/`** - Next.js app (install and run commands from here)
@@ -42,7 +53,7 @@ bun run build
 
 ## Deployment
 
-This app deploys to **Vercel** ([david-foxpowells-projects](https://vercel.com/david-foxpowells-projects)). Push to `main` triggers a production deploy; every PR gets a preview URL. No GitHub Actions deploy step is needed — Vercel reads from GitHub directly.
+This app deploys to **Vercel**, project `web-app` in the `psychedelic-safari` team. Push to `main` triggers a production deploy, and every PR gets a preview URL. No GitHub Actions deploy step is needed — Vercel reads from GitHub directly.
 
 DNS for `psychedelicsafari.guide` (apex + www) is managed in [`psychadelics-ai/aws-shared-config`](https://github.com/psychadelics-ai/aws-shared-config) via Terraform's `cloudflare-zone-dns` module. Apex points at Vercel (`A 76.76.21.21`); cert is auto-provisioned by Vercel.
 
