@@ -10,6 +10,7 @@ import {
   circuitEventsQuery,
   circuitEventPageQuery,
 } from "@/lib/sanity/queries";
+import { liveHref } from "@/lib/retired-contacts";
 
 type Inclusion = { label: string; description: string };
 
@@ -577,7 +578,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
   const ctaHeading = layout?.ctaHeading?.trim() || LAYOUT_DEFAULTS.ctaHeading;
   const ctaSub = layout?.ctaSub?.trim() || LAYOUT_DEFAULTS.ctaSub;
   const ctaPrimaryLabel = layout?.ctaPrimaryLabel?.trim() || LAYOUT_DEFAULTS.ctaPrimaryLabel;
-  const ctaPrimaryHref = layout?.ctaPrimaryHref?.trim() || LAYOUT_DEFAULTS.ctaPrimaryHref;
+  const ctaPrimaryHref = liveHref(layout?.ctaPrimaryHref, LAYOUT_DEFAULTS.ctaPrimaryHref);
   const ctaWhatsappLabel = layout?.ctaWhatsappLabel?.trim() || LAYOUT_DEFAULTS.ctaWhatsappLabel;
   const ctaWhatsappHref = layout?.ctaWhatsappHref?.trim() || LAYOUT_DEFAULTS.ctaWhatsappHref;
   const relatedHeading = layout?.relatedHeading?.trim() || LAYOUT_DEFAULTS.relatedHeading;
