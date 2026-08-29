@@ -36,7 +36,7 @@ export const seedDocs = [
     contactLabel: "Reach us",
     whatsappLabel: "WhatsApp · +27 79 523 6855",
     whatsappHref: "https://wa.me/27795236855",
-    email: "kshetra@psychedelicsafari.guide",
+    email: "",
     addressHref: "https://www.panoramaguesthouse.com/",
     addressLine1: "10 Orchard Heights, Newlands",
     addressLine2: "Cape Town, ZA",
@@ -94,7 +94,7 @@ export const seedDocs = [
     ctaSub:
       "Screening is the first step. Send an enquiry and we'll follow up within 24 hours — WhatsApp preferred.",
     ctaPrimaryLabel: "Send enquiry",
-    ctaPrimaryHref: "mailto:kshetra@psychedelicsafari.guide",
+    ctaPrimaryHref: "/#register",
     ctaWhatsappLabel: "Plan on WhatsApp",
     ctaWhatsappHref: "https://wa.me/27795236855",
     relatedHeading: "Also on the circuit.",

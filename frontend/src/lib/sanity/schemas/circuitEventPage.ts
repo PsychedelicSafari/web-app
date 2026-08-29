@@ -86,7 +86,7 @@ export const circuitEventPageType = defineType({
       title: "Primary Button Link",
       type: "string",
       group: "cta",
-      initialValue: "mailto:kshetra@psychedelicsafari.guide",
+      initialValue: "/#register",
     }),
     defineField({
       name: "ctaWhatsappLabel",
