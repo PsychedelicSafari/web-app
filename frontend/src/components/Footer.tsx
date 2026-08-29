@@ -1,6 +1,7 @@
 import { client } from "@/lib/sanity/client";
 import { footerSectionQuery } from "@/lib/sanity/queries";
 import { FooterClient, type FooterLink } from "@/components/FooterClient";
+import { liveEmail } from "@/lib/retired-contacts";
 
 type FooterData = {
   brandWordPrimary?: string;
@@ -47,7 +48,7 @@ const DEFAULTS = {
   contactLabel: "Reach us",
   whatsappLabel: "WhatsApp · +27 79 523 6855",
   whatsappHref: "https://wa.me/27795236855",
-  email: "kshetra@psychedelicsafari.guide",
+  email: "",
   addressHref: "https://www.panoramaguesthouse.com/",
   addressLine1: "10 Orchard Heights, Newlands",
   addressLine2: "Cape Town, ZA",
@@ -80,7 +81,7 @@ export async function Footer() {
       contactLabel={data?.contactLabel?.trim() || DEFAULTS.contactLabel}
       whatsappLabel={data?.whatsappLabel?.trim() || DEFAULTS.whatsappLabel}
       whatsappHref={data?.whatsappHref?.trim() || DEFAULTS.whatsappHref}
-      email={data?.email?.trim() || DEFAULTS.email}
+      email={liveEmail(data?.email)}
       addressHref={data?.addressHref?.trim() || DEFAULTS.addressHref}
       addressLine1={data?.addressLine1?.trim() || DEFAULTS.addressLine1}
       addressLine2={data?.addressLine2?.trim() || DEFAULTS.addressLine2}

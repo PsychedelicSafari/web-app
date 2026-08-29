@@ -96,9 +96,10 @@ export const footerSectionType = defineType({
     defineField({
       name: "email",
       title: "Contact Email",
+      description:
+        "Optional. Leave empty and the footer drops the email line entirely, which is what we want unless there is a mailbox someone actually reads. Enquiries come through the form on the homepage.",
       type: "string",
       group: "contact",
-      initialValue: "kshetra@psychedelicsafari.guide",
     }),
     defineField({
       name: "addressHref",

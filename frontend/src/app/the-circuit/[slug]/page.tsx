@@ -10,6 +10,7 @@ import {
   circuitEventsQuery,
   circuitEventPageQuery,
 } from "@/lib/sanity/queries";
+import { liveHref } from "@/lib/retired-contacts";
 
 type Inclusion = { label: string; description: string };
 
@@ -74,7 +75,7 @@ const LAYOUT_DEFAULTS = {
   ctaSub:
     "Screening is the first step. Send an enquiry and we'll follow up within 24 hours — WhatsApp preferred.",
   ctaPrimaryLabel: "Send enquiry",
-  ctaPrimaryHref: "mailto:kshetra@psychedelicsafari.guide",
+  ctaPrimaryHref: "/#register",
   ctaWhatsappLabel: "Plan on WhatsApp",
   ctaWhatsappHref: "https://wa.me/27795236855",
   relatedHeading: "Also on the circuit.",
@@ -577,7 +578,7 @@ export default async function CircuitEventPage({ params }: { params: Promise<{ s
   const ctaHeading = layout?.ctaHeading?.trim() || LAYOUT_DEFAULTS.ctaHeading;
   const ctaSub = layout?.ctaSub?.trim() || LAYOUT_DEFAULTS.ctaSub;
   const ctaPrimaryLabel = layout?.ctaPrimaryLabel?.trim() || LAYOUT_DEFAULTS.ctaPrimaryLabel;
-  const ctaPrimaryHref = layout?.ctaPrimaryHref?.trim() || LAYOUT_DEFAULTS.ctaPrimaryHref;
+  const ctaPrimaryHref = liveHref(layout?.ctaPrimaryHref, LAYOUT_DEFAULTS.ctaPrimaryHref);
   const ctaWhatsappLabel = layout?.ctaWhatsappLabel?.trim() || LAYOUT_DEFAULTS.ctaWhatsappLabel;
   const ctaWhatsappHref = layout?.ctaWhatsappHref?.trim() || LAYOUT_DEFAULTS.ctaWhatsappHref;
   const relatedHeading = layout?.relatedHeading?.trim() || LAYOUT_DEFAULTS.relatedHeading;

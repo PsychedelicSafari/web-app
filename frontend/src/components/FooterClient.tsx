@@ -14,7 +14,7 @@ export type FooterClientProps = {
   contactLabel: string;
   whatsappLabel: string;
   whatsappHref: string;
-  email: string;
+  email?: string;
   addressHref: string;
   addressLine1: string;
   addressLine2: string;
@@ -127,7 +127,7 @@ export function FooterClient(props: FooterClientProps) {
           <div className="footer-contact">
             <h3 className="footer-label">{props.contactLabel}</h3>
             <a href={props.whatsappHref}>{props.whatsappLabel}</a>
-            <a href={`mailto:${props.email}`}>{props.email}</a>
+            {props.email ? <a href={`mailto:${props.email}`}>{props.email}</a> : null}
             <a
               href={props.addressHref}
               target="_blank"
